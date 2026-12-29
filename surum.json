@@ -1,0 +1,45 @@
+{
+  "app": "kampusai",
+  "version": "1.99.6",
+  "date": "2026-12-29",
+  "notes": [
+    "Yan menü sadeleşti",
+    "Paragraf Antrenmanı kaldırıldı",
+    "Hedefim ve Geleceğim bölümü düzenlendi",
+    "Güncelleme kartı paket boyutunu ve SHA-256 değerini gösterir, indirilen dosyayı cihazda kontrol eder, kurulumdan önce yedek almayı hatırlatır"
+  ],
+  "files": [
+    {
+      "platform": "windows",
+      "name": "KampusAI.exe",
+      "bytes": 139102262,
+      "sha256": "db17c0a9c235c33fc0fe938cdc4d6ea506d34c2f95d0639af212c951a72deca7"
+    },
+    {
+      "platform": "android",
+      "name": "KampusAI.apk",
+      "bytes": 41367829,
+      "sha256": "d58da376a3ab3ee617677505d25725980f8cbe84e7879f73f559a2f202672aab"
+    },
+    {
+      "platform": "linux",
+      "format": "deb",
+      "name": "KampusAI.deb",
+      "bytes": 139565752,
+      "sha256": "57007b422a033298ba8df847219bca7abc4594c747fa367e508444691cb186d1"
+    },
+    {
+      "platform": "linux",
+      "format": "appimage",
+      "name": "KampusAI.AppImage",
+      "bytes": 176485427,
+      "sha256": "9e345a1d6f38c8d5a92e76069d3a6dd0b91603c6312160dbf20f02262307e437"
+    }
+  ],
+  "downloads": {
+    "windows": "https://github.com/OculusMini/KampusAI/releases/download/v1.99.6/KampusAI.exe",
+    "android": "https://github.com/OculusMini/KampusAI/releases/download/v1.99.6/KampusAI.apk",
+    "linux": "https://github.com/OculusMini/KampusAI/releases/tag/v1.99.6"
+  },
+  "page": "https://github.com/OculusMini/KampusAI/releases/latest"
+}
