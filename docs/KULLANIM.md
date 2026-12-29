@@ -64,7 +64,7 @@ Yeni Android derlemesinde dışa aktarma sistemin dosya kaydetme seçicisini aç
 
 Bağlantı sorunu varsa seçili servisi ve interneti kontrol et. Yerel model açılamıyorsa daha küçük modeli dene. Kamerayı kullanamıyorsan görsel dosyası seç; QR okuyamıyorsan kod yapıştırma veya dosya aktarımını kullan.
 
-Kurulum dosyalarını yalnız [resmî sürümlerden](https://kampusai.alperenayleon-67a.workers.dev/#indir) indir. İşletim sistemi bir uyarı verirse dosyanın kaynağını ve yayımcı bilgisini kontrol et.
+Kurulum dosyalarını yalnız [resmî sürümlerden](../../../releases/latest) indir. İşletim sistemi bir uyarı verirse dosyanın kaynağını ve yayımcı bilgisini kontrol et.
 
 ## Mikrofon çalışmıyorsa
 

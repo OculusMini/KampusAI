@@ -5,7 +5,7 @@ try{
   const{page}=await h.device();
   // Sitedeki surum.json yerine sahte yanıt (dış istekler harness'ta kapalı)
   let asked=0;
-  await page.route('https://kampusai.alperenayleon-67a.workers.dev/surum.json*',r=>{asked++;r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},
+  await page.route('https://raw.githubusercontent.com/OculusMini/KampusAI/main/surum.json*',r=>{asked++;r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},
     body:JSON.stringify({version:'9.9.0',date:'2026-12-01',notes:['Denemelerden otomatik plan','Hata bildir düğmesi'],downloads:{windows:'https://example.com/k.exe'},page:'https://kampusai.alperenayleon-67a.workers.dev/#indir'})});});
   await page.waitForFunction(()=>!App.startup?.active);
   // 1) Açılıştan birkaç saniye sonra kendiliğinden kontrol eder
@@ -15,7 +15,7 @@ try{
   assert.match(card,/KampüsAI güncellemesi hazır/);
   assert.doesNotMatch(card,/\d+\.\d+\.\d+/);
   assert.match(card,/Denemelerden otomatik plan/);
-  assert.equal(await page.locator('#updateNoticeGo').innerText().then(s=>s.trim()),'Yenile','web build offers reload');
+  assert.equal(await page.locator('#updateNoticeGo').innerText().then(s=>s.trim()),'İndir','source copy offers the download page');
   await page.setViewportSize({width:390,height:844});
   await page.locator('#updateNotice').evaluate(async el=>{await Promise.all(el.getAnimations().map(animation=>animation.finished.catch(()=>{})));});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'notice fits on a phone');

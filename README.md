@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/icons/icon-192.png" width="80" alt="KampüsAI logosu"></p>
 <h1 align="center">KampüsAI</h1>
 <p align="center">Lise ve YKS için ders, tekrar ve yapay zekâ çalışma asistanı.</p>
-<p align="center"><a href="https://kampusai.alperenayleon-67a.workers.dev/uygulama/"><strong>Web'de aç</strong></a> · <a href="https://kampusai.alperenayleon-67a.workers.dev/#indir"><strong>İndir</strong></a> · <a href="docs/README.md">Kılavuzlar</a></p>
+<p align="center"><a href="https://kampusai.alperenayleon-67a.workers.dev/uygulama/"><strong>Web'de aç</strong></a> · <a href="../../releases/latest"><strong>İndir</strong></a> · <a href="docs/README.md">Kılavuzlar</a></p>
 
 ## Kaynak koddan çalıştır
 
@@ -17,9 +17,9 @@ Kayıtların yalnız o tarayıcıda tutulur. Geliştirme ve paketleme için [gel
 
 | Platform | Başlangıç |
 |---|---|
-| Windows | [itch.io sayfasından](https://alposquix.itch.io/kampusai#download) `.exe` kurucusunu indir. |
-| Android | Aynı sayfadan `.apk` paketini indir. |
-| Pardus / Linux | Aynı sayfadan `.deb` veya `.AppImage` paketini indir. |
+| Windows | [Son sürüm sayfasından](../../releases/latest) `KampusAI.exe` dosyasını indir. |
+| Android | Aynı sayfadan `KampusAI.apk` paketini indir. |
+| Pardus / Linux | Aynı sayfadan `KampusAI.deb` veya `KampusAI.AppImage` paketini indir. |
 | iPhone / iPad | [Web sürümünü](https://kampusai.alperenayleon-67a.workers.dev/uygulama/) Safari'de aç → Paylaş → Ana Ekrana Ekle. |
 | Tarayıcı | [Kurulumsuz kullan](https://kampusai.alperenayleon-67a.workers.dev/uygulama/). |
 

@@ -1,6 +1,6 @@
 # KampüsAI kılavuzları
 
-[Ana sayfa](../README.md) · [İndir](https://kampusai.alperenayleon-67a.workers.dev/#indir)
+[Ana sayfa](../README.md) · [İndir](../../../releases/latest)
 
 ## Uygulamayı kullan
 

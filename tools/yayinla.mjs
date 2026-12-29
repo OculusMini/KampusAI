@@ -215,7 +215,8 @@ if (!ONLY_SITE) {
     const countFiles = (d) => fs.readdirSync(d, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? countFiles(path.join(d, e.name)) : 1), 0);
     if (!entries.includes("index.html") || countFiles(webDir) > 1000) fail("itch.io web paketi için kökte index.html ve en çok 1000 dosya gerekir.");
     fs.rmSync(zip, { force: true });
-    run("tar", ["-a", "-c", "-f", zip, "-C", webDir, ...entries]);
+    // Git Bash'in GNU tar'ı "C:" yolunu uzak sunucu sanır; Windows'un kendi tar'ı kullanılır
+    run(WIN ? path.join(process.env.SystemRoot || "C:\\Windows", "System32", "tar.exe") : "tar", ["-a", "-c", "-f", zip, "-C", webDir, ...entries]);
     say("itch.io HTML paketi: " + zip + " (" + (fs.statSync(zip).size / 1048576).toFixed(1) + " MB)");
   }
 

@@ -1,6 +1,6 @@
-# Yayımlanmadı
+# 1.99.6
 
-1.99.5 sonrasındaki geliştirme. Uygulama mağazalarında ve sitede henüz yok.
+29 Aralık 2026'da GitHub'da yayınlandı.
 
 - Yan menü sadeleşti: her bölümde yalnız en çok gereken sayfalar görünür, aynı anda tek bölüm açılır.
 - Paragraf Antrenmanı kaldırıldı. Eski bağlantı Çıkmış Sorular sayfasına gider, eski kayıtlar cihazda ve yedekte korunur.
@@ -8,6 +8,8 @@
 - Güncelleme kartı paket boyutunu ve SHA-256 değerini gösterir, indirilen dosyayı cihazda kontrol eder, kurulumdan önce yedek almayı hatırlatır.
 - Güvenlik: içerik kuralları başlık olarak da gönderilir; sunucu, yerel ağ ve masaüstü pencere iletişimi sıkılaştı. Electron 45'e geçildi.
 - Açılışta daha az dosya yüklenir; kullanılmayan stiller silindi.
+- Uygulama açılır açılmaz açılan menü listesi artık kendiliğinden kapanmaz.
+- Yeni sürümler artık GitHub sayfasından indirilir; güncelleme bildirimi de oraya bakar.
 
 # 1.99.5
 

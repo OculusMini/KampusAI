@@ -14,6 +14,7 @@ try{
  const parent=page.locator('#sidebar a[data-route="oyunlar"]');
  await parent.click();assert.equal(await hash(),before,'pressing the parent only opens its list');
  assert.deepEqual(await openLists(),['oyunlar']);assert.equal(await parent.getAttribute('aria-expanded'),'true');
+ await page.evaluate(()=>App.router.syncNav());assert.deepEqual(await openLists(),['oyunlar'],'late sidebar refresh keeps the opened list');
  assert.deepEqual(await page.locator('#navSub-oyunlar a').allInnerTexts(),['Oyunlar','Arkadaş Düellosu']);
  await page.screenshot({path:path.join(h.qa,'nested-menu-desktop.png')});
  await parent.click();assert.deepEqual(await openLists(),[]);

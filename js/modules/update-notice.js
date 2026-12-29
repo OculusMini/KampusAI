@@ -1,6 +1,6 @@
 /* =========================================================
    update-notice.js — yeni sürüm bildirimi (v1.73)
-   Tanıtım sitesindeki herkese açık surum.json dosyasına bakar:
+   GitHub deposundaki herkese açık surum.json dosyasına bakar (tools/github-yayin.mjs yazar):
    açılıştan birkaç saniye sonra, uygulama açık kaldıkça 6 saatte bir
    ve internet geri geldiğinde. Daha yeni bir sürüm varsa altta
    kapatılabilir bir kart çıkar:
@@ -14,7 +14,7 @@
    ========================================================= */
 (function () {
   const { esc } = App.utils;
-  const URL_DEFAULT = "https://kampusai.alperenayleon-67a.workers.dev/surum.json";
+  const URL_DEFAULT = "https://raw.githubusercontent.com/OculusMini/KampusAI/main/surum.json";
   const FIRST_DELAY = 4000;              // açılış animasyonu ve ilk sayfa bitsin
   const EVERY = 6 * 60 * 60 * 1000;      // açık kaldıkça 6 saatte bir
   const T = (tr, en, de) => (App.i18n && App.i18n.pick ? App.i18n.pick(tr, en, de) : (App.i18n && App.i18n.lang === "en" ? en : tr));
@@ -61,6 +61,9 @@
       const href = info.downloads.android || info.page;
       return href ? { kind: "download", href } : null;
     }
+    // Kaynaktan (Baslat.bat) açılan kopya yenilenince güncellenmez: indirme sayfasına götür
+    const host = window.location && window.location.hostname;
+    if (/^(localhost|127\.0\.0\.1)$/.test(host || "") && info.page) return { kind: "download", href: info.page };
     return { kind: "reload" };
   }
 

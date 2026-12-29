@@ -149,7 +149,7 @@
         list.hidden = parent.hidden;
         parent.setAttribute("aria-expanded", String(!list.hidden));
       });
-      if (!words.length && filtered) App.navigationLayout?.sync(App.router.current());
+      if (!words.length && filtered) App.navigationLayout?.sync(App.router.current(), true);
       filtered = words.length > 0;
       nav.querySelectorAll(".nav-group").forEach((g) => {
         g.classList.toggle("nav-filter-empty", !!words.length && !g.querySelector("a.nav__item:not([hidden])"));

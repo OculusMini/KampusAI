@@ -2,6 +2,7 @@
   const { esc } = App.utils;
   /* Alt sekmeler: ana sekmeye basınca hemen altında açılır, sayfa değişmez; aynı anda bir liste açıktır. */
   const subs = new Map();
+  let synced = null;
   function openSub(id, open) {
     for (const [key, sub] of subs) {
       const on = key === id && open;
@@ -9,8 +10,9 @@
       sub.parent.setAttribute("aria-expanded", String(on));
     }
   }
-  /** Açık sayfanın alt sekmesini işaretler ve listesini açar */
-  function sync(route) {
+  /** Açık sayfanın alt sekmesini işaretler; sayfa değiştiyse (ya da force) listesini açar.
+      Aynı sayfada yenilenince kullanıcının açtığı liste kapanmaz. */
+  function sync(route, force) {
     if (!subs.size) return;
     const W = App.workspaceNavigation, path = W.activeSub(route), id = W.menuRoute(route.name);
     for (const { list } of subs.values()) list.querySelectorAll("[data-sub-route]").forEach((link) => {
@@ -19,7 +21,9 @@
       if (active) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current");
     });
     // Menüde arama sürerken açık listeleri arama belirler; arama temizlenince burası yeniden çağrılır.
-    if (!document.querySelector("#sidebar nav.is-filtering")) openSub(id, subs.has(id));
+    if (document.querySelector("#sidebar nav.is-filtering") || (!force && synced === route.path)) return;
+    synced = route.path;
+    openSub(id, subs.has(id));
   }
   function nest(parent, id) {
     const items = App.workspaceNavigation?.submenu(id) || [];
@@ -48,6 +52,7 @@
     parent.addEventListener("keydown", (e) => { if (e.key === " ") { e.preventDefault(); toggle(); } });
     parent.after(list);
     subs.set(id, { parent, list, items });
+    synced = null;
   }
   function organize() {
     const nav = document.querySelector("#sidebar nav.nav");

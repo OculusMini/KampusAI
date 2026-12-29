@@ -27,10 +27,11 @@ const plain=o=>JSON.parse(JSON.stringify(o));
 assert.deepEqual(plain(U.action(info,{desktop:true})),{kind:'download',href:info.downloads.windows},'Windows → exe link');
 assert.deepEqual(plain(U.action(info,{native:true})),{kind:'download',href:info.page},'Android without apk link → download page');
 assert.deepEqual(plain(U.action(info,{})),{kind:'reload'},'web → reload');
+window.location={hostname:'localhost'};assert.deepEqual(plain(U.action(info,{})),{kind:'download',href:info.page},'source copy → download page');delete window.location;
 // İstek: önbelleksiz, çerezsiz, kişisel veri yok
 reply={version:'1.72.0'};
 assert.equal(await U.check(),null,'same/older version → nothing');
-assert.match(fetched[0][0],/^https:\/\/kampusai\.alperenayleon-67a\.workers\.dev\/surum\.json\?v=1\.73\.0$/);
+assert.match(fetched[0][0],/^https:\/\/raw\.githubusercontent\.com\/OculusMini\/KampusAI\/main\/surum\.json\?v=1\.73\.0$/);
 assert.equal(fetched[0][1].cache,'no-store');assert.equal(fetched[0][1].credentials,'omit');
 reply=new Error('offline');assert.equal(await U.check(),null,'network error is silent');
 reply={version:'1.74.0',downloads:{}};prefs.updateNoticeSkip='1.74.0';

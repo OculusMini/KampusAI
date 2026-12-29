@@ -11,6 +11,15 @@ Bütün platformlar aynı sırayı izler. Bir adım kalırsa sonraki adıma geç
 5. `releases/<sürüm>/checks.json` ve `SHA256SUMS.txt` paketlerin sonucunu ve özetini taşır.
 6. Yayın yalnız bu dosyalardaki özetlerle aynı olan paketlerle yapılır. İndirme bağlantısı da yayından önce indirilip karşılaştırılır.
 
+## GitHub yayını
+
+Son sürümler GitHub Releases sayfasından indirilir; site ve itch.io yayını şimdilik durduruldu.
+
+1. `CHANGELOG.md` bölümünü yaz, sonra `Yayinla-KampusAI.cmd --build-only` ile dört paketi hazırla ve doğrula.
+2. `node tools/github-yayin.mjs x.y.z`: paketleri `releases/x.y.z/github/` klasörüne yayın adlarıyla koyar, sürüm notlarını ve `surum.json` dosyasını yazar. Doğrulama eksikse durur.
+3. GitHub'da `vx.y.z` etiketiyle sürümü oluştur, klasördeki paketleri yükle ve yayımla.
+4. `surum.json` dosyasını **en son** gönder: açık uygulamalar yeni sürüm kartını bundan sonra görür.
+
 ## Windows imzası
 
 Kurulum dosyası bugün **imzasız**. Windows ilk açılışta "bilinmeyen yayıncı" uyarısı gösterebilir.
@@ -33,7 +42,7 @@ Android anahtarı ve parolası da depo dışındadır (`KAMPUSAI_KEYSTORE`, `KAM
 
 ## Güncelleme bildirimi
 
-Uygulama sitedeki `surum.json` dosyasını okur (`js/modules/update-notice.js`). Kart; yenilikleri, paket boyutunu, SHA-256 değerini ve yedek hatırlatmasını gösterir. "İndirdiğim dosyayı kontrol et" seçilen dosyayı cihazda bu değerle karşılaştırır; dosya hiçbir yere gönderilmez. Bu denetim indirmenin bozulmadığını gösterir; dijital imzanın yerini tutmaz.
+Uygulama GitHub deposundaki `surum.json` dosyasını okur (`js/modules/update-notice.js`). Kart; yenilikleri, paket boyutunu, SHA-256 değerini ve yedek hatırlatmasını gösterir. "İndirdiğim dosyayı kontrol et" seçilen dosyayı cihazda bu değerle karşılaştırır; dosya hiçbir yere gönderilmez. Bu denetim indirmenin bozulmadığını gösterir; dijital imzanın yerini tutmaz.
 
 ## Otomatik güncelleme
 
