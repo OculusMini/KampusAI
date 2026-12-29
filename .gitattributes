@@ -1,0 +1,5 @@
+*.bat text eol=crlf
+tools/build-linux.sh text eol=lf
+tools/llama-linux.sh text eol=lf
+assets/vendor/pdfjs/* -text
+assets/vendor/fflate/* -text

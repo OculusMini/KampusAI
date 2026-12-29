@@ -1,0 +1,30 @@
+/* Denetim etiketi: her yapay zekâ cevabının altında; durum metin + simge + çerçeve biçimiyle ayrılır, renk yalnız destektir. */
+#view .audit-tag { --tag: var(--muted); margin-top: 10px; border: 1px solid var(--border-strong); border-color: color-mix(in srgb, var(--tag) 55%, var(--border)); border-radius: 12px; background: var(--surface-solid, var(--surface)); font-size: 13.5px; color: var(--text); }
+#view .audit-tag--checked { --tag: var(--good); }
+#view .audit-tag--fixed { --tag: var(--warn); }
+#view .audit-tag--hidden { --tag: var(--bad); border-width: 2px; }
+#view .audit-tag--outside { border-style: dashed; }
+#view .audit-tag > summary { display: flex; align-items: center; gap: 6px 10px; min-height: 44px; padding: 6px 12px; list-style: none; color: var(--text); font-weight: 400; }
+#view .audit-tag > summary::-webkit-details-marker { display: none; }
+#view .audit-tag > summary:hover { text-decoration: none; background: color-mix(in srgb, var(--tag) 9%, transparent); border-radius: 11px; }
+#view .audit-tag__name { display: inline-flex; align-items: center; gap: 6px; flex: none; white-space: nowrap; }
+#view .audit-tag__name .ico { width: 18px; height: 18px; color: var(--tag); }
+#view .audit-tag__why { flex: 1 1 auto; min-width: 0; color: var(--text-2); line-height: 1.4; overflow-wrap: anywhere; }
+#view .audit-tag > summary > .ico { width: 16px; height: 16px; margin-left: auto; color: var(--text-2); transition: transform .15s; }
+#view .audit-tag[open] > summary > .ico { transform: rotate(180deg); }
+#view .audit-tag__body { padding: 10px 12px 12px; border-top: 1px solid var(--border); line-height: 1.5; }
+#view .audit-tag__body h4 { margin: 0 0 4px; font-size: 13px; }
+#view .audit-tag__body ul { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; }
+#view .audit-tag__body li { display: flex; align-items: flex-start; gap: 8px; overflow-wrap: anywhere; }
+#view .audit-tag__body li > span { min-width: 0; }
+#view .audit-tag__body li .ico { width: 15px; height: 15px; margin-top: 3px; color: var(--good); }
+#view .audit-tag__body li.is-bad .ico { color: var(--bad); }
+#view .audit-tag__body li b { font-weight: 600; font-variant-numeric: tabular-nums; }
+#view .audit-tag__body li small { font-size: 13px; color: var(--text-2); }
+#view .audit-tag__body p { margin: 0 0 6px; color: var(--text-2); }
+#view .audit-tag__body p:last-child { margin-bottom: 0; }
+@media (max-width: 600px) {
+  #view .audit-tag > summary { flex-wrap: wrap; }
+  #view .audit-tag__why { order: 3; flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { #view .audit-tag > summary > .ico { transition: none; } }

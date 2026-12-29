@@ -1,0 +1,145 @@
+/* =========================================================
+   v176.css — görsel katman (ui-fx.js ile birlikte)
+   Renk ağı ve parçacıklar, imleci izleyen ışık ve kenar parıltısı, 3B eğim, kaydırınca belirme,
+   yaylı (spring) geçişler, akan degrade odak çerçevesi, sayaçlar, ipuçları, bildirimler.
+   Yalnız transform / opacity / translate / scale canlandırılır. Azaltılmış hareket, data-a11y-motion,
+   hareket "sade/kapalı", düşük güç ve yüksek kontrastta efektler kapanır. Açılış animasyonu ayrı kalır.
+   ========================================================= */
+@property --fx-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --n { syntax: "<integer>"; inherits: false; initial-value: 0; }
+:root { --spring: cubic-bezier(.34, 1.56, .64, 1); }
+@supports (transition-timing-function: linear(0, 1)) {
+  :root { --spring: linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1.004 83.8%, 1); }
+}
+
+/* ---------- Renk ağı (mesh) + parçacıklar + fareyle paralaks ---------- */
+.ui-aurora { translate: calc(var(--px, 0) * -30px) calc(var(--py, 0) * -30px); transition: translate 1s var(--ease-out); }
+.ui-aurora::before, .ui-aurora::after { content: ""; position: absolute; width: 56vmax; height: 56vmax; border-radius: 50%; will-change: transform; }
+.ui-aurora::before { left: 34%; top: 28%; background: radial-gradient(closest-side, color-mix(in srgb, var(--atmosphere-a) 13%, transparent), transparent 70%); animation: aurora-c 52s var(--ease) infinite alternate; }
+.ui-aurora::after { left: 8%; bottom: 4%; background: radial-gradient(closest-side, color-mix(in srgb, var(--atmosphere-b) 11%, transparent), transparent 70%); animation: aurora-d 64s var(--ease) infinite alternate; }
+@keyframes aurora-c { to { transform: translate3d(-20vmax, 14vmax, 0) scale(1.2); } }
+@keyframes aurora-d { to { transform: translate3d(22vmax, -12vmax, 0) scale(.85); } }
+.ui-aurora b {
+  position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); border-radius: 50%;
+  background: color-mix(in srgb, var(--accent-text) 65%, #fff); box-shadow: 0 0 10px var(--glow);
+  opacity: 0; will-change: transform, opacity; animation: fx-float var(--d) linear var(--w) infinite;
+}
+@keyframes fx-float {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  15% { opacity: .55; } 80% { opacity: .35; }
+  100% { transform: translate3d(3vmax, -40vh, 0); opacity: 0; }
+}
+:root[data-theme="light"] .ui-aurora b { box-shadow: none; background: color-mix(in srgb, var(--accent) 45%, transparent); }
+
+/* ---------- İmleci izleyen ışık, kenar parıltısı ve 3B eğim ---------- */
+.fx-rel { position: relative; }
+.fx-tilt { isolation: isolate; }
+.fx-tilt::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--glow-soft), transparent 65%);
+  opacity: 0; transition: opacity .35s var(--ease);
+}
+.fx-host::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 1px;
+  background: radial-gradient(200px circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0; transition: opacity .35s var(--ease);
+}
+.fx-on::before, .fx-on::after { opacity: 1; }
+.fx-tilt { transition: transform .55s var(--spring), translate .22s var(--ease-out), scale .18s var(--ease-out), box-shadow .25s var(--ease), border-color .2s var(--ease), background-color .2s var(--ease); }
+.fx-tilt.fx-on { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); will-change: transform; transition-duration: .14s, .22s, .18s, .25s, .2s, .2s; transition-timing-function: linear, var(--ease-out), var(--ease-out), var(--ease), var(--ease), var(--ease); }
+
+/* ---------- Kaydırınca belirme ---------- */
+.fx-reveal { opacity: 0; translate: 0 22px; }
+.fx-reveal.is-revealed {
+  opacity: 1; translate: 0 0;
+  transition: opacity .55s var(--ease-out), translate .75s var(--spring), transform .55s var(--spring), scale .18s var(--ease-out), box-shadow .25s var(--ease), border-color .2s var(--ease);
+}
+
+/* ---------- Yaylı dokunuşlar ---------- */
+.btn { transition: background-color .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease), box-shadow .25s var(--ease), scale .5s var(--spring); }
+.btn:active:not(:disabled) { scale: .95; transition-duration: .18s, .18s, .18s, .25s, .08s; }
+.tabs .tab.is-active, .seg [aria-checked="true"], [role="radio"][aria-checked="true"] { animation: fx-pop-in .45s var(--spring); }
+@keyframes fx-pop-in { from { scale: .92; } }
+.motion-touch { background: radial-gradient(circle, var(--glow) 0%, transparent 70%) !important; }
+
+/* ---------- Akan degrade odak çerçevesi ---------- */
+/* Glass temasının :focus kuralından (glass-platform.css) güçlü olsun; yüksek kontrastta sade kalır */
+:root:is([data-ui-style], :not([data-ui-style])):not([data-a11y-contrast]) :is(.input, .textarea):focus-visible:not([readonly]) {
+  outline: none; border-color: transparent;
+  background: linear-gradient(var(--surface-hover), var(--surface-hover)) padding-box,
+              conic-gradient(from var(--fx-angle), var(--accent), var(--atmosphere-b), var(--accent-text), var(--accent)) border-box;
+  box-shadow: 0 0 0 3px var(--glow-soft), 0 0 22px -8px var(--glow);
+  animation: fx-spin 5s linear infinite;
+}
+@keyframes fx-spin { to { --fx-angle: 360deg; } }
+
+/* ---------- Hızlı arama (Ctrl+K): yaylı açılış, degrade kenar ---------- */
+.palette {
+  border-color: transparent;
+  background: linear-gradient(var(--surface-solid), var(--surface-solid)) padding-box,
+              linear-gradient(135deg, color-mix(in srgb, var(--accent) 70%, transparent), color-mix(in srgb, var(--atmosphere-b) 50%, transparent), color-mix(in srgb, var(--accent-text) 40%, transparent)) border-box;
+  box-shadow: var(--shadow), 0 30px 80px -30px var(--glow);
+}
+.palette-backdrop.is-open .palette { animation: fx-palette .42s var(--spring) both; }
+@keyframes fx-palette { from { opacity: 0; scale: .95; translate: 0 -10px; } }
+.palette__item { transition: background-color .15s var(--ease), translate .25s var(--spring); }
+.palette__item[aria-selected="true"] { translate: 3px 0; box-shadow: inset 2px 0 0 var(--accent-text); }
+
+/* ---------- Sayaçlar: görsel katmanda 0'dan sayar (gerçek metin aynı kalır) ---------- */
+.fx-count { position: relative; -webkit-text-fill-color: transparent; }
+.fx-count::after {
+  content: counter(fxn); counter-reset: fxn var(--n); position: absolute; inset: 0;
+  -webkit-text-fill-color: currentColor; font-variant-numeric: tabular-nums; pointer-events: none;
+  animation: fx-count 1s var(--ease-out) forwards;
+}
+@keyframes fx-count { from { --n: 0; } to { --n: var(--n-to); } }
+
+/* ---------- İpuçları ---------- */
+.ui-tip {
+  position: fixed; z-index: 95; max-width: 260px; padding: 6px 10px; border-radius: 8px;
+  font-size: 12.5px; line-height: 1.35; color: var(--text); background: var(--surface-solid);
+  border: 1px solid var(--border-strong); box-shadow: var(--shadow-soft), 0 0 18px -8px var(--glow);
+  pointer-events: none; opacity: 0; translate: 0 4px; scale: .96;
+  transition: opacity .16s var(--ease), translate .32s var(--spring), scale .32s var(--spring);
+}
+.ui-tip.is-below { translate: 0 -4px; }
+.ui-tip.is-in { opacity: 1; translate: 0 0; scale: 1; }
+
+/* ---------- Bildirimler: simge, süre çubuğu, yaylı giriş ---------- */
+.toast { position: relative; overflow: hidden; display: flex; align-items: center; gap: 10px; animation: fx-toast .5s var(--spring) both; box-shadow: var(--shadow), 0 0 0 1px var(--border), 0 14px 34px -16px var(--glow); }
+.toast .ico { width: 18px; height: 18px; flex: none; color: var(--accent-text); }
+.toast--error .ico { color: #f87171; }
+.toast__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-text)); transform-origin: left; animation: fx-toast-bar 2.4s linear forwards; }
+.toast--error .toast__bar { background: #ef4444; }
+@keyframes fx-toast { from { opacity: 0; translate: 0 14px; scale: .96; } }
+@keyframes fx-toast-bar { to { transform: scaleX(0); } }
+
+/* ---------- Sakin ortamlar: hepsi kapalı, içerik hep görünür ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ui-aurora, .ui-aurora::before, .ui-aurora::after, .ui-aurora b, .fx-count::after, .tabs .tab.is-active, .seg [aria-checked="true"], [role="radio"][aria-checked="true"],
+  .palette-backdrop.is-open .palette, .toast, .toast__bar, .input:focus-visible, .textarea:focus-visible { animation: none !important; transition: none !important; }
+  .ui-aurora b, .fx-on::before, .fx-on::after { display: none; }
+  .fx-reveal { opacity: 1 !important; translate: none !important; }
+  .fx-count { -webkit-text-fill-color: inherit; } .fx-count::after { display: none; }
+  .fx-tilt.fx-on { transform: none; }
+}
+/* Uygulama içi hareket ayarı (Erişilebilirlik → hareket azalt, Görünüm → hareket sade/kapalı) */
+:root:is([data-a11y-motion], [data-ui-motion-level="off"], [data-ui-motion-level="gentle"]) .ui-aurora::before,
+:root:is([data-a11y-motion], [data-ui-motion-level="off"], [data-ui-motion-level="gentle"]) .ui-aurora::after,
+:root:is([data-a11y-motion], [data-ui-motion-level="off"], [data-ui-motion-level="gentle"]) .fx-count::after,
+:root:is([data-a11y-motion], [data-ui-motion-level="off"], [data-ui-motion-level="gentle"]) :is(.palette-backdrop.is-open .palette, .toast, .toast__bar) { animation: none !important; }
+:root:is([data-a11y-motion], [data-ui-motion-level="off"], [data-ui-motion-level="gentle"]) .ui-aurora b,
+:root:is([data-a11y-motion], [data-ui-motion-level="off"], [data-ui-motion-level="gentle"]) .fx-on::before,
+:root:is([data-a11y-motion], [data-ui-motion-level="off"], [data-ui-motion-level="gentle"]) .fx-on::after,
+:root:is([data-a11y-motion], [data-ui-motion-level="off"], [data-ui-motion-level="gentle"]) .fx-count::after { display: none; }
+:root:is([data-a11y-motion], [data-ui-motion-level="off"], [data-ui-motion-level="gentle"]) .fx-reveal { opacity: 1 !important; translate: none !important; }
+:root:is([data-a11y-motion], [data-ui-motion-level="off"], [data-ui-motion-level="gentle"]) .fx-count { -webkit-text-fill-color: inherit; }
+:root:is([data-a11y-motion], [data-ui-motion-level="off"], [data-ui-motion-level="gentle"]) .fx-tilt.fx-on { transform: none; }
+/* Düşük güç ve yüksek kontrast */
+:root:is(.lite, .nogpu) .ui-aurora b, :root:is(.lite, .nogpu) .fx-on::before, :root:is(.lite, .nogpu) .fx-on::after,
+:root[data-a11y-contrast] .fx-on::before, :root[data-a11y-contrast] .fx-on::after { display: none; }
+:root:is(.lite, .nogpu) .fx-tilt.fx-on, :root[data-a11y-contrast] .fx-tilt.fx-on { transform: none; }
+:root[data-a11y-contrast] .ui-tip { box-shadow: none; }
+:root[data-a11y-contrast] :is(.input, .textarea):focus-visible { background: var(--surface-2); border-color: var(--accent-text); animation: none; box-shadow: none; }

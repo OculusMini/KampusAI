@@ -1,0 +1,132 @@
+.lesson-visual {
+  border-color: var(--border-strong, var(--border));
+  min-width: 0;
+}
+
+.lesson-visual .lv-figure {
+  margin: 0;
+}
+
+.lv-images {
+  display: grid;
+  gap: 12px;
+}
+
+.lv-images--pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.lv-image {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: zoom-in;
+}
+
+.lv-image:hover {
+  border-color: var(--accent-text);
+}
+
+.lv-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(52vh, 460px);
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.lv-image span {
+  font-size: 13px;
+}
+
+.lv-figure figcaption {
+  margin-top: 14px;
+  color: var(--text-2);
+}
+
+.lv-figure figcaption > b {
+  color: var(--text);
+}
+
+.lv-figure figcaption p {
+  margin: 5px 0 8px;
+  line-height: 1.65;
+}
+
+.lv-credit {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.lv-enlarged {
+  overflow: auto;
+}
+
+.lv-enlarged img {
+  display: block;
+  max-width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+  margin: auto;
+}
+
+.lv-stage {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.lv-stage svg {
+  display: block;
+  width: min(100%, 580px);
+  max-height: 440px;
+  height: auto;
+  margin-inline: auto;
+}
+
+.lv-interval text {
+  fill: var(--text);
+  font: 15px var(--mono);
+}
+
+.lv-axis {
+  stroke: var(--text-2);
+  stroke-width: 1;
+}
+
+.lv-grid {
+  stroke: var(--border-strong, var(--border));
+  stroke-width: 1;
+  opacity: .65;
+}
+
+.lv-range {
+  stroke: var(--accent-text);
+  stroke-width: 4;
+}
+
+.lv-end {
+  fill: var(--surface-solid);
+  stroke: var(--accent-text);
+  stroke-width: 2;
+}
+
+.lv-end.is-filled {
+  fill: var(--accent-text);
+}
+
+@media (max-width: 580px) {
+  .lv-image {
+    padding: 7px;
+  }
+}

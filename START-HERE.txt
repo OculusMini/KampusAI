@@ -1,0 +1,18 @@
+KampusAI 1.83.0 kurtarma kopyası
+
+Yeni ana geliştirme klasörü budur. ZIP arşivini bir kez çıkartın; sonraki değişiklikleri bu KampusAI klasöründe yapın.
+
+Uygulama kodu: index.html, js/, css/, assets/, curriculum/.
+Tanıtım sitesinin yerel yedeği: site/. Kurtarma ayrıntıları: ../OKU.md.
+Android kaynakları: mobile/android ve mobile/native. Electron: desktop/.
+
+Bağımlılıklar: node tools/setup-development.mjs
+Web geliştirme: Baslat.bat veya baslat.sh
+Testler: npm test (yerel ağ sınamaları için yerel port izni gerekir).
+Site geliştirme: cd site ve npm run dev
+
+Yayın: tools/release-classroom.mjs --version <sürüm> --build ile tam doğrulama; ardından --publish. Android imzalama, Linux SSH derleme makinesi ve butler/Cloudflare erişimleri ortamdan sağlanır. Kurulum aracı hesap oturumu açmaz ve yayın yapmaz.
+
+Android imza anahtarı, API anahtarları ve hesap kimlik bilgileri ZIP'e konulmamıştır. Bu bilgisayardaki güvenli konumlarını silmeyin; aynı Android anahtarı eski uygulamaların üzerine güncelleme için gereklidir. Model ağırlıkları, bağımlılık önbellekleri ve kişisel öğrenci verileri de arşive dahil değildir.
+
+Eski kaynaklar henüz silinmedi. Tüm eski üst klasörü silmeyin: bu KampusAI klasörü ve ZIP de şu an o üst klasörün içindedir.

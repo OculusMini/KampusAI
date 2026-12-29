@@ -1,0 +1,97 @@
+/* =========================================================
+   focus-goal.css — Odak kilidi ve hedef puan hesaplayıcı (v1.98.6)
+   ========================================================= */
+
+/* ---------- Odak: süre seçimi ve kilit ---------- */
+.focus__presets { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; width: 100%; }
+.focus__presets > .field__label { width: 100%; text-align: center; margin: 0; }
+.focus-preset {
+  min-height: 44px; min-width: 64px; padding: 0 14px; border-radius: var(--radius-pill);
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  font: inherit; font-variant-numeric: tabular-nums; cursor: pointer;
+  transition: background .15s var(--ease), border-color .15s var(--ease);
+}
+.focus-preset:hover:not(:disabled) { background: var(--surface-hover); }
+.focus-preset[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
+.focus-preset:disabled { opacity: .55; cursor: not-allowed; }
+.focus__custom { display: inline-flex; align-items: center; gap: 6px; }
+.focus__custom .input { width: 84px; min-height: 44px; text-align: center; }
+.focus__lockpick { width: min(320px, 100%); }
+.focus__lockpick .field__label { display: inline-flex; gap: 6px; align-items: center; }
+.focus__lockpick .ico { width: 16px; height: 16px; }
+.focus__lock {
+  display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 10px 12px; width: min(420px, 100%);
+  border-radius: var(--radius-sm); background: var(--accent-soft); color: var(--accent-text); font-size: 14px; line-height: 1.45;
+}
+.focus__lock[hidden] { display: none; }
+.focus__lock .ico { flex: none; width: 18px; height: 18px; margin-top: 1px; }
+.focus__end { min-height: 44px; }
+.focus__end[hidden] { display: none; }
+.focus-chip.is-locked { box-shadow: inset 0 0 0 1px var(--accent); }
+.focus-chip.is-locked .ico:first-child { width: 14px; height: 14px; }
+
+/* Sıkı kilitte gezinti öğeleri sönük görünür (tıklanınca açıklama gelir, geçiş engellenir) */
+.is-focus-strict .sidebar .nav__item:not([href="#/odak"]),
+.is-focus-strict .tabbar__item:not([href="#/odak"]) { opacity: .6; }
+
+/* Haftalık grafik başlığı ve hafta gezintisi */
+.focus-week__head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.focus-week__head .card__title { margin: 0; }
+.focus-week__nav { display: inline-flex; align-items: center; gap: 4px; }
+.focus-week__nav .btn { min-width: 44px; min-height: 44px; justify-content: center; }
+.focus-week__range { min-width: 96px; text-align: center; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.focus-week__sum { margin: 6px 0 4px; }
+
+/* ---------- Puan ve hedef: resmî veri arama ---------- */
+.score-prog { position: relative; margin-bottom: 8px; }
+.score-prog .field__label { display: inline-flex; gap: 6px; align-items: center; }
+.score-prog .field__label .ico { width: 16px; height: 16px; }
+.score-prog__list {
+  list-style: none; margin: 4px 0 0; padding: 4px; max-height: 320px; overflow: auto;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface-solid); box-shadow: var(--shadow);
+}
+.score-prog__list[hidden] { display: none; }
+.score-prog__item {
+  display: grid; gap: 2px; width: 100%; min-height: 44px; padding: 8px 10px; text-align: start;
+  border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text); font: inherit; cursor: pointer;
+}
+.score-prog__item:hover, .score-prog__item:focus-visible { background: var(--surface-hover); }
+.score-prog__item span { color: var(--text-2); font-size: 13px; overflow-wrap: anywhere; }
+.score-prog__item small { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.score-source {
+  display: flex; gap: 8px; align-items: flex-start; margin: 8px 0; padding: 10px 12px; font-size: 14px; line-height: 1.45;
+  border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--border); overflow-wrap: anywhere;
+}
+.score-source .ico { flex: none; width: 18px; height: 18px; margin-top: 1px; }
+.score-source[data-source="official"] .ico { color: var(--good); }
+.score-manual[hidden] { display: none; }
+
+/* ---------- Gereken netler tablosu ---------- */
+.score-need__table { display: grid; gap: 2px; margin-bottom: 8px; }
+.score-need__row {
+  display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(52px, .6fr)) auto; gap: 8px; align-items: center;
+  padding: 6px 8px; border-radius: var(--radius-sm); font-variant-numeric: tabular-nums;
+}
+.score-need__row:nth-child(even):not(.is-head) { background: var(--surface-2); }
+.score-need__row.is-head { color: var(--muted); font-size: 13px; }
+.score-need__row > span:not(:first-child) { text-align: end; }
+.score-need__row small { color: var(--faint); }
+.score-need__links { display: inline-flex; gap: 4px; justify-content: flex-end; }
+.score-need__links .btn { min-height: 44px; }
+.score-need__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+@media (max-width: 640px) {
+  .score-need__row { grid-template-columns: minmax(0, 1fr) repeat(3, minmax(44px, auto)); }
+  .score-need__row > :last-child { grid-column: 1 / -1; justify-content: flex-start; }
+  .score-need__row.is-head > :last-child { display: none; }
+}
+@media (max-width: 380px) { .score-need__lbl { display: none; } }
+
+/* ---------- Otomatik haftalık plan kartı ---------- */
+.autoplan { margin: 14px 0; }
+.autoplan[data-status="pending"] { border-color: var(--accent); }
+.autoplan__areas { margin: 8px 0; padding-inline-start: 1.3rem; display: grid; gap: 6px; }
+.autoplan__areas small { color: var(--muted); font-variant-numeric: tabular-nums; }
+.autoplan__topics { display: block; color: var(--text-2); font-size: 14px; overflow-wrap: anywhere; }
+.autoplan__toggle { margin: 8px 0; }
+.autoplan__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.autoplan__actions .btn { min-height: 44px; }

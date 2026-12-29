@@ -1,0 +1,141 @@
+/* =========================================================
+   v175.css — akıcı arayüz katmanı ve Soru Asistanı
+   Hareketler yalnız transform/opacity (translate, scale) ile: ana iş parçacığında düzen hesaplatmaz.
+   Açılış animasyonuna (startup.css) dokunulmaz. Azaltılmış hareket, data-a11y-motion,
+   hareket "kapalı", düşük güç (lite/nogpu) ve yüksek kontrastta efektler kapanır.
+   ========================================================= */
+:root {
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
+  --glow: color-mix(in srgb, var(--accent) 55%, transparent);
+  --glow-soft: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+/* ---------- Ortam ışığı: arka planda yavaş akan iki renk halesi ---------- */
+.ui-aurora { position: fixed; inset: -20vmax; z-index: -1; pointer-events: none; overflow: hidden; opacity: .55; }
+.ui-aurora i {
+  position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--glow-soft), transparent 70%);
+  will-change: transform; animation: aurora-a 46s var(--ease) infinite alternate;
+}
+.ui-aurora i:first-child { left: 0; top: 0; }
+.ui-aurora i:last-child {
+  right: 0; bottom: 0; animation-name: aurora-b; animation-duration: 58s;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--atmosphere-b) 18%, transparent), transparent 70%);
+}
+@keyframes aurora-a { to { transform: translate3d(28vmax, 16vmax, 0) scale(1.15); } }
+@keyframes aurora-b { to { transform: translate3d(-24vmax, -18vmax, 0) scale(.9); } }
+:root[data-theme="light"] .ui-aurora { opacity: .35; }
+
+/* ---------- Sayfa geçişi: yeni sayfa hafifçe yükselerek belirir ---------- */
+#view.view-enter > .page { animation: page-in .36s var(--ease-out) both; }
+@keyframes page-in { from { opacity: .35; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+
+/* ---------- Mikro etkileşimler: kartlar ve düğmeler ---------- */
+:where(a.card, .hub-tile, .subj-card, .study-card, .discovery-tile, .lab-tile, .about-feat, .sa-scan, .subj-continue, .settings-link) {
+  transition: translate .22s var(--ease-out), scale .18s var(--ease-out), box-shadow .25s var(--ease), border-color .2s var(--ease), background-color .2s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  :where(a.card, .hub-tile, .subj-card, .study-card, .discovery-tile, .lab-tile, .about-feat, .sa-scan, .subj-continue):hover {
+    translate: 0 -2px; box-shadow: 0 14px 34px -18px var(--glow), var(--shadow-soft);
+  }
+  .btn--primary:not(:disabled):hover, .btn--ai:not(:disabled):hover { box-shadow: 0 8px 26px -10px var(--glow); }
+}
+:where(a.card, .hub-tile, .subj-card, .study-card, .discovery-tile, .lab-tile, .about-feat, .sa-scan, .subj-continue, .settings-link):active { scale: .985; }
+.btn { transition: background-color .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease), box-shadow .25s var(--ease), scale .14s var(--ease-out); }
+.btn:active:not(:disabled) { scale: .97; }
+.btn:focus-visible, .settings-link:focus-visible, .hub-tile:focus-visible, .sa-scan:focus-visible { box-shadow: 0 0 0 3px var(--glow-soft), 0 0 18px -4px var(--glow); }
+
+/* ---------- İskelet yükleme: nabız yerine akan parıltı ---------- */
+.generation-skeleton i, .skeleton-lines i { position: relative; overflow: hidden; }
+.generation-skeleton i::after, .skeleton-lines i::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 20%, color-mix(in srgb, var(--text) 10%, transparent) 50%, transparent 80%);
+  translate: -100% 0; animation: shimmer 1.3s var(--ease) infinite;
+}
+@keyframes shimmer { to { translate: 100% 0; } }
+.skeleton-lines { display: grid; gap: 10px; }
+.skeleton-lines i { display: block; height: 14px; border-radius: 7px; background: var(--surface-3); }
+.skeleton-lines i:nth-child(2) { width: 86%; } .skeleton-lines i:nth-child(3) { width: 64%; }
+/* Sayfa yüklenirken: başlık + üç kart biçiminde iskelet (router.js) */
+.route-skeleton { display: grid; gap: 14px; margin-top: 8px; }
+.route-skeleton i { height: 18px; }
+.route-skeleton i.rs-title { height: 30px; width: 42%; border-radius: 10px; }
+.route-skeleton .rs-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.route-skeleton .rs-cards i { height: 96px; width: auto; border-radius: var(--radius); }
+
+/* Döner çark: yumuşak hızlanan halka */
+.spinner { animation: spin .9s cubic-bezier(.5, .15, .5, .85) infinite; border-top-color: var(--accent); box-shadow: 0 0 10px -2px var(--glow); }
+
+/* ---------- Soru Asistanı ---------- */
+.sa-page { display: grid; gap: 16px; align-content: start; }
+.sa-drop {
+  display: grid; justify-items: center; gap: 8px; padding: 36px 20px; text-align: center; cursor: pointer;
+  border: 1.5px dashed var(--border-strong); background: var(--surface);
+  transition: border-color .2s var(--ease), background-color .2s var(--ease), scale .2s var(--ease-out);
+}
+.sa-drop.is-over { border-color: var(--accent-text); background: var(--accent-soft); scale: 1.01; }
+.sa-drop:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--glow-soft); }
+.sa-drop__icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 20px; background: var(--accent-soft); color: var(--accent-text); box-shadow: 0 10px 30px -12px var(--glow); }
+.sa-drop__icon .ico { width: 30px; height: 30px; }
+.sa-drop small { color: var(--text-2); }
+.sa-drop__actions { margin-top: 6px; }
+.sa-work, .sa-result { display: grid; gap: 12px; }
+.sa-compare { display: grid; gap: 12px; align-items: start; }
+.sa-compare:has(.sa-compare__photo) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.sa-compare__photo { position: relative; overflow: hidden; margin: 0; }
+.sa-compare__photo img { display: block; width: 100%; height: auto; }
+.sa-compare__photo span { position: absolute; border: 2px solid #e9932b; pointer-events: none; }
+@media (max-width: 560px) { .sa-compare:has(.sa-compare__photo) { grid-template-columns: 1fr; } }
+.sa-stage { position: relative; justify-self: center; max-width: 100%; touch-action: none; cursor: crosshair; user-select: none; border-radius: var(--radius-sm); overflow: hidden; }
+.sa-stage img { display: block; max-width: 100%; max-height: 62vh; object-fit: contain; -webkit-user-drag: none; }
+.sa-crop { position: absolute; border: 2px solid var(--accent-text); border-radius: 6px; box-shadow: 0 0 0 9999px rgba(0, 0, 0, .45), 0 0 16px var(--glow); pointer-events: none; }
+.sa-hint { display: flex; gap: 6px; align-items: center; margin: 0; }
+.sa-hint .ico { width: 15px; height: 15px; flex: none; }
+.sa-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.sa-progress { display: grid; gap: 10px; }
+.sa-bar { height: 6px; border-radius: 3px; background: var(--surface-3); overflow: hidden; }
+.sa-bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), #a855f7); transform-origin: left; transform: scaleX(.04); transition: transform .35s var(--ease-out); }
+.sa-progress small { color: var(--text-2); }
+.sa-result { opacity: 0; translate: 0 8px; transition: opacity .3s var(--ease-out), translate .3s var(--ease-out); }
+.sa-result.is-in { opacity: 1; translate: 0 0; }
+.sa-result .card__title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sa-result .card__title .badge { margin-left: auto; }
+.badge--warn { background: color-mix(in srgb, #f59e0b 20%, transparent); color: #f2b33d; }
+.sa-text { font: 15px/1.55 var(--font, inherit); resize: vertical; min-height: 140px; }
+.sa-choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.sa-choices .chip { display: inline-flex; gap: 4px; align-items: center; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--surface-2); font-size: 13px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sa-sub { margin: 4px 0 0; font-size: 15px; }
+.sa-topics { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sa-topics a { display: grid; gap: 2px; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); color: inherit; text-decoration: none; transition: border-color .2s var(--ease), translate .2s var(--ease-out); }
+.sa-topics a:hover { border-color: var(--accent-text); translate: 2px 0; }
+.sa-topics a.is-best { border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); box-shadow: 0 0 0 1px var(--glow-soft) inset; }
+.sa-topics__title { font-weight: 600; }
+.sa-topics small { color: var(--text-2); }
+.sa-topics__why { font-size: 12px; opacity: .8; }
+.sa-actions--main .btn { flex: 1 1 auto; }
+.sa-history { display: grid; gap: 10px; }
+.sa-history__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sa-history__head .section-title { margin: 0; }
+.sa-history__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.sa-scan { display: flex; gap: 10px; align-items: center; padding: 8px; text-align: left; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: inherit; font: inherit; cursor: pointer; }
+.sa-scan img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; flex: none; }
+.sa-scan span { display: grid; gap: 2px; min-width: 0; }
+.sa-scan b, .sa-scan small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sa-scan small { color: var(--text-2); font-size: 12px; }
+.ais-quota { display: flex; gap: 6px; align-items: center; margin: 6px 0 0; }
+.ais-quota .ico { width: 14px; height: 14px; flex: none; }
+.ais-quota.is-low { color: #f2b33d; }
+
+/* ---------- Hareket istemeyen, düşük güçlü ve yüksek kontrastlı ortamlar ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ui-aurora i, #view.view-enter > .page, .generation-skeleton i::after, .skeleton-lines i::after { animation: none !important; }
+  .sa-result { transition: none; opacity: 1; translate: none; }
+}
+:root[data-a11y-motion] .ui-aurora i, :root[data-ui-motion-level="off"] .ui-aurora i,
+:root[data-a11y-motion] #view.view-enter > .page, :root[data-ui-motion-level="off"] #view.view-enter > .page,
+:root[data-a11y-motion] .generation-skeleton i::after, :root[data-ui-motion-level="off"] .generation-skeleton i::after,
+:root[data-a11y-motion] .skeleton-lines i::after, :root[data-ui-motion-level="off"] .skeleton-lines i::after { animation: none !important; }
+:root[data-a11y-motion] .sa-result, :root[data-ui-motion-level="off"] .sa-result { transition: none; opacity: 1; translate: none; }
+:root.lite .ui-aurora, :root.nogpu .ui-aurora, :root[data-a11y-contrast] .ui-aurora { display: none; }
+:root[data-a11y-contrast] :where(a.card, .hub-tile, .subj-card, .study-card, .discovery-tile, .lab-tile, .about-feat, .sa-scan, .subj-continue):hover { box-shadow: none; }

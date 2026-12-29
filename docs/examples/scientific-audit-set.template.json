@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "title": "Öğretmen incelemesi bekleyen örnek şablon",
+  "reviewedBy": "",
+  "reviewedAt": "",
+  "questions": [
+    {"id": "force-1", "prompt": "Sağa 12 N, sola 4 N kuvvet etki ediyor. Sağı pozitif alırsak net kuvvet kaç N?", "expectedAnswer": "8 N"},
+    {"id": "mole-1", "prompt": "m=36 g ve M=18 g/mol olan örnekte madde miktarı kaç mol?", "expectedAnswer": "2 mol"}
+  ]
+}

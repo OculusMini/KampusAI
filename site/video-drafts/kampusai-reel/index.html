@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KampüsAI — Reels taslağı</title>
+  <style>
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      src: url("../../../assets/vendor/fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      src: url("../../../assets/vendor/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      unicode-range: U+0100-024F, U+1E00-1EFF, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #050a0d; }
+    body { font-family: "Plus Jakarta Sans", Arial, sans-serif; }
+    canvas { display: block; width: 1080px; height: 1920px; }
+  </style>
+</head>
+<body>
+  <canvas id="reel" width="1080" height="1920" aria-label="KampüsAI Reels videosu"></canvas>
+  <script>
+    (() => {
+      const canvas = document.getElementById("reel");
+      const ctx = canvas.getContext("2d", { alpha: false });
+      const W = canvas.width;
+      const H = canvas.height;
+      const DURATION = 8;
+      const icon = new Image();
+      icon.src = "../../../assets/icons/icon-512.png";
+
+      const C = {
+        bg: "#050a0d",
+        panel: "#0d171a",
+        panel2: "#122125",
+        line: "rgba(160, 221, 213, .18)",
+        text: "#f4f8f7",
+        muted: "#a6b8b5",
+        teal: "#5fd3c4",
+        lime: "#cbf53f",
+        orange: "#ff704f",
+        blue: "#76a9ff",
+      };
+
+      const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+      const smooth = (v) => { v = clamp(v); return v * v * (3 - 2 * v); };
+      const pop = (t, start, span = 0.55) => smooth((t - start) / span);
+      const font = (size, weight = 600) => `${weight} ${size}px "Plus Jakarta Sans", Arial, sans-serif`;
+
+      function rounded(x, y, w, h, r, fill, stroke, lineWidth = 1) {
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, r);
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke) { ctx.lineWidth = lineWidth; ctx.strokeStyle = stroke; ctx.stroke(); }
+      }
+
+      function label(text, x, y, size, color = C.text, weight = 600, align = "left") {
+        ctx.font = font(size, weight);
+        ctx.fillStyle = color;
+        ctx.textAlign = align;
+        ctx.textBaseline = "alphabetic";
+        ctx.fillText(text, x, y);
+      }
+
+      function pill(text, x, y, w, accent, alpha = 1) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        rounded(x, y, w, 52, 26, "rgba(12, 26, 27, .92)", "rgba(111, 220, 202, .24)");
+        ctx.beginPath();
+        ctx.arc(x + 25, y + 26, 7, 0, Math.PI * 2);
+        ctx.fillStyle = accent;
+        ctx.fill();
+        label(text, x + 45, y + 34, 21, C.text, 650);
+        ctx.restore();
+      }
+
+      function drawBackground(t) {
+        ctx.fillStyle = C.bg;
+        ctx.fillRect(0, 0, W, H);
+
+        const halo = ctx.createRadialGradient(540, 865, 30, 540, 865, 980);
+        halo.addColorStop(0, "rgba(22, 132, 118, .27)");
+        halo.addColorStop(.52, "rgba(10, 56, 57, .17)");
+        halo.addColorStop(1, "rgba(5, 10, 13, 0)");
+        ctx.fillStyle = halo;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.save();
+        ctx.globalAlpha = .2;
+        ctx.strokeStyle = "rgba(95, 211, 196, .18)";
+        ctx.lineWidth = 1;
+        for (let x = 36; x < W; x += 88) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+        }
+        for (let y = 42; y < H; y += 88) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        }
+        ctx.restore();
+
+        for (let i = 0; i < 16; i++) {
+          const phase = t * (.18 + (i % 4) * .04) + i * 1.47;
+          const x = 60 + ((i * 173 + Math.sin(phase) * 34) % 960);
+          const y = 110 + ((i * 239 + Math.cos(phase) * 30) % 1690);
+          const size = 3 + (i % 3) * 2;
+          ctx.globalAlpha = .2 + .18 * Math.sin(phase * 1.5) ** 2;
+          ctx.fillStyle = i % 3 === 0 ? C.lime : C.teal;
+          rounded(x, y, size, size, size, ctx.fillStyle);
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function drawHeadline(t) {
+        const a = pop(t, .05, .6);
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.translate(0, 28 * (1 - a));
+        label("LİSE + YKS İÇİN", 86, 190, 25, C.teal, 750);
+
+        ctx.shadowColor = "rgba(255, 112, 79, .32)";
+        ctx.shadowBlur = 26;
+        label("Ders • tekrar • deneme", 82, 300, 62, C.orange, 800);
+        ctx.shadowBlur = 0;
+        label("KampüsAI'de bir arada", 82, 386, 64, C.text, 800);
+
+        rounded(84, 422, 194, 6, 3, C.lime);
+        rounded(290, 422, 80, 6, 3, "rgba(95, 211, 196, .32)");
+        ctx.restore();
+      }
+
+      function drawDashboard(t) {
+        const a = pop(t, .35, .75);
+        const slide = 54 * (1 - a);
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.translate(0, slide);
+
+        ctx.shadowColor = "rgba(0, 0, 0, .55)";
+        ctx.shadowBlur = 48;
+        ctx.shadowOffsetY = 24;
+        rounded(70, 520, 940, 656, 36, "#0b1518", "rgba(143, 218, 207, .28)", 2);
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+
+        const screenGlow = ctx.createLinearGradient(72, 520, 950, 1170);
+        screenGlow.addColorStop(0, "rgba(21, 71, 67, .42)");
+        screenGlow.addColorStop(1, "rgba(7, 17, 20, .08)");
+        rounded(73, 523, 934, 650, 34, screenGlow);
+
+        // App window chrome
+        ctx.beginPath();
+        ctx.moveTo(106, 525); ctx.lineTo(974, 525);
+        ctx.strokeStyle = "rgba(163, 224, 215, .18)"; ctx.lineWidth = 2; ctx.stroke();
+        [0, 1, 2].forEach((i) => {
+          ctx.beginPath(); ctx.arc(113 + i * 24, 557, 5.5, 0, Math.PI * 2);
+          ctx.fillStyle = [C.orange, C.lime, C.teal][i]; ctx.fill();
+        });
+        label("KAMPÜSAI  /  ÇALIŞMA ALANI", 178, 565, 16, "#8ea7a3", 700);
+
+        // Main dashboard
+        rounded(102, 594, 576, 536, 24, "rgba(14, 27, 30, .96)", "rgba(143, 218, 207, .15)");
+        label("Bugünkü çalışma", 137, 645, 29, C.text, 750);
+        label("Küçük adımlar, düzenli tekrar.", 137, 679, 17, C.muted, 500);
+
+        rounded(132, 710, 516, 150, 18, "rgba(32, 67, 63, .62)", "rgba(95, 211, 196, .24)");
+        rounded(154, 733, 46, 46, 14, "rgba(95, 211, 196, .19)");
+        ctx.strokeStyle = C.teal; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(177, 756, 12, -.9, 2.4); ctx.stroke();
+        label("Konu anlatımı", 220, 749, 23, C.text, 700);
+        label("Matematik  ·  Fonksiyonlar", 220, 780, 17, C.muted, 550);
+        label("Derse devam et", 220, 827, 15, C.teal, 700);
+        rounded(530, 732, 90, 33, 16, "rgba(203, 245, 63, .12)", "rgba(203, 245, 63, .28)");
+        label("PLAN", 575, 754, 13, C.lime, 800, "center");
+
+        // Three feature tiles, staggered in
+        const tileY = 885;
+        const tileData = [
+          { x: 132, w: 158, title: "Hap kartlar", sub: "Kısa tekrar", color: C.lime, start: 1.4 },
+          { x: 307, w: 158, title: "Yanlış defteri", sub: "Yeniden dene", color: C.orange, start: 2.0 },
+          { x: 482, w: 166, title: "Deneme takibi", sub: "Gelişimi gör", color: C.blue, start: 2.6 },
+        ];
+        tileData.forEach((d, i) => {
+          const k = pop(t, d.start, .5);
+          ctx.save(); ctx.globalAlpha = k;
+          ctx.translate(0, 28 * (1 - k));
+          rounded(d.x, tileY, d.w, 174, 17, "rgba(23, 39, 42, .98)", "rgba(153, 210, 202, .15)");
+          ctx.beginPath(); ctx.arc(d.x + 29, tileY + 32, 7, 0, Math.PI * 2); ctx.fillStyle = d.color; ctx.fill();
+          label(d.title, d.x + 18, tileY + 83, i === 1 ? 15 : 16, C.text, 700);
+          label(d.sub, d.x + 18, tileY + 113, 14, C.muted, 500);
+          rounded(d.x + 18, tileY + 139, d.w - 36, 4, 2, "rgba(143, 218, 207, .17)");
+          const prog = clamp((t - d.start) / 2.1);
+          rounded(d.x + 18, tileY + 139, (d.w - 36) * prog, 4, 2, d.color);
+          ctx.restore();
+        });
+
+        // AI tutor panel
+        rounded(702, 594, 276, 536, 24, "rgba(11, 22, 25, .98)", "rgba(95, 211, 196, .22)");
+        ctx.beginPath(); ctx.arc(739, 635, 13, 0, Math.PI * 2); ctx.fillStyle = C.teal; ctx.fill();
+        ctx.beginPath(); ctx.arc(739, 635, 5, 0, Math.PI * 2); ctx.fillStyle = "#06211e"; ctx.fill();
+        label("Soru asistanı", 765, 643, 22, C.text, 750);
+        label("Birlikte düşünelim", 728, 684, 15, C.muted, 500);
+
+        const chatA = pop(t, 1.05, .6);
+        ctx.save(); ctx.globalAlpha = chatA;
+        rounded(727, 711, 220, 126, 17, "rgba(28, 48, 51, .95)");
+        label("Sorunu yaz, fotoğrafla", 745, 751, 15, C.text, 600);
+        label("ya da sesle anlat.", 745, 777, 15, C.text, 600);
+        rounded(745, 798, 138, 23, 11, "rgba(95, 211, 196, .15)");
+        label("Yeni soru", 814, 815, 12, C.teal, 700, "center");
+        ctx.restore();
+
+        const chatB = pop(t, 2.0, .55);
+        ctx.save(); ctx.globalAlpha = chatB;
+        rounded(744, 859, 206, 102, 17, "rgba(34, 63, 59, .82)");
+        label("Adım adım", 762, 899, 16, C.lime, 700);
+        label("çözümle ilerle.", 762, 927, 16, C.text, 600);
+        ctx.restore();
+
+        // Circular study progress on right panel
+        const ringA = pop(t, 3.0, .75);
+        ctx.save(); ctx.globalAlpha = ringA;
+        ctx.beginPath(); ctx.arc(840, 1035, 34, 0, Math.PI * 2); ctx.strokeStyle = "rgba(143, 218, 207, .16)"; ctx.lineWidth = 7; ctx.stroke();
+        ctx.beginPath(); ctx.arc(840, 1035, 34, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2) * clamp((t - 3) / 2.8)); ctx.strokeStyle = C.lime; ctx.lineWidth = 7; ctx.lineCap = "round"; ctx.stroke();
+        label("PLAN", 840, 1041, 13, C.text, 800, "center");
+        label("Ders programı", 890, 1032, 17, C.text, 700);
+        label("hedefini izle", 890, 1059, 14, C.muted, 500);
+        ctx.restore();
+
+        // moving glints across the window
+        ctx.save();
+        ctx.globalAlpha = .5 * (1 - pop(t, 6.1, .9));
+        const glintX = 140 + ((t * 180) % 740);
+        const glint = ctx.createLinearGradient(glintX, 590, glintX + 100, 1100);
+        glint.addColorStop(0, "rgba(255,255,255,0)");
+        glint.addColorStop(.5, "rgba(150,255,229,.08)");
+        glint.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = glint;
+        ctx.fillRect(glintX, 590, 100, 530);
+        ctx.restore();
+        ctx.restore();
+      }
+
+      function drawBelow(t) {
+        const a = pop(t, .85, .8);
+        ctx.save(); ctx.globalAlpha = a;
+        label("Konu anlatımı  ·  Soru asistanı  ·  Tekrar  ·  Deneme", 540, 1268, 22, "#b5c9c5", 600, "center");
+        rounded(173, 1320, 734, 2, 1, "rgba(143, 218, 207, .18)");
+
+        if (icon.complete && icon.naturalWidth) {
+          ctx.save();
+          ctx.shadowColor = "rgba(95, 211, 196, .24)"; ctx.shadowBlur = 25;
+          ctx.drawImage(icon, 236, 1413, 116, 116);
+          ctx.restore();
+        } else {
+          rounded(236, 1413, 116, 116, 25, "rgba(95, 211, 196, .18)", "rgba(95, 211, 196, .35)");
+          label("K", 294, 1497, 65, C.teal, 800, "center");
+        }
+        label("KampüsAI", 379, 1473, 57, C.text, 800);
+        label("YKS için yapay zekâ çalışma asistanı", 381, 1510, 20, C.muted, 600);
+
+        const cta = pop(t, 4.7, .6);
+        ctx.save(); ctx.globalAlpha = cta;
+        rounded(236, 1590, 610, 92, 46, "rgba(203, 245, 63, .96)");
+        label("KampüsAI'yi keşfet", 541, 1648, 29, "#0a120d", 800, "center");
+        ctx.beginPath(); ctx.moveTo(785, 1635); ctx.lineTo(805, 1635); ctx.lineTo(796, 1626); ctx.moveTo(805, 1635); ctx.lineTo(796, 1644);
+        ctx.strokeStyle = "#0a120d"; ctx.lineWidth = 3; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.stroke();
+        label("kampusai.alperenayleon-67a.workers.dev/uygulama", 540, 1735, 19, "#8fa6a1", 500, "center");
+        ctx.restore();
+        ctx.restore();
+      }
+
+      function drawEndCard(t) {
+        const k = pop(t, 6.35, .7);
+        if (k <= 0) return;
+        ctx.save();
+        ctx.globalAlpha = k * .94;
+        ctx.fillStyle = "#050a0d";
+        ctx.fillRect(0, 500, W, 1050);
+        const glow = ctx.createRadialGradient(540, 950, 10, 540, 950, 520);
+        glow.addColorStop(0, "rgba(30, 163, 144, .22)");
+        glow.addColorStop(1, "rgba(5, 10, 13, 0)");
+        ctx.fillStyle = glow; ctx.fillRect(0, 500, W, 1050);
+
+        if (icon.complete && icon.naturalWidth) ctx.drawImage(icon, 389, 748, 302, 302);
+        label("KampüsAI", 540, 1170, 74, C.text, 800, "center");
+        label("Lise ve YKS için çalışma asistanın", 540, 1222, 26, C.muted, 600, "center");
+        rounded(348, 1300, 384, 7, 4, C.lime);
+        ctx.restore();
+      }
+
+      function draw(t) {
+        drawBackground(t);
+        drawHeadline(t);
+        drawDashboard(t);
+        drawBelow(t);
+        drawEndCard(t);
+      }
+
+      let rafId = 0;
+      window.reelReady = new Promise((resolve) => {
+        const ready = async () => {
+          try { await document.fonts.ready; } catch {}
+          if (icon.complete && icon.naturalWidth) resolve(true);
+          else icon.addEventListener("load", () => resolve(true), { once: true });
+          if (icon.complete && !icon.naturalWidth) resolve(false);
+        };
+        ready();
+      });
+
+      window.previewAt = (seconds = 3) => {
+        cancelAnimationFrame(rafId);
+        draw(clamp(seconds, 0, DURATION));
+      };
+
+      window.recordReel = async () => {
+        await window.reelReady;
+        const types = [
+          "video/mp4;codecs=avc1.42001f",
+          "video/mp4;codecs=avc1",
+          "video/mp4",
+          "video/webm;codecs=vp9",
+          "video/webm",
+        ];
+        const mimeType = types.find((type) => MediaRecorder.isTypeSupported(type));
+        if (!mimeType) throw new Error("This browser cannot record MP4 or WebM.");
+        const stream = canvas.captureStream(30);
+        const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 5_000_000 });
+        const chunks = [];
+        recorder.ondataavailable = (event) => { if (event.data && event.data.size) chunks.push(event.data); };
+        const stopped = new Promise((resolve, reject) => {
+          recorder.onstop = resolve;
+          recorder.onerror = (event) => reject(event.error || new Error("Recording failed."));
+        });
+        const startedAt = performance.now();
+        recorder.start(200);
+        await new Promise((resolve) => {
+          const tick = (now) => {
+            const seconds = (now - startedAt) / 1000;
+            draw(Math.min(seconds, DURATION));
+            if (seconds >= DURATION) resolve();
+            else rafId = requestAnimationFrame(tick);
+          };
+          rafId = requestAnimationFrame(tick);
+        });
+        recorder.stop();
+        await stopped;
+        stream.getTracks().forEach((track) => track.stop());
+        const blob = new Blob(chunks, { type: mimeType });
+        const bytes = new Uint8Array(await blob.arrayBuffer());
+        let binary = "";
+        const chunkSize = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunkSize) {
+          binary += String.fromCharCode(...bytes.subarray(i, Math.min(i + chunkSize, bytes.length)));
+        }
+        return { mimeType, base64: btoa(binary), bytes: bytes.length, durationSeconds: DURATION };
+      };
+
+      draw(0);
+      window.reelReady;
+    })();
+  </script>
+</body>
+</html>

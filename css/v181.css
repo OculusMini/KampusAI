@@ -1,0 +1,143 @@
+/* =========================================================
+   v181.css — hedefe göre ana ekran, doğal ses indirme
+   Hareket yalnız transform/opacity; hareket azaltmada kapanır.
+   ========================================================= */
+
+/* ---------- Hedefin ne? (goal-home.js) ---------- */
+.goal-card,
+.goal-panel {
+  margin: 18px 0 6px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 16px);
+  background: var(--surface);
+  text-align: left;
+}
+.goal-panel { margin: 0 0 18px; }
+.goal-panel h2 { margin: 0 0 4px; font-size: 17px; }
+.goal-card__head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+.goal-card__head h2 { margin: 0 0 2px; font-size: 18px; }
+.goal-card__head p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.goal-card__icon {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.goal-card__icon .ico { width: 20px; height: 20px; }
+.goal-card__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+}
+.goal-chip {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.18s var(--ease, ease), border-color 0.18s var(--ease, ease), background-color 0.18s var(--ease, ease);
+}
+.goal-chip:hover { border-color: var(--accent); }
+.goal-chip:active { transform: scale(0.98); }
+.goal-chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.goal-chip__icon { grid-row: 1 / 3; display: grid; place-items: center; color: var(--accent-text); }
+.goal-chip__icon .ico { width: 20px; height: 20px; }
+.goal-chip b { font-size: 14px; }
+.goal-chip small { color: var(--muted); font-size: 12px; line-height: 1.35; }
+.goal-card__skip { margin-top: 10px; }
+.goal-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 10px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  vertical-align: middle;
+}
+.goal-tag .ico { width: 14px; height: 14px; }
+@media (max-width: 520px) {
+  .goal-card__grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .goal-chip { transition: none; }
+}
+[data-a11y-motion] .goal-chip { transition: none; }
+
+/* ---------- Konuyu pekiştir: tek bölüm, mod seçimi (curriculum.js practiceHub) ---------- */
+.practice-hub__lead { margin: -4px 0 0; }
+.practice-hub__modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.practice-hub__mode {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s var(--ease, ease), background-color 0.18s var(--ease, ease), transform 0.18s var(--ease, ease);
+}
+.practice-hub__mode:hover { border-color: var(--accent); }
+.practice-hub__mode:active { transform: scale(0.98); }
+.practice-hub__mode .ico { flex: none; width: 20px; height: 20px; color: var(--accent-text); }
+.practice-hub__mode b { display: block; font-size: 14px; }
+.practice-hub__mode small { display: block; color: var(--muted); font-size: 12px; line-height: 1.3; }
+.practice-hub__mode[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+/* Panelde aracın kendi kartı çerçevesiz görünür; başlığı üstteki mod düğmesinde.
+   Cam/petrol temaları kartı :root[data-ui-style] seçicileriyle boyar; burada yalnız bu bölüm için geri alınır. */
+:root .practice-hub .practice-hub__panel > .card {
+  margin: 0 !important;
+  padding: 14px 0 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.practice-hub .practice-hub__panel > .card::before,
+.practice-hub .practice-hub__panel > .card::after { content: none; }
+.practice-hub .practice-hub__panel > .card > h2,
+.practice-hub .practice-hub__panel .cards-card__head h2 { display: none; }
+.practice-hub .practice-hub__panel .cards-card__head { justify-content: flex-end; margin-bottom: 4px; }
+.practice-hub__panel:not([hidden]) { animation: practice-in 0.22s var(--ease, ease) both; }
+@keyframes practice-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .practice-hub__mode { transition: none; }
+  .practice-hub__panel:not([hidden]) { animation: none; }
+}
+[data-a11y-motion] .practice-hub__mode { transition: none; }
+[data-a11y-motion] .practice-hub__panel:not([hidden]) { animation: none; }
+
+/* ---------- İnternetsiz doğal ses (a11y.js) ---------- */
+.a11y-piper { flex-wrap: wrap; }
+.a11y-piper__bar { flex-basis: 100%; width: 100%; height: 6px; margin-top: 6px; accent-color: var(--accent); }
+

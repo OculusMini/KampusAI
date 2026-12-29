@@ -1,0 +1,15 @@
+/* Çapraz kontrol: denetim etiketinin yanında durur; durum metin + simge + çerçeve biçimiyle ayrılır, renk yalnız destektir. */
+#view .msg__checks { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; margin-top: 10px; }
+#view .msg__checks > * { flex: 1 1 300px; min-width: 0; margin-top: 0; }
+#view .cross-check { --tone: var(--muted); display: flex; align-items: flex-start; gap: 8px; min-height: 44px; padding: 11px 12px; border: 1px solid var(--border-strong); border-color: color-mix(in srgb, var(--tone) 55%, var(--border)); border-radius: 12px; background: var(--surface-solid, var(--surface)); color: var(--text); font-size: 13.5px; line-height: 1.45; }
+#view .cross-check--same { --tone: var(--good); }
+#view .cross-check--different { --tone: var(--warn); border-width: 2px; }
+#view .cross-check--none, #view .cross-check--busy { border-style: dashed; }
+#view .cross-check > .ico { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--tone); }
+#view .cross-check > div { flex: 1 1 auto; min-width: 0; }
+#view .cross-check p { margin: 0; color: var(--text-2); overflow-wrap: anywhere; }
+#view .cross-check dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 8px 0; }
+#view .cross-check dl > div { min-width: 0; padding: 7px 10px; border-radius: 8px; background: color-mix(in srgb, var(--tone) 9%, transparent); }
+#view .cross-check dt { font-size: 13px; color: var(--text-2); }
+#view .cross-check dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.cross-setting { min-width: 0; margin: 0; padding: 0; border: 0; }

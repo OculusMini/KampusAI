@@ -1,0 +1,51 @@
+/* =========================================================
+   v151.css — 1.51
+   • Dil pratiği: İngilizce + Almanca ortak akış, rol oyunu, dinle-yaz (language-practice.js)
+   ========================================================= */
+
+/* ---------------- Dil pratiği ---------------- */
+.lang-choice { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.lp-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.lp-level { display: grid; grid-template-columns: auto minmax(80px, 1fr); gap: 10px; align-items: center; font-size: 13.5px; color: var(--text-2); margin: 8px 0 0; }
+.lp-role { list-style: none; display: flex; gap: 6px; padding: 0; margin: 8px 0; }
+.lp-role li { flex: 1; height: 6px; border-radius: 3px; background: var(--surface-2); }
+.lp-role li.is-done { background: var(--good, #3fb950); }
+.lp-role li.is-now { background: var(--accent); }
+.lp-bubble { position: relative; padding: 12px 14px; border-radius: 14px 14px 14px 4px; background: var(--accent-soft); max-width: 46ch; }
+.lp-dict { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-right: 6px; }
+.lp-dict b { padding: 1px 6px; border-radius: 6px; font-weight: 600; }
+.lp-dict b.is-ok { background: color-mix(in srgb, #3fb950 22%, transparent); }
+.lp-dict b.is-bad { background: color-mix(in srgb, var(--bad) 22%, transparent); text-decoration: line-through; }
+.a11y-voice { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.a11y-voice .select { max-width: 220px; }
+
+/* ---------------- Aktarım ve hata analizi ---------------- */
+
+/* ---------------- Yeni oyunlar ---------------- */
+.nl-q { font-size: 34px; text-align: center; margin: 18px 0 26px; }
+.nl-line { position: relative; height: 70px; margin: 0 14px 10px; cursor: crosshair; touch-action: none; outline-offset: 6px; }
+.nl-track { position: absolute; left: 0; right: 0; top: 28px; height: 4px; border-radius: 2px; background: var(--text-2); }
+.nl-tick { position: absolute; top: 20px; transform: translateX(-50%); font-size: 12px; padding-top: 18px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.nl-tick::before { content: ""; position: absolute; left: 50%; top: 0; width: 2px; height: 20px; background: var(--text-2); }
+.nl-cursor, .nl-true { position: absolute; top: 6px; width: 4px; height: 48px; margin-left: -2px; border-radius: 2px; }
+.nl-cursor { background: var(--accent); }
+.nl-true { background: #3fb950; box-shadow: 0 0 0 3px color-mix(in srgb, #3fb950 30%, transparent); }
+.nl-msg, .so-msg { text-align: center; min-height: 1.4em; font-weight: 600; }
+.bu-q { font-size: 26px; font-weight: 700; text-align: center; margin: 16px 0; }
+.so-q { font-size: 17px; margin: 10px 0; }
+.so-items { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.so-item { min-height: 44px; }
+.so-picked { min-height: 44px; display: grid; gap: 4px; padding-left: 22px; margin: 8px 0; }
+.so-picked li { padding: 6px 10px; border-radius: var(--radius-sm); background: var(--surface-2); }
+.so-picked li.is-ok { background: color-mix(in srgb, #3fb950 22%, var(--surface-2)); }
+.so-picked li.is-bad { background: color-mix(in srgb, var(--bad) 20%, var(--surface-2)); }
+.so-picked small { color: var(--text-2); margin-left: 6px; }
+
+/* ---------------- Çoklu sensör metrikleri ---------------- */
+
+/* ---------------- Tanıtım rehberi ---------------- */
+
+/* ---------------- pH metre (kadran + dijital ekran) ---------------- */
+@keyframes phBlink { 50% { opacity: .3; } }
+.eko-balance { font-size: 13px; color: var(--text-2); }
+.eko-jar { height: 340px; }

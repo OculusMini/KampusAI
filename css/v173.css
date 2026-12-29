@@ -1,0 +1,63 @@
+/* =========================================================
+   v173.css — yeni sürüm kartı, hata bildirimi, denemelerden plan
+   ========================================================= */
+
+/* ---------- Yeni sürüm kartı (update-notice.js) ---------- */
+.update-notice {
+  position: fixed; right: 20px; bottom: 20px; z-index: 85;
+  display: flex; gap: 12px; align-items: flex-start;
+  width: min(380px, calc(100vw - 24px)); padding: 14px 12px 14px 14px;
+  border: 1px solid var(--border-strong); border-radius: var(--radius);
+  background: var(--bg-drawer); color: var(--text); box-shadow: var(--shadow);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  opacity: 0; transform: translateY(12px); transition: opacity .25s var(--ease), transform .25s var(--ease);
+}
+.update-notice.is-in { opacity: 1; transform: none; }
+.update-notice__icon {
+  flex: none; display: grid; place-items: center; width: 34px; height: 34px;
+  border-radius: 50%; background: var(--accent-soft); color: var(--accent-text);
+}
+.update-notice__icon .ico { width: 18px; height: 18px; }
+.update-notice__body { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.update-notice__body strong { font-size: 15px; }
+.update-notice__notes { margin: 4px 0 0; padding-left: 18px; color: var(--text-2); font-size: 13px; display: grid; gap: 2px; }
+.update-notice__file { font-size: 13px; color: var(--text-2); }
+.update-notice__file summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.update-notice__file p { margin: 0 0 8px; }
+.update-notice__file code { overflow-wrap: anywhere; }
+.update-notice__backup { margin: 4px 0 0; font-size: 13px; }
+.update-notice__actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.update-notice__close {
+  flex: none; display: grid; place-items: center; width: 30px; height: 30px; margin: -4px -2px 0 0;
+  border: 0; border-radius: 50%; background: none; color: var(--text-2); cursor: pointer;
+}
+.update-notice__close:hover { background: var(--surface-2); color: var(--text); }
+.update-notice__close .ico { width: 16px; height: 16px; }
+@media (max-width: 860px) {
+  .update-notice {
+    left: 12px; right: 12px; width: auto;
+    bottom: calc(76px + max(env(safe-area-inset-bottom, 0px), var(--nb, 0px)));
+  }
+}
+@media (prefers-reduced-motion: reduce) { .update-notice { transition: none; transform: none; } }
+
+/* ---------- Hata bildir penceresi (contact.js) ---------- */
+.contact-report { display: grid; gap: 12px; }
+.contact-report p { margin: 0; color: var(--text-2); }
+.contact-report__details {
+  margin: 0; max-height: 180px; overflow: auto; padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface-head); color: var(--text-2);
+  font: 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; word-break: break-word;
+}
+.contact-report__alt { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ---------- Denemelerden plan (exam-plan.js) ---------- */
+.exam-plan { display: grid; gap: 12px; }
+.exam-plan > .hint { margin: 0; }
+.exam-plan__why { display: grid; gap: 10px; margin: 4px 0 14px; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.exam-plan__why .hint { margin: 0; }
+.exam-plan__why .bar-row__val { white-space: nowrap; }
+.exam-plan__warn { display: flex; gap: 6px; align-items: flex-start; }
+.exam-plan__warn .ico { flex: none; width: 15px; height: 15px; margin-top: 2px; }
+.modal--exam-plan .week { margin-top: 4px; }

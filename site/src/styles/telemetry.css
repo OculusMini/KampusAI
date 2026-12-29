@@ -1,0 +1,169 @@
+/* =========================================================
+   telemetry.css — canlı sistem durumu, radar taraması, kod sütunları, parıltılar, Pardus/Linux kurulum kutusu
+   Yalnız transform/opacity canlandırılır; panel ekrandayken çalışır. Sade hareket (.reduce-motion veya
+   prefers-reduced-motion) açıkken hepsi durur. 3B sahneye ve kaydırma istasyonlarına dokunmaz.
+   ========================================================= */
+:root {
+  --ok: #cbf53f;
+  --warn: #ffb547;
+  --tm-bg: rgba(10, 13, 8, 0.62);
+}
+
+/* ---------- Radar ---------- */
+.radar {
+  position: relative; flex: none; width: 64px; height: 64px; border-radius: 50%; overflow: hidden;
+  background:
+    repeating-radial-gradient(circle, transparent 0 9px, rgba(203, 245, 63, 0.14) 9px 10px),
+    radial-gradient(circle, rgba(203, 245, 63, 0.1), rgba(203, 245, 63, 0.02) 70%);
+  box-shadow: inset 0 0 0 1px rgba(203, 245, 63, 0.28), 0 0 30px -8px rgba(203, 245, 63, 0.45);
+}
+.radar::before, .radar::after { content: ''; position: absolute; background: rgba(203, 245, 63, 0.16); }
+.radar::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+.radar::after { top: 50%; left: 0; right: 0; height: 1px; }
+.radar i {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(203, 245, 63, 0.55), rgba(203, 245, 63, 0.12) 22%, transparent 32%);
+  animation: radar-sweep 2.8s linear infinite; will-change: transform;
+}
+.radar b {
+  position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%;
+  background: var(--lime-2); box-shadow: 0 0 8px var(--lime);
+  /* --r: merkezden uzaklık (0–1, yarıçapa oranla) */
+  transform: rotate(var(--a)) translateY(calc(var(--r) * -32px)) rotate(calc(-1 * var(--a)));
+  opacity: 0; animation: radar-blip 2.8s linear infinite;
+}
+.radar b:nth-of-type(1) { animation-delay: 0.3s; } .radar b:nth-of-type(2) { animation-delay: 1.23s; } .radar b:nth-of-type(3) { animation-delay: 2.04s; }
+.radar--sm { width: 18px; height: 18px; box-shadow: inset 0 0 0 1px rgba(203, 245, 63, 0.35); }
+.radar--sm::before, .radar--sm::after { display: none; }
+@keyframes radar-sweep { to { transform: rotate(360deg); } }
+@keyframes radar-blip { 0% { opacity: 0; } 4% { opacity: 1; } 40% { opacity: 0.15; } 100% { opacity: 0; } }
+
+/* ---------- Açılıştaki canlı durum rozeti ---------- */
+.live-pill {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; padding: 7px 14px 7px 8px;
+  border: 1px solid var(--line-2); border-radius: 999px; color: var(--muted);
+  background: rgba(14, 17, 11, 0.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+.live-pill:hover { border-color: rgba(203, 245, 63, 0.45); color: var(--text); }
+.live-pill[data-state='ok'] .live-pill__t::before, .live-pill[data-state='warn'] .live-pill__t::before {
+  content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; vertical-align: 1px;
+  background: var(--ok); box-shadow: 0 0 10px var(--ok); animation: tm-pulse 2s ease-in-out infinite;
+}
+.live-pill[data-state='warn'] .live-pill__t::before { background: var(--warn); box-shadow: 0 0 10px var(--warn); }
+@keyframes tm-pulse { 50% { opacity: 0.35; transform: scale(0.8); } }
+
+/* ---------- Sistem durumu paneli ---------- */
+.telemetry {
+  position: relative; overflow: hidden; margin-top: clamp(40px, 6vw, 72px); padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--line-2); border-radius: calc(var(--radius) + 6px);
+  -webkit-backdrop-filter: blur(16px) saturate(130%); backdrop-filter: blur(16px) saturate(130%);
+  box-shadow: 0 40px 120px -60px rgba(203, 245, 63, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  isolation: isolate;
+}
+.telemetry::before {
+  content: ''; position: absolute; inset: -40% -10% auto auto; width: 60%; height: 120%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(203, 245, 63, 0.12), transparent 70%);
+}
+.telemetry__matrix {
+  position: absolute; inset: 0; z-index: -1; display: flex; justify-content: space-between; gap: 18px; padding: 0 12px;
+  pointer-events: none; overflow: hidden; opacity: 0.12;
+  -webkit-mask: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent);
+  mask: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent);
+}
+.telemetry__matrix span {
+  font-family: var(--mono); font-size: 11px; line-height: 1.9; color: var(--lime); writing-mode: vertical-rl; white-space: nowrap;
+  animation: tm-rain 38s linear infinite; will-change: transform;
+}
+.telemetry__matrix span:nth-child(even) { animation-duration: 52s; animation-direction: reverse; color: var(--teal); }
+.telemetry__matrix span:nth-child(3n) { animation-duration: 44s; }
+@keyframes tm-rain { from { transform: translateY(-50%); } to { transform: translateY(10%); } }
+.telemetry__head { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+.telemetry__title { flex: 1; min-width: 0; }
+.telemetry__title .eyebrow { margin: 0 0 4px; }
+.telemetry__title h3 { margin: 0; font-size: clamp(22px, 3vw, 32px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+.telemetry__clock { margin: 0; color: var(--faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.telemetry__group { margin: 18px 0 8px; color: var(--faint); }
+.telemetry__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.tm {
+  position: relative; overflow: hidden; display: grid; gap: 4px; padding: 14px 14px 16px;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--tm-bg);
+  transition: border-color 0.35s var(--ease), transform 0.35s var(--ease);
+}
+.tm:hover { border-color: rgba(203, 245, 63, 0.35); transform: translateY(-2px); }
+.tm__k { color: var(--faint); font-size: 10.5px; }
+.tm__v { font-family: var(--mono); font-size: clamp(15px, 1.6vw, 19px); font-weight: 600; letter-spacing: -0.01em; color: var(--text); font-variant-numeric: tabular-nums; }
+.tm__s { color: var(--muted); font-size: 12.5px; line-height: 1.4; min-height: 1.4em; }
+.tm::after { content: ''; position: absolute; left: 14px; top: 16px; width: 6px; height: 6px; border-radius: 50%; display: none; }
+.tm[data-state='ok']::after, .tm[data-state='warn']::after { display: block; left: auto; right: 14px; background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+.tm[data-state='warn']::after { background: var(--warn); box-shadow: 0 0 10px var(--warn); }
+.tm[data-state='warn'] .tm__v { color: var(--warn); }
+/* Ölçülürken üzerinden geçen tarama ışığı */
+.tm__scan {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, rgba(203, 245, 63, 0.14) 50%, transparent 70%);
+  transform: translateX(-100%); opacity: 0;
+}
+.tm[data-state='wait'] .tm__scan { opacity: 1; animation: tm-scan 1.4s var(--ease) infinite; }
+@keyframes tm-scan { to { transform: translateX(100%); } }
+.telemetry__note { margin: 16px 0 0; color: var(--faint); font-size: 12.5px; }
+
+/* ---------- Parıltı: birincil düğme (başlık harflere bölündüğü için metne kırpılmış degrade kullanılmaz) ---------- */
+.btn--lime { position: relative; overflow: hidden; isolation: isolate; }
+.btn--lime::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+.btn--lime:hover::after { transform: translateX(120%); transition: transform 0.8s var(--ease); }
+
+/* ---------- Pardus / Linux kurulum kutusu ---------- */
+.linux-guide {
+  position: relative; margin-top: 22px; padding: 4px 22px; border: 1px solid var(--line-2); border-radius: var(--radius);
+}
+.linux-guide summary {
+  display: flex; align-items: center; gap: 12px; padding: 16px 0; cursor: pointer; list-style: none; font-weight: 600;
+}
+.linux-guide summary::-webkit-details-marker { display: none; }
+.linux-guide summary::after { content: '+'; margin-left: auto; font-family: var(--mono); font-size: 18px; color: var(--lime); transition: transform 0.3s var(--ease); }
+.linux-guide[open] summary::after { transform: rotate(45deg); }
+.linux-guide__k { padding: 3px 9px; border-radius: 999px; background: rgba(203, 245, 63, 0.12); color: var(--lime); }
+.linux-guide__steps { margin: 0; padding: 0 0 20px 20px; display: grid; gap: 16px; }
+.linux-guide__steps li { padding-left: 4px; }
+.linux-guide__steps li::marker { font-family: var(--mono); color: var(--lime); }
+.linux-guide__steps p { margin: 6px 0; color: var(--muted); }
+.linux-guide__steps .hint { font-size: 13px; color: var(--faint); }
+.linux-guide code { font-family: var(--mono); font-size: 12.5px; }
+.cmd {
+  display: flex; align-items: center; gap: 10px; margin: 8px 0; padding: 10px 10px 10px 14px; border-radius: 12px;
+  background: rgba(5, 7, 4, 0.75); border: 1px solid var(--line);
+}
+.cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; color: var(--lime-2); scrollbar-width: thin; }
+.cmd__copy {
+  flex: none; padding: 6px 10px; border: 1px solid var(--line-2); border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+.cmd__copy:hover, .cmd__copy.is-done { color: var(--lime-ink); background: var(--lime); border-color: var(--lime); }
+
+/* ---------- Telefon ---------- */
+@media (max-width: 900px) {
+  .telemetry__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .telemetry__head { flex-wrap: wrap; gap: 12px; }
+  .telemetry__clock { width: 100%; }
+  .radar { width: 48px; height: 48px; }
+  .radar b { transform: rotate(var(--a)) translateY(calc(var(--r) * -24px)) rotate(calc(-1 * var(--a))); }
+  .telemetry__matrix span:nth-child(n + 4) { display: none; }
+  .linux-guide { padding: 2px 14px; }
+}
+
+/* ---------- Sade hareket ---------- */
+.reduce-motion :is(.radar i, .radar b, .telemetry__matrix span, .tm__scan),
+.reduce-motion .live-pill__t::before { animation: none !important; }
+.reduce-motion .radar b { opacity: 0.8; }
+@media (prefers-reduced-motion: reduce) {
+  .radar i, .radar b, .telemetry__matrix span, .tm__scan, .live-pill__t::before { animation: none !important; }
+  .radar b { opacity: 0.8; }
+  .btn--lime:hover::after { transition: none; }
+}

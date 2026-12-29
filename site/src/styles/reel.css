@@ -1,0 +1,65 @@
+/* ---------- Dikey tanıtım (1.78) ---------- */
+#yeni-surum .eyebrow .num {
+  color: var(--lime-ink);
+  background: var(--lime);
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+#yeni-surum .cta-row {
+  margin: 22px 0 14px;
+}
+
+/* 3B sahne yoksa telefonun yerine kapak görseli ve oynat düğmesi */
+.reel-fallback {
+  display: none;
+}
+.no-webgl .reel-fallback {
+  display: block;
+  position: relative;
+  flex: none;
+  width: min(300px, 72vw);
+  aspect-ratio: 9 / 16;
+  padding: 0;
+  border: 1px solid var(--line-2);
+  border-radius: 30px;
+  overflow: hidden;
+  background: #000;
+  cursor: pointer;
+  box-shadow: 0 0 80px -24px rgba(203, 245, 63, 0.5);
+}
+.no-webgl .reel-fallback img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+@media (max-width: 760px) {
+  .no-webgl #yeni-surum .split__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Büyük oynatıcı dikey videoda 9:16 çerçeveye geçer */
+.video-modal.is-vertical {
+  width: min(calc((100vh - 48px) * 9 / 16), calc(100vw - 32px), 520px);
+  width: min(calc((100dvh - 48px) * 9 / 16), calc(100vw - 32px), 520px);
+}
+.video-modal.is-vertical .video-modal__frame {
+  aspect-ratio: 9 / 16;
+  border-radius: 26px;
+}
+.video-modal.is-vertical .video-modal__slot video {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+
+/* 1.78 yenilikleri listesi */
+.net-points .mono {
+  color: var(--teal, #5fd3c4);
+}
+.net-points li:first-child .mono {
+  color: var(--lime);
+}

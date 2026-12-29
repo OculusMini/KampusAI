@@ -1,0 +1,51 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "module": "es2022",
+    "checkJs": true,
+    "noEmit": true,
+    "target": "ES2022",
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "strict": false,
+    "skipLibCheck": true,
+    "types": []
+  },
+  "files": [
+    "tools/typecheck-globals.d.ts",
+    "js/data/languages.js",
+    "js/data/languages-ext.js",
+    "js/modules/language-practice.js",
+    "js/modules/ai-favorites.js",
+    "js/modules/module-safety.js",
+    "js/modules/discovery-core.js",
+    "js/modules/reverse-tutor.js",
+    "js/data/discovery.js",
+    "js/modules/ph-metre.js",
+    "js/modules/ekosistem.js",
+    "js/data/meslek-harita.js",
+    "js/modules/meslek.js",
+    "js/modules/hece.js",
+    "js/modules/motion.js",
+    "js/modules/appearance.js",
+    "js/modules/quiz.js",
+    "js/modules/yazili.js",
+    "js/modules/generation-ui.js",
+    "js/modules/gorsel.js",
+    "js/modules/startup.js",
+    "js/modules/voice-fx.js",
+    "js/modules/fx.js",
+    "js/modules/study-workspace.js",
+    "js/modules/science-lab.js",
+    "js/modules/desktop-workspace.js",
+    "js/modules/voice-board.js",
+    "js/modules/workspace-sections.js"
+  ],
+  "include": [
+    "js/core/*.js",
+    "js/ai/*.js",
+    "js/modules/*-model.js"
+  ]
+}

@@ -1,0 +1,69 @@
+/* =========================================================
+   features.css — Soru Asistanı bölümü, denemelerden plan maddeleri, Kendin dene → OCR denemesi
+   Bölümler ekran yüksekliğinde sabit (sticky); sonuçlar kısa tutulur, metin kutusu kendi içinde kayar.
+   ========================================================= */
+
+/* ---------- Soru Asistanı bölümü ---------- */
+.scan-points { list-style: none; margin: 18px 0 22px; padding: 0; display: grid; gap: 8px; max-width: 460px; }
+.scan-points li {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 10px 14px;
+  border: 1px solid var(--line); border-radius: 12px; background: rgba(14, 17, 11, 0.55);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.scan-points b { font-weight: 600; }
+.scan-points .mono { color: var(--lime); font-size: 10.5px; text-align: right; }
+
+/* ---------- Denemelerden plan ---------- */
+.plan-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 18px; padding: 0; }
+.plan-facts li { padding: 5px 10px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--muted); background: rgba(14, 17, 11, 0.5); }
+
+/* ---------- Kendin dene: dört sekme ---------- */
+.play__tabs { flex-wrap: wrap; }
+/* display: grid/flex olan öğelerde hidden özniteliği CSS'e yenilmesin */
+.ocr-demo [hidden] { display: none !important; }
+
+/* ---------- Kendin dene → Soru Asistanı (OCR) ---------- */
+.ocr-demo { display: grid; gap: 10px; pointer-events: auto; max-width: 520px; }
+.ocr-demo__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ocr-demo__file { position: relative; overflow: hidden; cursor: pointer; }
+.ocr-demo__file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; }
+.ocr-demo__file:focus-within { outline: 2px solid var(--lime); outline-offset: 2px; }
+.ocr-demo.is-busy .ocr-demo__actions { opacity: 0.5; pointer-events: none; }
+.ocr-demo__note { margin: 0; color: var(--faint); }
+.ocr-demo__status { display: grid; gap: 6px; color: var(--muted); font-size: 13px; }
+.ocr-demo__bar { height: 4px; border-radius: 2px; background: rgba(203, 245, 63, 0.12); overflow: hidden; }
+.ocr-demo__bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--lime), var(--teal)); transform-origin: left; transform: scaleX(0.04); transition: transform 0.35s var(--ease); }
+.ocr-demo__out {
+  display: grid; gap: 8px; padding: 14px; border: 1px solid var(--line-2); border-radius: 14px;
+  background: rgba(10, 13, 8, 0.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  animation: ocr-in 0.5s var(--ease) both;
+}
+@keyframes ocr-in { from { opacity: 0; transform: translateY(10px); } }
+.ocr-demo__k { margin: 0; color: var(--faint); }
+.ocr-demo__k b { color: var(--lime); }
+.ocr-demo__text {
+  margin: 0; max-height: 6.2em; overflow: auto; white-space: pre-wrap; word-break: break-word;
+  font-family: var(--mono); font-size: 12.5px; line-height: 1.5; color: var(--lime-2);
+}
+.ocr-demo__topics { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.ocr-demo__topics a {
+  display: grid; gap: 2px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px;
+  transition: border-color 0.2s var(--ease), transform 0.25s var(--ease);
+}
+.ocr-demo__topics a:hover { border-color: rgba(203, 245, 63, 0.5); transform: translateX(3px); }
+.ocr-demo__topics a.is-best { border-color: rgba(203, 245, 63, 0.45); box-shadow: inset 0 0 0 1px rgba(203, 245, 63, 0.12); }
+.ocr-demo__topics b { font-weight: 600; font-size: 14px; }
+.ocr-demo__topics small { color: var(--muted); font-size: 12px; }
+.ocr-demo__topics li:only-child { color: var(--muted); font-size: 13px; }
+
+@media (max-width: 760px) {
+  /* Telefonda kart kısa kalsın, 3B kâğıt görünsün */
+  .scan-points { display: none; }
+  #soru-asistani .body { margin-bottom: 14px; }
+  .play__tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 18px; }
+  .play__tabs button { border-radius: 14px; }
+  .ocr-demo__text { max-height: 4.6em; }
+  .ocr-demo__topics li:nth-child(n + 3) { display: none; }
+}
+.reduce-motion .ocr-demo__out { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ocr-demo__out { animation: none; } .ocr-demo__bar i { transition: none; } }

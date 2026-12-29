@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>KampüsAI</title>
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1b1e23">
+  <meta name="description" content="Ders programı, konu anlatımı, deneme takibi ve yapay zeka asistanı">
+  <!-- Uygulama olarak kurulum (Android / iPhone ana ekran, masaüstü) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="KampüsAI">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <script src="js/core/appearance-config.js"></script>
+  <script>
+    /* Kayıtlı temayı sayfa çizilmeden uygula (açılışta yanıp sönmeyi önler) */
+    try {
+      var a = function (k) { try { return JSON.parse(localStorage.getItem("da:pref:" + k)); } catch (e) { return null; } };
+      var th = a("theme");
+      var effectiveTheme = th === "system" ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : th;
+      if (effectiveTheme === "light" || effectiveTheme === "dark") document.documentElement.setAttribute("data-theme", effectiveTheme);
+      if (th === "system" || th === "light" || th === "dark") document.documentElement.setAttribute("data-theme-choice", th);
+      /* Erişilebilirlik tercihleri (yazı boyutu, disleksi yazı tipi…) da çizimden önce */
+      var h = document.documentElement, ts = a("a11yText");
+      if (ts === "lg" || ts === "xl") h.setAttribute("data-a11y-text", ts);
+      if (a("a11yDys")) h.setAttribute("data-a11y-dys", "");
+      if (a("a11ySpacing")) h.setAttribute("data-a11y-spacing", "");
+      if (a("a11yContrast")) h.setAttribute("data-a11y-contrast", "");
+      if (a("a11yMotion")) h.setAttribute("data-a11y-motion", "");
+      KampusAppearanceConfig.apply(h, KampusAppearanceConfig.read(function(k, fallback) {
+        var v = a(k); return v == null ? fallback : v;
+      }), effectiveTheme || h.getAttribute("data-theme"));
+    } catch (e) {}
+  </script>
+  <!-- First paint must not wait for large CSS/JS bundles (Android WebView). -->
+  <style id="startup-first-paint">
+    html,body{background:#1b1e23}
+    html[data-theme="light"],html[data-theme="light"] body{background:#e9ebee}
+    .startup-preload{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;gap:14px;background:#1b1e23;color:#eceef1;font:800 clamp(24px,7vw,38px)/1.1 system-ui,sans-serif;letter-spacing:-.05em}
+    [data-theme="light"] .startup-preload{background:#e9ebee;color:#2d3037}
+    .startup-preload__core{width:52px;height:52px;box-sizing:border-box;padding:6px;border-radius:18%;background:var(--custom-accent,#ecc854)}
+    .startup-preload__core i{display:block;height:100%;background:var(--custom-on-accent,#22252b);-webkit-mask:url(assets/brand/mark.png) center/contain no-repeat;mask:url(assets/brand/mark.png) center/contain no-repeat}
+    .startup-preload__word span{margin-left:.08em;padding:0 .12em;background:var(--custom-accent,#ecc854);color:var(--custom-on-accent,#22252b)}
+    @media(prefers-reduced-motion:reduce){.startup-preload{display:none}}
+    [data-a11y-motion] .startup-preload,[data-ui-motion-level="off"] .startup-preload,[data-ui-intro="off"] .startup-preload{display:none}
+  </style>
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/v17.css">
+  <link rel="stylesheet" href="css/v116.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/subjects.css">
+  <link rel="stylesheet" href="css/games.css">
+  <link rel="stylesheet" href="css/harita.css">
+  <link rel="stylesheet" href="css/tercih.css">
+  <link rel="stylesheet" href="css/zaman.css">
+  <link rel="stylesheet" href="css/v124.css">
+  <link rel="stylesheet" href="css/v126.css">
+  <link rel="stylesheet" href="css/v127.css">
+  <link rel="stylesheet" href="css/v128.css">
+  <link rel="stylesheet" href="css/v129.css">
+  <link rel="stylesheet" href="css/v131.css">
+  <link rel="stylesheet" href="css/v132.css">
+  <link rel="stylesheet" href="css/v133.css">
+  <link rel="stylesheet" href="css/v134.css">
+  <link rel="stylesheet" href="css/study.css">
+  <link rel="stylesheet" href="css/research.css">
+  <link rel="stylesheet" href="css/v142.css">
+  <link rel="stylesheet" href="css/v144.css">
+  <link rel="stylesheet" href="css/v145.css">
+  <link rel="stylesheet" href="css/v147.css">
+  <link rel="stylesheet" href="css/discovery.css">
+  <link rel="stylesheet" href="css/v149.css">
+  <link rel="stylesheet" href="css/v150.css">
+  <link rel="stylesheet" href="css/v151.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/appearance.css">
+  <link rel="stylesheet" href="css/polish.css">
+  <link rel="stylesheet" href="css/startup.css">
+  <link rel="stylesheet" href="css/lecture-visuals.css">
+  <link rel="stylesheet" href="css/v156.css">
+  <link rel="stylesheet" href="css/v158.css">
+  <link rel="stylesheet" href="css/v159.css">
+  <link rel="stylesheet" href="css/study-workspace.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/customization.css">
+  <link rel="stylesheet" href="css/documents.css">
+  <link rel="stylesheet" href="css/science-lab.css">
+  <link rel="stylesheet" href="css/mistake-lab.css">
+  <link rel="stylesheet" href="css/desktop-workspace.css">
+  <link rel="stylesheet" href="css/v164.css">
+  <link rel="stylesheet" href="css/workspace-sections.css">
+  <link rel="stylesheet" href="css/guided-session.css">
+  <link rel="stylesheet" href="css/learning-tools.css">
+  <link rel="stylesheet" href="css/ph-simulation.css">
+  <link rel="stylesheet" href="css/navigation-refinement.css">
+  <link rel="stylesheet" href="css/learning-studio.css">
+  <link rel="stylesheet" href="css/glass-platform.css">
+  <link rel="stylesheet" href="css/v173.css">
+  <link rel="stylesheet" href="css/v175.css">
+  <link rel="stylesheet" href="css/v176.css">
+  <link rel="stylesheet" href="css/neural-workspace.css">
+  <link rel="stylesheet" href="css/classroom-workspace.css">
+  <link rel="stylesheet" href="css/petrol-workspace.css">
+  <link rel="stylesheet" href="css/experience-refresh.css">
+  <link rel="stylesheet" href="css/v180-about.css">
+  <link rel="stylesheet" href="css/v180-schedule.css">
+  <link rel="stylesheet" href="css/mobile-performance.css">
+  <link rel="stylesheet" href="css/v181.css">
+  <link rel="stylesheet" href="css/refinement183.css">
+  <link rel="stylesheet" href="css/lesson-notes.css">
+  <link rel="stylesheet" href="css/lesson-visuals.css">
+  <link rel="stylesheet" href="css/section-visuals.css">
+  <link rel="stylesheet" href="css/lesson-diagrams.css">
+  <link rel="stylesheet" href="css/kocluk.css">
+  <link rel="stylesheet" href="css/focus-goal.css">
+  <link rel="stylesheet" href="css/mobile-layout.css">
+  <link rel="stylesheet" href="css/focused-workspace.css">
+  <link rel="stylesheet" href="css/yks-learning.css">
+  <link rel="stylesheet" href="css/affordance.css">
+  <link rel="stylesheet" href="css/audit-label.css">
+  <link rel="stylesheet" href="css/cross-check.css">
+  <link rel="stylesheet" href="css/readable-spacing.css">
+  <link rel="stylesheet" href="css/book-style.css">
+</head>
+<body>
+  <!-- Visible before any blocking scripts: prevents a blank Android launch. -->
+  <div id="startupPreload" class="startup-preload" aria-hidden="true">
+    <div class="startup-preload__core"><i></i></div>
+    <div class="startup-preload__word">Kampüs<span>AI</span></div>
+  </div>
+  <script>
+    (function(){
+      var boot = document.getElementById("startupPreload");
+      window.__startupDismissEarly = function(){
+        window.__startupSkip = true;
+        if(boot && boot.isConnected) boot.remove();
+      };
+      boot.addEventListener("click", window.__startupDismissEarly, {once:true});
+      window.__startupFallback = setTimeout(window.__startupDismissEarly, 9000);
+    })();
+  </script>
+  <a class="a11y-skip" href="#view" data-i18n="a11y.skip">İçeriğe geç</a>
+  <div class="app" id="app">
+
+    <!-- ============ SOL MENÜ ============ -->
+    <aside class="sidebar" id="sidebar" data-i18n-aria="nav.mainMenu">
+      <div class="sidebar__head">
+        <a class="brand" href="#/" data-i18n-title="nav.home">
+          <span class="brand__mark" data-icon="logo"></span>
+          <span class="brand__name sidebar__label" data-i18n="appName">KampüsAI</span>
+        </a>
+        <button class="icon-btn sidebar__toggle" id="sidebarToggle" type="button" data-i18n-title="nav.collapse" data-icon="panel"></button>
+      </div>
+      <!-- Tek profil ve ayarlar girişi; öğrenci bilgisi menünün en üstünde. -->
+      <button class="sidebar-profile" id="profileBtn" type="button" data-i18n-title="nav.profile" data-i18n-aria="nav.profile">
+        <span class="avatar sidebar-profile__avatar" id="avatar">Ö</span>
+        <span class="sidebar-profile__info sidebar__label-block">
+          <span class="sidebar-profile__name" id="profileName"></span>
+          <span class="sidebar-profile__subtitle" data-i18n="nav.profile">Profil ve ayarlar</span>
+        </span>
+        <span class="sidebar-profile__gear" data-icon="settings" aria-hidden="true"></span>
+      </button>
+
+      <div class="sidebar__scroll">
+        <nav class="nav" data-i18n-aria="nav.modules">
+          <label class="nav-filter sidebar__label-block"><span class="sr-only" id="navFilterLabel">Menüde ara</span><input type="search" id="navFilter" class="input" aria-labelledby="navFilterLabel" placeholder="Menüde ara…" autocomplete="off"></label>
+          <p class="hint sidebar__label-block" id="navEmpty" role="status" hidden></p>
+          <a class="nav__item" href="#/" data-route="">
+            <span data-icon="sparkle"></span><span class="sidebar__label" data-i18n="nav.newChat">Yeni sohbet</span>
+          </a>
+          <a class="nav__item" href="#/bugun" data-route="bugun">
+            <span data-icon="sun"></span><span class="sidebar__label" data-i18n="nav.today">Bugün</span>
+          </a>
+          <a class="nav__item" href="#/araclar" data-route="araclar">
+            <span data-icon="widget"></span><span class="sidebar__label" data-i18n="nav.hub">Tüm araçlar</span>
+          </a>
+          <div class="nav-group" data-group="explore">
+            <button class="nav-group__head" type="button" aria-expanded="true" aria-controls="ng-explore"><span class="sidebar__label" data-nav-label="explore">Keşfet ve yarış</span><span data-icon="chevronD"></span></button>
+            <div class="nav-group__body" id="ng-explore">
+          <a class="nav__item" href="#/duello" data-route="duello"><span data-icon="star"></span><span class="sidebar__label" data-nav-label="duel">Arkadaş Düellosu</span></a>
+          <a class="nav__item" href="#/ph" data-route="ph" data-more><span data-icon="sChem"></span><span class="sidebar__label" data-nav-label="ph">pH Ölçer</span></a>
+          <a class="nav__item" href="#/ekosistem" data-route="ekosistem" data-more><span data-icon="sBio"></span><span class="sidebar__label" data-nav-label="eco">Ekosistem Kavanozu</span></a>
+          <a class="nav__item" href="#/meslek" data-route="meslek" data-more><span data-icon="compass"></span><span class="sidebar__label" data-nav-label="careerMap">Meslek Haritası</span></a>
+            </div>
+          </div>
+          <div class="nav-group" data-group="study">
+            <button class="nav-group__head" type="button" aria-expanded="true" aria-controls="ng-study"><span class="sidebar__label" data-i18n="nav.group.study">Çalış</span><span data-icon="chevronD"></span></button>
+            <div class="nav-group__body" id="ng-study">
+          <a class="nav__item" href="#/siniflarim" data-route="siniflarim"><span data-icon="grad"></span><span class="sidebar__label" data-i18n="nav.myClasses">Sınıflarım</span></a>
+          <a class="nav__item" href="#/ogretmen-basvuru" data-route="ogretmen-basvuru"><span data-icon="grad"></span><span class="sidebar__label">Öğretmen başvurusu</span></a>
+          <a class="nav__item" href="#/odevlerim" data-route="odevlerim"><span data-icon="note"></span><span class="sidebar__label" data-i18n="nav.myAssignments">Ödevlerim</span></a>
+          <a class="nav__item" href="#/konular" data-route="konular">
+            <span data-icon="book"></span><span class="sidebar__label" data-i18n="nav.topics">Konu Anlatımı</span>
+          </a>
+          <a class="nav__item" href="#/dinle-konus" data-route="dinle-konus"><span data-icon="volume"></span><span class="sidebar__label">Dinle ve Konuş</span></a>
+          <a class="nav__item" href="#/sesli" data-route="sesli"><span data-icon="mic"></span><span class="sidebar__label" data-i18n="nav.voiceTeacher">Sesli Öğretmen</span></a>
+          <a class="nav__item" href="#/yazili" data-route="yazili">
+            <span data-icon="pen"></span><span class="sidebar__label" data-i18n="nav.written">Yazılı Sınavlar</span>
+          </a>
+          <a class="nav__item" href="#/formuller" data-route="formuller">
+            <span data-icon="sMath"></span><span class="sidebar__label" data-i18n="nav.formulas">Formül Defteri</span>
+          </a>
+          <a class="nav__item" href="#/konusma" data-route="konusma">
+            <span data-icon="sLang"></span><span class="sidebar__label" data-i18n="nav.speaking">İngilizce Konuşma</span>
+          </a>
+          <a class="nav__item" href="#/tekrar" data-route="tekrar">
+            <span data-icon="refresh"></span><span class="sidebar__label" data-i18n="nav.review">Bugünkü Tekrarlar</span><span class="nav__badge" id="rqBadge" hidden></span>
+          </a>
+          <a class="nav__item" href="#/kartlar" data-route="kartlar">
+            <span data-icon="layers"></span><span class="sidebar__label" data-i18n="nav.cards">Hap Kartları</span><span class="nav__badge" id="cardsBadge" hidden></span>
+          </a>
+          <a class="nav__item" href="#/yanlislar" data-route="yanlislar">
+            <span data-icon="bookmark"></span><span class="sidebar__label" data-i18n="nav.mistakes">Yanlış Defteri</span><span class="nav__badge" id="misBadge" hidden></span>
+          </a>
+          <a class="nav__item" href="#/kavram" data-route="kavram" data-more>
+            <span data-icon="sparkle"></span><span class="sidebar__label" data-i18n="nav.concepts">Konuşan Kavramlar</span>
+          </a>
+          <a class="nav__item" href="#/kontrol" data-route="kontrol" data-more>
+            <span data-icon="scan"></span><span class="sidebar__label" data-i18n="nav.check">Çözümümü Kontrol Et</span>
+          </a>
+          <a class="nav__item" href="#/video" data-route="video" data-more>
+            <span data-icon="play"></span><span class="sidebar__label" data-i18n="nav.video">Videodan Çalış</span>
+          </a>
+          <a class="nav__item" href="#/podcast" data-route="podcast">
+            <span data-icon="volume"></span><span class="sidebar__label" data-i18n="nav.podcast">Konu Podcast'i</span>
+          </a>
+          <a class="nav__item" href="#/program" data-route="program" data-more>
+            <span data-icon="calendar"></span><span class="sidebar__label" data-i18n="nav.schedule">Ders Programı</span>
+          </a>
+            </div>
+          </div>
+          <div class="nav-group" data-group="discovery">
+            <button class="nav-group__head" type="button" aria-expanded="true" aria-controls="ng-discovery"><span class="sidebar__label">Keşif Atölyeleri</span><span data-icon="chevronD"></span></button>
+            <div class="nav-group__body" id="ng-discovery">
+              <a class="nav__item" href="#/bana-ogret" data-route="bana-ogret"><span data-icon="grad"></span><span class="sidebar__label">Bana Öğret</span></a>
+            </div>
+          </div>
+          <div class="nav-group" data-group="practice">
+            <button class="nav-group__head" type="button" aria-expanded="true" aria-controls="ng-practice"><span class="sidebar__label" data-i18n="nav.group.practice">Pratik</span><span data-icon="chevronD"></span></button>
+            <div class="nav-group__body" id="ng-practice">
+          <a class="nav__item" href="#/bilim-lab" data-route="bilim-lab"><span data-icon="lightbulb"></span><span class="sidebar__label" data-nav-label="scienceLab">Deney Laboratuvarı</span></a>
+          <a class="nav__item" href="#/modeller" data-route="modeller">
+            <span data-icon="cube"></span><span class="sidebar__label" data-i18n="nav.models">3B Modeller</span>
+          </a>
+          <a class="nav__item" href="#/kure" data-route="kure">
+            <span data-icon="globe"></span><span class="sidebar__label" data-i18n="nav.globe">3B Dünya Küresi</span>
+          </a>
+          <a class="nav__item" href="#/atlas" data-route="atlas">
+            <span data-icon="globe"></span><span class="sidebar__label" data-i18n="nav.geomap">Etkileşimli Harita</span>
+          </a>
+          <a class="nav__item" href="#/zaman" data-route="zaman" data-more>
+            <span data-icon="clock"></span><span class="sidebar__label" data-i18n="nav.timeline">Tarih Zaman Çizelgesi</span>
+          </a>
+          <a class="nav__item" href="#/oyunlar" data-route="oyunlar" data-more>
+            <span data-icon="game"></span><span class="sidebar__label" data-i18n="nav.games">Oyunlar</span>
+          </a>
+            </div>
+          </div>
+          <div class="nav-group" data-group="track">
+            <button class="nav-group__head" type="button" aria-expanded="true" aria-controls="ng-track"><span class="sidebar__label" data-i18n="nav.group.track">Takip</span><span data-icon="chevronD"></span></button>
+            <div class="nav-group__body" id="ng-track">
+          <a class="nav__item" href="#/karne" data-route="karne"><span data-icon="chart"></span><span class="sidebar__label" data-nav-label="report">Üstbiliş Karnesi</span></a>
+          <a class="nav__item" href="#/cikmis-sorular" data-route="cikmis-sorular"><span data-icon="book"></span><span class="sidebar__label" data-nav-label="pastYks">Çıkmış YKS Soruları</span></a>
+          <a class="nav__item" href="#/denemeler" data-route="denemeler">
+            <span data-icon="chart"></span><span class="sidebar__label" data-i18n="nav.exams">Deneme Takibi</span>
+          </a>
+          <a class="nav__item" href="#/simulasyon" data-route="simulasyon" data-more>
+            <span data-icon="quiz"></span><span class="sidebar__label" data-i18n="nav.sim">Deneme Simülasyonu</span>
+          </a>
+          <a class="nav__item" href="#/harita" data-route="harita" data-more>
+            <span data-icon="map"></span><span class="sidebar__label" data-i18n="nav.map">Öğrenme Haritası</span>
+          </a>
+          <a class="nav__item" href="#/kok" data-route="kok" data-more>
+            <span data-icon="roots"></span><span class="sidebar__label" data-i18n="nav.roots">Kök Eksik Analizi</span>
+          </a>
+          <a class="nav__item" href="#/puan" data-route="puan">
+            <span data-icon="target"></span><span class="sidebar__label" data-i18n="nav.score">Puan ve Hedef</span>
+          </a>
+          <a class="nav__item" href="#/tercih" data-route="tercih">
+            <span data-icon="grad"></span><span class="sidebar__label" data-i18n="nav.tercih">Tercih Robotu</span>
+          </a>
+          <a class="nav__item" href="#/kariyer" data-route="kariyer">
+            <span data-icon="compass"></span><span class="sidebar__label" data-i18n="nav.career">Kariyer Keşfi</span>
+          </a>
+          <a class="nav__item" href="#/rapor" data-route="rapor" data-more>
+            <span data-icon="note"></span><span class="sidebar__label" data-i18n="nav.report">Haftalık Rapor</span>
+          </a>
+            </div>
+          </div>
+          <div class="nav-group" data-group="classroom" hidden>
+            <button class="nav-group__head" type="button" aria-expanded="true" aria-controls="ng-classroom"><span class="sidebar__label">Öğretmen araçları</span><span data-icon="chevronD"></span></button>
+            <div class="nav-group__body" id="ng-classroom">
+          <a class="nav__item" href="#/ogretmen-modu" data-route="ogretmen-modu"><span data-icon="grad"></span><span class="sidebar__label" data-i18n="teacher.entry">Öğretmen Modu</span></a>
+          <a class="nav__item" href="#/sinif" data-route="sinif"><span data-icon="grad"></span><span class="sidebar__label" data-i18n="nav.class">Sınıf (Öğretmen)</span></a>
+            </div>
+          </div>
+          <div class="nav-group" data-group="tools">
+            <button class="nav-group__head" type="button" aria-expanded="true" aria-controls="ng-tools"><span class="sidebar__label" data-i18n="nav.group.tools">Araçlar</span><span data-icon="chevronD"></span></button>
+            <div class="nav-group__body" id="ng-tools">
+          <a class="nav__item" href="#/rehber" data-route="rehber"><span data-icon="compass"></span><span class="sidebar__label" data-i18n="nav.guide">Kullanım Rehberi</span></a>
+          <a class="nav__item" href="#/odak" data-route="odak">
+            <span data-icon="timer"></span><span class="sidebar__label" data-i18n="nav.focus">Odak Sayacı</span>
+          </a>
+          <a class="nav__item" href="#/hesaplar" data-route="hesaplar"><span data-icon="calc"></span><span class="sidebar__label">Hesaplar ve Araçlar</span></a>
+          <a class="nav__item" href="#/hesap" data-route="hesap">
+            <span data-icon="calc"></span><span class="sidebar__label" data-i18n="nav.calc">Hesap Makinesi</span>
+          </a>
+          <a class="nav__item" href="#/sinif-modu" data-route="sinif-modu"><span data-icon="scan"></span><span class="sidebar__label" data-nav-label="classQR">Sınıf Modu · QR Aktarımı</span></a>
+          <a class="nav__item" href="#/hakkinda" data-route="hakkinda">
+            <span data-icon="info"></span><span class="sidebar__label" data-i18n="nav.about">Hakkında ve Kaynakça</span>
+          </a>
+            </div>
+          </div>
+        </nav>
+
+        <section class="side-section">
+          <h2 class="side-section__title sidebar__label"><button class="side-section__toggle" type="button" aria-expanded="true" data-side-toggle="chats"><span data-i18n="nav.chats">Sohbetler</span><span data-icon="chevronD"></span></button></h2>
+          <div id="sideChats" class="sidebar__label-block"></div>
+        </section>
+
+      </div>
+
+
+    </aside>
+
+    <div class="scrim" id="scrim" hidden></div>
+
+    <!-- ============ ANA ALAN ============ -->
+    <main class="main" id="main">
+      <!-- Transparent app toolbar; native safe-area spacing belongs to .app. -->
+      <header class="topbar">
+        <button class="icon-btn topbar__menu" id="menuBtn" type="button" aria-controls="sidebar" aria-expanded="false" data-i18n-title="nav.openMenu" data-i18n-aria="nav.openMenu" data-icon="menu"></button>
+        <div class="topbar__title" id="topbarTitle"></div>
+        <nav class="desktop-nav" id="desktopNav" aria-label="Ana çalışma alanları">
+          <span class="desktop-nav__indicator" hidden aria-hidden="true"></span>
+          <a class="desktop-nav__link" href="#/konular" data-desktop-route="konular"><span data-icon="book"></span><span class="desktop-nav__label">Konu Anlatımları</span></a>
+          <a class="desktop-nav__link" href="#/bilim-lab" data-desktop-route="bilim-lab"><span data-icon="lightbulb"></span><span class="desktop-nav__label">Deney Laboratuvarı</span></a>
+          <a class="desktop-nav__link desktop-nav__link--ai" href="#/" data-desktop-route="" data-desktop-also="sohbet,sesli,kavram,bana-ogret,kontrol"><span data-icon="sparkle"></span><span class="desktop-nav__label">Yapay Zekâ</span></a>
+          <a class="desktop-nav__link" href="#/bugun" data-desktop-route="bugun"><span data-icon="sun"></span><span class="desktop-nav__label">Bugün</span></a>
+          <a class="desktop-nav__link" href="#/program" data-desktop-route="program"><span data-icon="calendar"></span><span class="desktop-nav__label">Ders Programı</span></a>
+        </nav>
+        <div class="topbar__actions">
+          <div id="systemConsoleMount"></div>
+          <button class="icon-btn" id="desktopAppearance" type="button" aria-label="Renkleri ve animasyonları özelleştir" title="Renkleri ve animasyonları özelleştir" data-icon="settings"></button>
+          <button class="search-trigger" id="searchBtn" type="button" data-i18n-title="search.title" data-i18n-aria="search.title" aria-keyshortcuts="Control+K">
+            <span data-icon="search"></span><span class="search-trigger__text" data-i18n="search.placeholder">Konu, sayfa ya da sohbet ara</span><kbd class="search-trigger__kbd">Ctrl K</kbd>
+          </button>
+          <button class="icon-btn a11y-btn" id="a11yBtn" type="button" data-i18n-title="a11y.title" data-i18n-aria="a11y.title" data-icon="a11y"></button>
+          <div class="qs">
+            <button class="icon-btn" id="quickBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="quickPanel" data-i18n-title="quick.title" data-i18n-aria="quick.title"><span id="quickIcon" data-icon="moon"></span><span class="mobile-controls-icon" data-icon="settings"></span></button>
+            <div class="qs__panel" id="quickPanel" role="dialog" data-i18n-aria="quick.title" hidden>
+              <div class="qs__row"><span data-i18n="quick.theme">Tema</span><div class="lang-switch theme-switch" id="themeSwitch" role="radiogroup" data-i18n-aria="theme.choose"></div></div>
+              <div class="qs__row"><span data-i18n="quick.lang">Dil</span><div class="lang-switch" id="langSwitch" role="radiogroup" data-i18n-aria="lang.choose"></div></div>
+              <button class="qs__item" id="backupBtn" type="button" data-i18n-title="backup.title">
+                <span data-icon="download"></span><span class="qs__text"><span data-i18n="backup.title">Tüm verileri dosyaya yedekle</span><small id="backupWhen"></small></span>
+              </button>
+              <button class="qs__item" id="quickSettings" type="button"><span data-icon="settings"></span><span class="qs__text" data-i18n="nav.settings">Ayarlar</span></button>
+              <button class="qs__item mobile-quick-a11y" id="quickA11y" type="button"><span data-icon="a11y"></span><span class="qs__text" data-i18n="a11y.title">Erişilebilirlik</span></button>
+              <div id="quickSystemConsole"></div>
+            </div>
+          </div>
+          <a class="icon-btn" href="#/" id="newChatBtn" data-i18n-title="nav.newChat" data-icon="edit"></a>
+        </div>
+      </header>
+
+      <div class="view" id="view" tabindex="-1"></div>
+
+      <!-- Telefonda alt sekme çubuğu: en sık kullanılan bölümler başparmağın altında -->
+      <nav class="tabbar" id="tabbar" data-i18n-aria="nav.tabbar">
+        <a class="tabbar__item" href="#/bugun" data-route="bugun"><span data-icon="sun"></span><span data-i18n="nav.today">Bugün</span></a>
+        <a class="tabbar__item" href="#/konular" data-route="konular" data-route-also="yazili,formuller,kartlar,yanlislar,podcast,tekrar"><span data-icon="book"></span><span data-i18n="nav.tab.topics">Konular</span></a>
+        <a class="tabbar__item tabbar__fab" href="#/" data-route="" data-route-also="sohbet"><span class="tabbar__fab-btn" data-icon="sparkle" aria-hidden="true"></span><span data-i18n="nav.tab.assistant">Yapay zekâ</span></a>
+        <a class="tabbar__item" href="#/gelisimim" data-route="gelisimim" data-route-also="rapor,harita,kok,karne,ogrenme-kaniti,calisma-yontemim,dersler-arasi-hatalar,denemeler,cikmis-sorular,simulasyon"><span data-icon="chart"></span><span data-i18n="nav.tab.progress">Gelişim</span></a>
+        <a class="tabbar__item" href="#/araclar" data-route="araclar"><span data-icon="widget"></span><span data-i18n="nav.tab.tools">Araçlar</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <div id="toastHost" class="toast-host" aria-live="polite"></div>
+
+  <!-- Çekirdek -->
+  <script src="js/core/utils.js"></script>
+  <script src="js/version.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/core/icons.js"></script>
+  <script src="js/core/backup-media.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/mobile-performance.js"></script>
+  <script src="js/core/sync.js"></script>
+  <script src="js/core/theme.js"></script>
+
+  <!-- Diller -->
+  <script src="js/i18n/tr.js"></script>
+  <script src="js/i18n/en.js"></script>
+  <script src="js/core/i18n.js"></script>
+
+  <script src="js/core/ui.js"></script>
+  <script src="js/core/router.js"></script>
+  <script src="js/core/sanitize.js"></script>
+  <script src="js/core/lazy.js"></script>
+
+  <!-- Matematik gösterimi (KaTeX, yerel kopya — internet gerekmez): v1.73'ten beri ilk sayfadan sonra markdown.js yükler -->
+  <script src="js/core/markdown.js"></script>
+  <script src="js/core/media.js"></script>
+  <script src="js/core/speech.js"></script>
+
+  <!-- Veriler -->
+  <script src="js/data/exam-config.js"></script>
+  <script src="js/data/default-schedule.js"></script>
+  <!-- Konu anlatımı: açılışta yalnızca ünite/kazanım iskeleti; anlatım dosyaları (js/data/content/*.js) ders açılınca yüklenir -->
+  <script src="js/data/content-index.js"></script>
+  <script src="js/data/curriculum-data.js"></script>
+  <script src="js/data/elements.js"></script>
+  <script src="js/data/prereq-9.js"></script>
+  <script src="js/data/learning-diagnostics.js"></script>
+
+  <!-- Yapay zeka: bilgisayardaki Ollama + internet servisleri (Gemini, OpenAI-uyumlu) -->
+  <script src="js/ai/request-scope.js"></script>
+  <script src="js/ai/ollama.js"></script>
+  <script src="js/ai/calc.js"></script>
+  <script src="js/ai/web.js"></script>
+  <script src="js/ai/cloud.js"></script>
+  <script src="js/ai/tts.js"></script>
+  <script src="js/ai/engine.js"></script>
+  <script src="js/ai/vision.js"></script>
+  <script src="js/ai/rag.js"></script>
+  <script src="js/ai/cite.js"></script>
+  <script src="js/data/science-references.js"></script>
+  <script src="js/ai/logic-audit.js"></script>
+  <script src="js/ai/scientific-audit.js"></script>
+  <script src="js/ai/audit-label.js"></script>
+  <script src="js/ai/cross-check.js"></script>
+  <script src="js/ai/pipeline.js"></script>
+
+  <!-- Modüller -->
+  <script src="js/modules/generation-ui.js"></script>
+  <script src="js/modules/ai-assistant.js"></script>
+  <script src="js/modules/pairing.js"></script>
+  <script src="js/modules/diagnostic-model.js"></script>
+  <script src="js/modules/diagnostic-teacher.js"></script>
+  <script src="js/modules/audit-workbench.js"></script>
+  <script src="js/modules/ai-settings.js"></script>
+  <script src="js/modules/sync-ui.js"></script>
+  <script src="js/modules/schedule.js"></script>
+  <script src="js/modules/lessons.js"></script>
+  <script src="js/data/lesson-evidence.js"></script>
+  <script src="js/modules/curriculum.js"></script>
+  <script src="js/modules/exams.js"></script>
+  <script src="js/modules/goal-calc-model.js"></script>
+  <script src="js/modules/target-roadmap.js"></script>
+  <script src="js/modules/exam-plan.js"></script>
+  <script src="js/modules/auto-plan-model.js"></script>
+  <script src="js/modules/auto-plan.js"></script>
+  <script src="js/modules/score.js"></script>
+  <script src="js/modules/learnmap.js"></script>
+  <script src="js/modules/badges.js"></script>
+  <script src="js/modules/fx.js"></script>
+  <script src="js/modules/voice-fx.js"></script>
+  <script src="js/modules/voice-board.js"></script>
+  <script src="js/modules/voice.js"></script>
+  <script src="js/modules/demo-entry.js"></script>
+  <script src="js/modules/report.js"></script>
+  <script src="js/modules/classroom.js"></script>
+  <script src="js/modules/settings.js"></script>
+  <script src="js/modules/year-info.js"></script>
+  <script src="js/modules/goals.js"></script>
+  <script src="js/modules/mistakes.js"></script>
+  <script src="js/modules/metacognition.js"></script>
+  <script src="js/modules/confidence.js"></script>
+  <script src="js/modules/scaffolding.js"></script>
+  <script src="js/modules/adaptive.js"></script>
+  <script src="js/modules/quiz.js"></script>
+  <script src="js/modules/cards.js"></script>
+  <script src="js/modules/lab3d.js"></script>
+  <script src="js/modules/training-privacy.js"></script>
+  <script src="js/modules/training-contributions.js"></script>
+  <script src="js/modules/feedback.js"></script>
+  <script src="js/modules/contact.js"></script>
+  <script src="js/modules/update-notice.js"></script>
+  <script src="js/core/workspace-navigation.js"></script>
+  <script src="js/core/class-connections.js"></script>
+  <script src="js/modules/teacher-mode.js"></script>
+  <script src="js/modules/admin-shortcut.js"></script>
+  <script src="js/modules/ai-favorites.js"></script>
+  <script src="js/modules/module-safety.js"></script>
+  <script src="js/data/motivasyon.js"></script>
+  <script src="js/modules/similar.js"></script>
+  <script src="js/modules/hece.js"></script>
+  <script src="js/modules/a11y.js"></script>
+  <script src="js/modules/roots.js"></script>
+  <script src="js/modules/focus.js"></script>
+  <script src="js/modules/reminders.js"></script>
+  <script src="js/modules/widget.js"></script>
+  <script src="js/modules/study-recommender.js"></script>
+  <script src="js/core/learning-followup.js"></script>
+  <script src="js/modules/today.js"></script>
+  <script src="js/modules/review-queue.js"></script>
+  <script src="js/modules/line-chart.js"></script>
+  <script src="js/modules/tour.js"></script>
+  <script src="js/data/discovery.js"></script>
+  <script src="js/data/tool-categories.js"></script>
+  <script src="js/modules/science-lab-model.js"></script>
+  <script src="js/modules/experiment-question.js"></script>
+  <script src="js/modules/lab-inquiry.js"></script>
+  <script src="js/modules/mistake-lab.js"></script>
+  <script src="js/modules/science-lab.js"></script>
+  <script src="js/modules/hub.js"></script>
+  <script src="js/modules/workspace-sections.js"></script>
+  <script src="js/modules/context-chat.js"></script>
+  <script src="js/modules/v159-core.js"></script>
+  <script src="js/modules/goal-home.js"></script>
+  <script src="js/modules/navigation-layout.js"></script>
+  <script src="js/modules/page-guide.js"></script>
+  <script src="js/modules/experience-refresh.js"></script>
+  <script src="js/modules/nav.js"></script>
+
+  <script src="js/core/viewport.js"></script>
+  <script src="js/modules/motion.js"></script>
+  <script src="js/modules/ui-fx.js"></script>
+  <script src="js/modules/system-console.js"></script>
+  <script src="js/modules/appearance.js"></script>
+  <script src="js/modules/desktop-workspace.js"></script>
+  <script src="js/modules/startup.js"></script>
+  <script src="js/modules/release180.js"></script>
+  <script src="js/modules/learning182-model.js"></script>
+  <script src="js/modules/study-method-model.js"></script>
+  <script src="js/modules/learning182.js"></script>
+  <script src="js/modules/guided-session.js"></script>
+  <script src="js/modules/learning-diagnostics.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/core/csp.js"></script>
+</body>
+</html>
+

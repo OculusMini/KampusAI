@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {EventEmitter} from 'node:events';
+import fs from 'node:fs';
+const {createUpdates}=createRequire(import.meta.url)('../desktop/updates.js');
+const updater=new EventEmitter(),events=[];let checks=0,downloads=0,installs=0,release;
+updater.checkForUpdates=()=>{checks++;return new Promise(r=>{release=r;});};
+updater.downloadUpdate=async()=>{downloads++;updater.emit('download-progress',{percent:47.8});updater.emit('update-downloaded',{version:'1.73.0'});};
+updater.quitAndInstall=(silent,restart)=>{assert.equal(silent,false);assert.equal(restart,true);installs++;};
+const u=createUpdates({updater,version:'1.72.0',enabled:true,publish:s=>events.push(s)});
+assert.equal(updater.autoDownload,false);assert.equal(updater.autoInstallOnAppQuit,false);assert.equal(updater.allowDowngrade,false);
+u.install();await u.download();assert.equal(downloads,0);assert.equal(installs,0);
+const a=u.check(),b=u.check();assert.equal(a,b);await Promise.resolve();assert.equal(checks,1);updater.emit('update-available',{version:'1.73.0'});release();await a;assert.equal(u.get().phase,'available');
+const da=u.download(),db=u.download();assert.equal(da,db);await da;assert.equal(downloads,1);assert.equal(u.get().phase,'ready');assert.equal(events.find(s=>s.phase==='downloading'&&s.percent>0).percent,47.8);
+await u.check();assert.equal(checks,1);u.install();u.install();assert.equal(installs,1);
+const disabled=createUpdates({version:'1.72.0',enabled:false});await disabled.check();await disabled.download();disabled.install();assert.equal(disabled.get().phase,'external');
+const failing=new EventEmitter();failing.checkForUpdates=async()=>{throw Error('secret url');};const retry=createUpdates({updater:failing,version:'1',enabled:true});await retry.check();assert.equal(retry.get().phase,'error');assert.ok(!JSON.stringify(retry.get()).includes('secret'));failing.checkForUpdates=async()=>failing.emit('update-not-available');await retry.check();assert.equal(retry.get().phase,'current');
+// v1.73: GitHub hesabı kapalı; Windows paketi otomatik güncelleme kaynağı taşımaz, yeni sürümü sitedeki surum.json bildirir (js/modules/update-notice.js)
+const pkg=JSON.parse(fs.readFileSync('desktop/package.json','utf8')),main=fs.readFileSync('desktop/main.js','utf8');assert.ok(pkg.build.files.includes('updates.js'));assert.equal(pkg.build.publish,null,'no GitHub release feed');assert.ok(!/github\.com/.test(JSON.stringify(pkg)),'no GitHub links in the desktop package');assert.match(pkg.homepage,/^https:\/\/kampusai\./);assert.match(main,/const enabled\s*=\s*require\(.\.\/package\.json.\)\.kampusaiAutoUpdate\s*===\s*true/,'electron-updater stays off');
+console.log('Updates: manual-only download/install, duplicate request coalescing, progress, no downgrade, error recovery, external packages and site-based release metadata passed.');

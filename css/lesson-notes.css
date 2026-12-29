@@ -1,0 +1,72 @@
+.lesson-notes,
+.lesson-ask form {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.lesson-notes .hint {
+  margin: 0;
+}
+
+.lesson-notes__saved summary {
+  cursor: pointer;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.lesson-ask {
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.lesson-ask label {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.lesson-ask textarea {
+  width: 100%;
+  min-height: 64px;
+  resize: vertical;
+}
+
+.lesson-ask__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.lesson-ask [data-lesson-ask-status]:not(:empty) {
+  margin-top: 10px;
+}
+
+.lesson-ask__thread {
+  max-height: 42vh;
+  max-height: 42dvh;
+  margin-top: 12px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.lesson-ask__turn {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.lesson-ask__turn + .lesson-ask__turn {
+  margin-top: 8px;
+}
+
+.lesson-ask__question {
+  color: var(--text);
+  font-weight: 650;
+  white-space: pre-wrap;
+}
+
+.lesson-ask__answer > :last-child {
+  margin-bottom: 0;
+}

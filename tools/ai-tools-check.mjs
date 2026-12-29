@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+class AIError extends Error {constructor(code,message='',extra={}){super(message);this.code=code;Object.assign(this,extra);}}
+const prefs=new Map(),records=new Map();
+let generationCalls=0,prepares=0,resolves=0,outputs=[];
+const engine={id:'fixture',kind:'cloud',configured:()=>true,config:()=>({chatModel:'fixture',direct:true}),prepare:async()=>{prepares++;},chat:async o=>{generationCalls++;const value=outputs.shift();if(value instanceof Error)throw value;o.onDelta?.(value,value);return{text:value};}};
+const App={i18n:{lang:'tr'},utils:{esc:String,uid:()=> 'id'},t:x=>x,L:x=>typeof x==='object'?x.tr:x,data:{},router:{register(){}},prefs:{get:(k,d)=>prefs.has(k)?prefs.get(k):d,set:(k,v)=>prefs.set(k,v)},ollama:{OllamaError:AIError},engine:{AIError,engines:{fixture:engine},selectionVersion:()=>0,resolve:async()=>{resolves++;return engine;},fallbackFor:async()=>null},db:{get:async(s,id)=>records.get(s+id),put:async(s,r)=>records.set(s+r.id,r)}};
+const ctx=vm.createContext({App,Date,Map,Set,Math,JSON,AbortController,setTimeout,clearTimeout,performance,DOMParser:class{parseFromString(s){return{body:{textContent:s.replace(/<[^>]*>/g,'')}};}}});
+for(const file of ['js/ai/request-scope.js','js/ai/pipeline.js','js/modules/quiz.js','js/modules/mistake-lab.js'])vm.runInContext(fs.readFileSync(file,'utf8'),ctx);
+assert.deepEqual(JSON.parse(JSON.stringify(App.ai.parseJSON('```json\n[{"q":"a } [ b","answer":0,},]\n``` extra'))),[{q:'a } [ b',answer:0}]);
+assert.equal(App.ai.parseJSON('Here is JSON: {"text":"literal ,] remains",} Done.').text,'literal ,] remains');
+assert.throws(()=>App.ai.parseJSON('{"answer":'));assert.throws(()=>App.ai.parseJSON('no JSON'));
+outputs=['{"wrong":true}','{"items":[1,2]}'];
+let r=await App.ai.generate({prompt:'x',validate:d=>Array.isArray(d.items)});
+assert.equal(r.data.items.length,2);assert.equal(generationCalls,2,'bounded schema repair');
+outputs=['broken'];await assert.rejects(App.ai.generate({prompt:'x',maxAttempts:1}));assert.equal(generationCalls,3);
+function question(i,extra={}){return{q:'Question '+i,options:['A'+i,'B'+i,'C'+i,'D'+i,'E'+i],answer:'2',difficulty:2,explain:'Explanation '+i,...extra};}
+assert.equal(App.quiz.normalize({questions:[question(0)]},true)[0].answer,2,'numeric answer strings are indices');
+assert.equal(App.quiz.normalize({questions:[question(0,{answer:'B)'})]},true)[0].answer,1);
+assert.equal(App.quiz.normalize({questions:[question(0,{options:['a','a','b','c']})]},true).length,0);
+const args=[{id:'9'},{id:'fizik',name:'Fizik'},{id:'u1',name:'Unit'},{id:'k1',title:'Outcome',content:{}}];
+let calls=0;
+App.ai.generate=async opts=>{calls++;assert.equal(opts.maxAttempts,1);const list=Array.from({length:6},(_,i)=>question(calls*10+i,{difficulty:undefined}));return{data:{questions:list},model:'fixture'};};
+r=await App.quiz.generatePool(...args,{cache:true,noRefresh:true});
+assert.equal(calls,2);assert.equal(r.data.questions.length,12);
+await App.quiz.generatePool(...args,{cache:true,noRefresh:true});assert.equal(calls,2,'reuse cached questions');
+App.ai.generate=async()=>({data:{questions:Array.from({length:30},(_,i)=>question(300+i,{difficulty:1+Math.floor(i/10)}))},model:'fixture'});
+const balanced=await App.quiz.generatePool(...[...args.slice(0,3),{...args[3],id:'balanced'}],{cache:true});
+assert.equal(balanced.data.questions.length,12);
+for(const difficulty of [1,2,3])assert.equal(balanced.data.questions.filter(q=>q.difficulty===difficulty).length,4,'oversized sorted output keeps every difficulty');
+let failureCalls=0;
+App.ai.generate=async opts=>{failureCalls++;opts.onPreview?.([question(100)]);throw new SyntaxError('json');};
+r=await App.quiz.generatePool(...[...args.slice(0,3),{...args[3],id:'partial'}],{cache:true});
+assert.equal(failureCalls,3);assert.equal(r.data.questions.length,1,'valid complete objects survive malformed output');assert.equal(r.short,true);
+const abort=new AbortController();App.ai.generate=async()=>{abort.abort();throw new AIError('aborted');};
+await assert.rejects(App.quiz.generatePool(...[...args.slice(0,3),{...args[3],id:'cancelled'}],{cache:true,signal:abort.signal}));
+App.labs={LABS:{newton:{}},LINKS:{'9/fizik/u1/k1':[['newton',{preset:{m:2}}]]}};
+assert.equal(App.mistakeLab.recommendations({key:'9/fizik/u1/k1'})[0].id,'newton');
+assert.equal(App.mistakeLab.recommendations({key:'9/tarih/u1/k1'}).length,0,'never invent unrelated experiment matches');
+// All AI tools share discovery, including simultaneous first requests and long sessions.
+let localChecks=0, resets=0;
+const ep=new Map();
+const cloud={id:'server',kind:'cloud',configured:()=>true,config:()=>({chatModel:'fixture'})};
+const eApp={prefs:{get:(k,d)=>ep.has(k)?ep.get(k):d,set:(k,v)=>ep.set(k,v)},cloud:{server:cloud,gemini:{...cloud,id:'gemini'},openai:{...cloud,id:'openai'}},ollama:{OllamaError:AIError,manualUrl:()=>null,sameModel:()=>true,config:()=>({chatModel:'local-fixture'}),check:async()=>{localChecks++;await new Promise(r=>setTimeout(r,10));return{chat:true,installed:[]};},resetDetection:()=>resets++}};
+const ectx=vm.createContext({App:eApp,window:{matchMedia:()=>({matches:false})},navigator:{userAgent:'test',onLine:true},location:{hostname:'localhost',protocol:'http:'},document:{dispatchEvent(){}},Date,Set,Map,JSON,Math,AbortController,setTimeout,clearTimeout});
+vm.runInContext(fs.readFileSync('js/ai/engine.js','utf8'),ectx);
+const selected=await Promise.all([eApp.engine.resolve(),eApp.engine.resolve(),eApp.engine.resolve()]);
+assert.equal(localChecks,1);assert.ok(selected.every(e=>e.id==='local'));
+await eApp.engine.resolve();assert.equal(localChecks,1);
+const version=eApp.engine.selectionVersion();eApp.engine.invalidate(false);await eApp.engine.resolve();
+assert.equal(localChecks,2);assert.equal(eApp.engine.selectionVersion(),version);
+eApp.engine.invalidate();assert.ok(eApp.engine.selectionVersion()>version);assert.equal(resets,2);
+ep.set('aiMode','cloud');assert.equal((await eApp.engine.resolve()).id,'server');
+// A provider may reject JSON mode; retry once without it and remember that endpoint.
+const cp=new Map([['oaBase','https://fixture.invalid/v1'],['oaKey','fixture'],['oaModel','fixture']]);
+const bodies=[];
+const cApp={prefs:{get:(k,d)=>cp.has(k)?cp.get(k):d,set:(k,v)=>cp.set(k,v)},ollama:{OllamaError:AIError},aiRequest:App.aiRequest,config:{serverUrl:''}};
+const cctx=vm.createContext({App:cApp,Date,Math,performance,TextDecoder,TextEncoder,AbortController,setTimeout,clearTimeout,fetch:async(url,init)=>{
+  bodies.push(JSON.parse(init.body));
+  if(bodies.length===1)return Response.json({error:{message:'response_format json_object unsupported'}},{status:400});
+  return new Response('data: '+JSON.stringify({choices:[{delta:{content:'{"ok":true}'}}]})+'\n\n',{headers:{'content-type':'text/event-stream'}});
+}});
+vm.runInContext(fs.readFileSync('js/ai/cloud.js','utf8'),cctx);
+await cApp.cloud.openai.chat({model:'fixture',messages:[{role:'user',content:'JSON'}],options:{json:true}});
+await cApp.cloud.openai.chat({model:'fixture',messages:[{role:'user',content:'JSON'}],options:{json:true}});
+assert.equal(bodies.length,3);assert.equal(bodies[0].response_format.type,'json_object');assert.equal(bodies[1].response_format,undefined);assert.equal(bodies[2].response_format,undefined);
+console.log('AI tools: root arrays, fences, prose, trailing commas, string preservation, bounded schema retry, answer indices, duplicate rejection, two-batch pools, cache reuse, salvaged questions, cancellation and exact experiment mapping passed.');

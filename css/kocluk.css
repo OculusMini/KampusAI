@@ -1,0 +1,134 @@
+/* =========================================================
+   kocluk.css — Deneme Turlama Koçu (deneme-kocu.js) ve
+   Yarınki Derse Hazırlık (derse-hazirlik.js)
+   ========================================================= */
+
+/* ---------- Turlama Koçu: başlangıç ---------- */
+.dk-resume { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; border-color: var(--accent); }
+.dk-resume__act { display: flex; flex-wrap: wrap; gap: 8px; }
+.dk-start { display: grid; gap: 14px; margin-bottom: 22px; }
+.dk-start[hidden] { display: none; }
+.dk-types { justify-self: start; }
+.dk-subjects { border: 0; padding: 0; margin: 0; min-width: 0; }
+.dk-subjects > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 4px 14px; margin-top: 6px; }
+.dk-history { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.dk-history__row { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); text-decoration: none; min-height: 44px; }
+.dk-history__row:hover { border-color: var(--accent); }
+.dk-history__name { font-weight: 600; }
+.dk-history__row .hint { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+
+/* ---------- Turlama Koçu: çözüm ekranı ---------- */
+.dk--live { max-width: 920px; }
+.dk-bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 10px 14px; margin: 0 0 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-soft); }
+.dk-bar__clock { display: grid; line-height: 1.1; }
+.dk-bar__clock b { font-size: 26px; font-variant-numeric: tabular-nums; }
+.dk-bar__clock b.is-low { color: var(--bad); }
+.dk-bar__name { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dk-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; scrollbar-width: thin; }
+.dk-tabs .tab { flex: 0 0 auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dk-q { display: grid; gap: 14px; transition: border-color .2s, box-shadow .2s; }
+.dk-q.is-slow { border-color: var(--warn); }
+.dk-q.is-trap { border-color: var(--bad); box-shadow: 0 0 0 2px color-mix(in srgb, var(--bad) 25%, transparent); }
+.dk-q__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+.dk-q__title { font-size: 18px; font-weight: 700; }
+.dk-q__time { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.dk-q.is-slow .dk-q__time { color: var(--warn); }
+.dk-q.is-trap .dk-q__time { color: var(--bad); }
+.dk-q__hint { margin: 0; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--surface-2); font-size: 14px; }
+.dk-q.is-trap .dk-q__hint { background: color-mix(in srgb, var(--bad) 14%, var(--surface)); }
+.dk-opts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.dk-opt { min-height: 60px; border: 2px solid var(--border); border-radius: var(--radius); background: var(--surface-2); color: var(--text); font-size: 22px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+.dk-opt:hover { border-color: var(--accent); }
+.dk-opt.is-on { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.dk-q__nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+.dk-q__nav .btn { flex: 1 1 120px; justify-content: center; }
+.dk-skip { border-color: var(--warn); }
+.dk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; margin-top: 14px; }
+.dk-cell { position: relative; min-height: 46px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text-2); font-variant-numeric: tabular-nums; cursor: pointer; display: grid; place-items: center; line-height: 1.05; padding: 2px; }
+.dk-cell small { font-size: 11px; font-weight: 700; color: inherit; }
+.dk-cell.is-ans { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+.dk-cell.is-skip { border-color: var(--warn); border-style: dashed; color: var(--warn); }
+.dk-cell.is-cur { outline: 2px solid var(--accent); outline-offset: 1px; font-weight: 700; color: var(--text); }
+.dk-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; }
+.dk-legend i { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; border: 1px solid var(--border); border-radius: 3px; background: var(--surface); }
+.dk-legend i.is-ans { background: var(--accent-soft); border-color: var(--accent); }
+.dk-legend i.is-skip { border-color: var(--warn); border-style: dashed; }
+@media (pointer: coarse) { .dk-keys { display: none; } }
+
+/* ---------- Turlama Koçu: anahtar ve analiz ---------- */
+.dk-mono { font-family: var(--mono); letter-spacing: .08em; overflow-wrap: anywhere; }
+.dk-keyform { display: grid; gap: 12px; }
+.dk-keyrow { display: grid; gap: 10px; min-width: 0; }
+.dk-keyrow legend { float: left; width: 100%; padding: 0; margin-bottom: 4px; }
+.dk-keyrow legend + * { clear: both; }
+.dk-mine { margin: 0; }
+.dk-counts .input:disabled { opacity: .5; }
+.dk-stats { margin-bottom: 16px; }
+.dk-tips ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
+.dk-tip { display: flex; gap: 10px; align-items: flex-start; line-height: 1.5; }
+.dk-tip > .ico, .dk-tip > svg { flex: 0 0 auto; margin-top: 3px; }
+.dk-tip--warn > .ico, .dk-tip--warn > svg { color: var(--bad); }
+.dk-tip--good > .ico, .dk-tip--good > svg { color: var(--good); }
+.dk-tip--info > .ico, .dk-tip--info > svg, .dk-tip--plan > .ico, .dk-tip--plan > svg { color: var(--accent-text); }
+.dk-sub { display: grid; gap: 8px; margin-bottom: 12px; }
+.dk-sub__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.dk-sub__head .card__title { margin: 0; }
+.dk-strip-wrap { overflow-x: auto; }
+.dk-strip { display: block; width: 100%; min-width: 280px; height: 96px; }
+.dk-strip text { font-size: 9px; fill: var(--text-2); }
+.dk-strip rect.is-trap { stroke: var(--bad); stroke-width: 1.5; }
+.dk-strip__target { stroke: var(--text-2); stroke-width: 1; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.dk-strip-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+.dk-strip-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
+.dk-traps { margin: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 520px) {
+  .dk-bar { gap: 8px; padding: 8px 10px; }
+  .dk-bar__clock b { font-size: 22px; }
+  .dk-opts { gap: 6px; }
+  .dk-opt { min-height: 54px; font-size: 20px; }
+}
+
+/* ---------- Yarınki Derse Hazırlık ---------- */
+.dh-grade { max-width: 260px; margin-bottom: 14px; }
+.dh-day { display: grid; gap: 8px; margin-bottom: 10px; }
+.dh-day__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.dh-day__head .card__title { margin: 0; }
+.dh-slots { margin: 0; padding-left: 22px; display: grid; gap: 4px; }
+.dh-slots li > span { display: inline-block; min-width: 0; }
+.dh-slots li { display: list-item; }
+.dh-slots li .icon-btn { vertical-align: middle; margin-left: 6px; }
+.dh-add { max-width: 320px; }
+.dh-today { margin-bottom: 20px; }
+.dh-covers { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.dh-cover { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+.dh-cover > div:first-child { display: grid; min-width: 0; flex: 1 1 220px; }
+.dh-cover .hint { overflow-wrap: anywhere; }
+.dh-cover.is-done { border-color: var(--good); }
+.dh-cover.is-done .hint { display: flex; align-items: flex-start; gap: 6px; }
+.dh-cover.is-done .hint .ico, .dh-cover.is-done .hint svg { flex: 0 0 auto; color: var(--good); margin-top: 2px; }
+.dh-cover__act { display: flex; flex-wrap: wrap; gap: 6px; }
+.dh-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 14px; align-items: start; }
+.dh-card { display: grid; gap: 12px; min-width: 0; }
+.dh-card.is-prepared { border-color: var(--good); }
+.dh-card__head { display: flex; gap: 10px; align-items: flex-start; }
+.dh-card__head .card__title { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.dh-card__head .card__sub { margin: 2px 0 0; overflow-wrap: anywhere; }
+.dh-dot { flex: 0 0 auto; width: 12px; height: 12px; margin-top: 6px; border-radius: 50%; background: var(--c); }
+.dh-block h4 { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font-size: 15px; }
+.dh-block h4 small { font-weight: 400; }
+.dh-block ul, .dh-block ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; line-height: 1.5; }
+.dh-terms { list-style: none; padding: 0 !important; display: flex !important; flex-wrap: wrap; gap: 6px !important; }
+.dh-terms li { padding: 4px 10px; border-radius: var(--radius-pill); background: var(--accent-soft); font-size: 14px; }
+.dh-ex { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-2); overflow-wrap: anywhere; }
+.dh-ex > :last-child { margin-bottom: 0; }
+.dh-sol { margin-top: 8px; }
+.dh-sol summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; font-weight: 600; }
+.dh-card__act { display: flex; flex-wrap: wrap; gap: 8px; }
+.dh-card__act .btn { flex: 1 1 180px; justify-content: center; }
+
+/* Tekrar listesinde "Derste işlendi" türü (review-queue.js) */
+.rq-item--class { --rq: var(--good); }
+.rq-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+
+@media print { .dk-bar, .dk-q__nav, .dh-card__act, .dh-cover__act { display: none; } }

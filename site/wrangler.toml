@@ -1,0 +1,10 @@
+# Cloudflare (Workers statik site barındırma, ücretsiz): `npm run deploy` dist/ klasörünü yayınlar.
+# Kurulum dosyaları (APK, EXE) 25 MB dosya sınırını aştığı için Google Drive'da durur;
+# bağlantıları site.config.js > LINKS içindedir.
+name = "kampusai"
+compatibility_date = "2026-10-01"
+
+[assets]
+directory = "./dist"
+# Olmayan adreslerde dist/404.html gösterilir.
+not_found_handling = "404-page"

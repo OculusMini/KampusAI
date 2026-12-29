@@ -1,0 +1,228 @@
+/* =========================================================
+   affordance.css — tıklanabilir öğelerin belirginliği ve sıkışan yerlerin aralığı (1.98.9)
+
+   Sorun: "cam" görünümünde düğmeler %3–12 opaklıkta bir degrade ve %30–36 opaklıkta çerçeveyle
+   çiziliyordu; sekmeler, çipler, "Yapay zekâya sor" ve benzeri kontroller koyu ve açık temada
+   zeminden ayrılmıyordu. Bu dosya en son yüklenir ve tüm görünüm stilleri (cam, sade, yumuşak,
+   çerçeve, kâğıt), 16 palet ve açık/koyu tema için kontrollere opak, vurgu renginden türetilmiş
+   bir zemin ve belirgin bir çerçeve verir. Yüksek karşıtlık modu ([data-a11y-contrast]) kendi
+   kurallarını korur.
+   ========================================================= */
+
+:root {
+  --ctl-fill: color-mix(in srgb, var(--accent) 15%, var(--surface-solid, var(--surface)));
+  --ctl-fill-hover: color-mix(in srgb, var(--accent) 27%, var(--surface-solid, var(--surface)));
+  --ctl-fill-on: color-mix(in srgb, var(--accent) 38%, var(--surface-solid, var(--surface)));
+  --ctl-line: color-mix(in srgb, var(--accent) 58%, var(--border-strong, var(--border)));
+  --ctl-line-soft: color-mix(in srgb, var(--accent) 34%, var(--border-strong, var(--border)));
+  --ctl-ink: var(--text);
+  --ctl-link: var(--accent-text, var(--accent));
+}
+
+/* ---------- Genel düğmeler (birincil, hayalet ve tehlike dışındakiler) ----------
+   :root[data-ui-style] + :not([data-a11y-contrast]) cam görünümündeki kuralla aynı ağırlıktadır; sonra
+   yüklendiği için geçerli olur. */
+:root[data-ui-style]:not([data-a11y-contrast]) .btn:not(.btn--primary):not(.btn--danger):not(.btn--ghost) {
+  background: var(--ctl-fill);
+  border: 1px solid var(--ctl-line);
+  color: var(--ctl-ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+:root[data-ui-style]:not([data-a11y-contrast]) .btn:not(.btn--primary):not(.btn--danger):not(.btn--ghost):not(:disabled):hover {
+  background: var(--ctl-fill-hover);
+  border-color: var(--accent);
+}
+:root[data-ui-style]:not([data-a11y-contrast]) .btn:disabled,
+:root[data-ui-style]:not([data-a11y-contrast]) .btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+/* Hayalet düğmeler: ikincil eylem olduğu belli olsun diye vurgu renginde yazı ve hafif bir çerçeve */
+:root[data-ui-style]:not([data-a11y-contrast]) .btn.btn--ghost {
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  border: 1px solid var(--ctl-line-soft);
+  color: var(--ctl-link);
+  font-weight: 600;
+  cursor: pointer;
+}
+:root[data-ui-style]:not([data-a11y-contrast]) .btn.btn--ghost:not(:disabled):hover {
+  background: var(--ctl-fill);
+  border-color: var(--ctl-line);
+  color: var(--ctl-ink);
+}
+:root[data-ui-style]:not([data-a11y-contrast]) .btn.btn--danger {
+  background: color-mix(in srgb, var(--bad) 12%, var(--surface-solid, var(--surface)));
+  border: 1px solid color-mix(in srgb, var(--bad) 55%, transparent);
+  color: var(--bad);
+  font-weight: 600;
+}
+
+/* Seçili / etkin durumlar genel kuraldan güçlü kalır */
+:root[data-ui-style]:not([data-a11y-contrast]) :is(
+  .btn[aria-pressed="true"], .btn[aria-current="page"], .btn[aria-selected="true"], .btn.is-active, .btn.is-on,
+  .workspace-tool-picker [aria-pressed="true"]
+) {
+  background: var(--ctl-fill-on);
+  border-color: var(--accent);
+  color: var(--ctl-ink);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+:root[data-ui-style]:not([data-a11y-contrast]) .btn.btn--on { border-color: var(--good); color: var(--good); }
+:root[data-ui-style]:not([data-a11y-contrast]) .eko-acts .btn.is-on { background: color-mix(in srgb, var(--warn) 24%, var(--surface-solid, var(--surface))); border-color: var(--warn); box-shadow: none; }
+:root[data-ui-style]:not([data-a11y-contrast]) .mp-q .btn.is-right { background: var(--good); border-color: var(--good); color: #fff; }
+:root[data-ui-style]:not([data-a11y-contrast]) .mp-q .btn.is-wrong { background: var(--bad); border-color: var(--bad); color: #fff; }
+:root[data-ui-style]:not([data-a11y-contrast]) .dk-skip { border-color: var(--warn); }
+
+/* ---------- Sekmeler ve bölüm sekmeleri ---------- */
+
+:root:not([data-a11y-contrast]) .tabs .tab,
+:root:not([data-a11y-contrast]) a.tab,
+:root:not([data-a11y-contrast]) button.tab {
+  color: var(--text-2);
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+:root:not([data-a11y-contrast]) :is(.tabs .tab, a.tab, button.tab):not(.is-active):not([aria-selected="true"]):hover {
+  background: var(--ctl-fill);
+  border-color: var(--ctl-line-soft);
+  color: var(--text);
+}
+:root:not([data-a11y-contrast]) :is(.tabs .tab, a.tab, button.tab):is(.is-active, [aria-selected="true"], [aria-current="page"]) {
+  background: var(--ctl-fill-on);
+  border-color: var(--accent);
+  color: var(--text);
+  font-weight: 700;
+}
+:root:not([data-a11y-contrast]) .tabs { border-color: var(--ctl-line-soft); }
+
+/* Bölmeli seçiciler (Tümü / Matematik / Fizik …, 1× / 5× …) */
+:root:not([data-a11y-contrast]) :is(.yz-seg, .lang-switch.seg) { border-color: var(--ctl-line-soft); }
+:root:not([data-a11y-contrast]) :is(.yz-seg, .lang-switch.seg) button { color: var(--text-2); font-weight: 600; cursor: pointer; }
+:root:not([data-a11y-contrast]) :is(.yz-seg, .lang-switch.seg) button:hover { background: var(--ctl-fill); color: var(--text); }
+:root:not([data-a11y-contrast]) :is(.yz-seg, .lang-switch.seg) button:is([aria-checked="true"], [aria-pressed="true"], .is-active, .is-on) {
+  background: var(--ctl-fill-on);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+/* ---------- Çipler, filtreler ve küçük seçim düğmeleri ---------- */
+:root:not([data-a11y-contrast]) :is(
+  .rq-chip, .mp-chip, .mp-seg__b, .tc-tab, .map-subj, .zc-era, .zc-type, .goal-chip, .kr3-chip, .vd-tab,
+  .practice-hub__mode, .daily-check, .para-type__go, .lab__handbtn, .kr3-spinbtn, .chip
+) {
+  border: 1px solid var(--ctl-line-soft);
+  cursor: pointer;
+}
+:root:not([data-a11y-contrast]) :is(
+  .rq-chip, .mp-chip, .mp-seg__b, .tc-tab, .map-subj, .zc-type, .goal-chip, .kr3-chip, .vd-tab,
+  .daily-check, .para-type__go, .lab__handbtn, .kr3-spinbtn, .chip
+):not(.is-active):not(.is-on):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-current="page"]) {
+  background: var(--ctl-fill);
+  color: var(--text);
+}
+:root:not([data-a11y-contrast]) :is(
+  .rq-chip, .mp-chip, .mp-seg__b, .tc-tab, .map-subj, .zc-era, .zc-type, .goal-chip, .kr3-chip, .vd-tab,
+  .practice-hub__mode, .daily-check, .para-type__go, .lab__handbtn, .kr3-spinbtn, .chip
+):hover { border-color: var(--accent); }
+:root:not([data-a11y-contrast]) :is(
+  .rq-chip, .mp-chip, .mp-seg__b, .tc-tab, .map-subj, .zc-type, .goal-chip, .kr3-chip, .vd-tab, .practice-hub__mode, .chip
+):is(.is-active, .is-on, [aria-pressed="true"], [aria-checked="true"], [aria-current="page"], [aria-selected="true"]) {
+  background: var(--ctl-fill-on);
+  border-color: var(--accent);
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* İçerikteki simge düğmeleri (fotoğraf, sesli, ipucu, sabitlemeyi kaldır …) */
+:root:not([data-a11y-contrast]) #view .icon-btn:not(:disabled) {
+  background: var(--ctl-fill);
+  border: 1px solid var(--ctl-line-soft);
+  color: var(--text);
+  cursor: pointer;
+}
+:root:not([data-a11y-contrast]) #view .icon-btn:not(:disabled):hover { background: var(--ctl-fill-hover); border-color: var(--accent); }
+
+/* Kart biçimindeki bağlantılar: çerçeve ve fareyle üzerine gelince vurgu */
+:root:not([data-a11y-contrast]) :is(.hub-tile, .about-feat, .kv-c, .lab-branch, .workspace-step) { cursor: pointer; }
+:root:not([data-a11y-contrast]) :is(.hub-tile, .about-feat, .kv-c, a.card, .lab-branch) {
+  border-color: var(--ctl-line-soft);
+}
+:root:not([data-a11y-contrast]) :is(.hub-tile, .about-feat, .kv-c, a.card, .lab-branch):hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+/* ---------- Metin bağlantıları ve açılır başlıklar ---------- */
+#view summary { cursor: pointer; }
+:where(#view summary) { color: var(--ctl-link); font-weight: 650; }
+:where(#view summary):hover { text-decoration: underline; text-underline-offset: 3px; }
+.page-guide nav a, .guide-links a, .fm-link {
+  color: var(--ctl-link);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ctl-link) 45%, transparent);
+  text-underline-offset: 3px;
+}
+.page-guide nav a:hover, .guide-links a:hover, .fm-link:hover { text-decoration-color: currentColor; }
+.guide-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; }
+
+/* ---------- Sıkışan yerler ---------- */
+/* Sayfa başlığının hemen altındaki "Yapay zekâya sor" düğmesi başlığa yapışmasın */
+#view h1 + .context-chat-entry,
+#view .page-head + .context-chat-entry,
+#view .science-lab-head > .context-chat-entry { margin-top: 14px; }
+/* Başlık ile hemen ardından gelen düğme grubu arasında boşluk (ör. Favorilerim › Sayfa ekle) */
+#view :is(h2, h3) + :is(.workspace-tool-picker, .btn-row, .form-actions) { margin-top: 12px; }
+#view .ai-capability > h2 { margin-bottom: 10px; }
+/* Podcast bölüm başlıkları liste ile bitişmesin */
+.pod-unit > .section-title { margin-bottom: 10px; }
+
+/* Klavye odağı her zaman görünür */
+:root:not([data-a11y-contrast]) :is(.btn, .tab, .icon-btn, .chip, summary, a):focus-visible {
+  outline: 3px solid var(--accent-text, var(--accent));
+  outline-offset: 2px;
+}
+
+
+/* Ana ekrandaki "Benim Alanım › Düzenle" bağlantısı küçük bir düğme gibi görünür */
+:root:not([data-a11y-contrast]) .v159-home__head a {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px;
+  border: 1px solid var(--ctl-line-soft); border-radius: var(--radius-pill);
+  background: var(--ctl-fill); color: var(--text); font-weight: 600; text-decoration: none;
+}
+:root:not([data-a11y-contrast]) .v159-home__head a:hover { background: var(--ctl-fill-hover); border-color: var(--accent); }
+
+/* Kart köşesindeki yıldız / sabitleme ve sesli dinleme düğmeleri */
+:root:not([data-a11y-contrast]) :is(.fm-star, .hub-pin) {
+  background: var(--ctl-fill); border: 1px solid var(--ctl-line-soft); border-radius: 50%; cursor: pointer;
+}
+:root:not([data-a11y-contrast]) :is(.fm-star, .hub-pin):hover { background: var(--ctl-fill-hover); border-color: var(--accent); }
+:root:not([data-a11y-contrast]) .listen-btn { background: var(--ctl-fill); border: 1px solid var(--ctl-line-soft); color: var(--text); cursor: pointer; }
+:root:not([data-a11y-contrast]) .listen-btn:hover { background: var(--ctl-fill-hover); border-color: var(--accent); }
+
+/* Zaman çizelgesi: konumu hesaplanarak yerleştirilen olay ve dönem kutuları tek satır ve sabit yükseklikte kalır.
+   Telefondaki genel "düğmeler en az 44 px ve satır kaydırır" kuralı bunları iki satıra büyütüp üst üste bindiriyordu. */
+#view button.zc-ev { height: 24px; min-height: 0; white-space: nowrap; }
+#view button.zc-band { height: 22px; min-height: 0; white-space: nowrap; }
+/* Parmakla kullanımda kutular ve satır aralığı (zaman.js LANE/BANT) büyür. */
+@media (pointer: coarse) {
+  #view button.zc-ev { height: 36px; border-radius: 18px; }
+  #view button.zc-band { height: 34px; }
+}
+
+/* Konu anlatımındaki bölüm geçiş şeridi (Kısa özet · Konu Anlatımı · Ders kitabından …) */
+:root:not([data-a11y-contrast]) .toc--inline a {
+  border: 1px solid var(--ctl-line-soft);
+  background: var(--ctl-fill);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+:root:not([data-a11y-contrast]) .toc--inline a:hover { border-color: var(--accent); background: var(--ctl-fill-hover); }
+:root:not([data-a11y-contrast]) .toc--inline a:is(.is-on, [aria-current="true"], [aria-current="location"]) {
+  background: var(--ctl-fill-on); border-color: var(--accent); font-weight: 700;
+}

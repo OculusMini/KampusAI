@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.dersasistani.app",
+    "sha256_cert_fingerprints": ["1B:8F:32:90:E2:FB:0E:E8:13:C9:21:01:4B:6E:B0:E4:AB:4C:06:CB:54:CC:04:FC:A1:9F:56:71:4D:86:44:83"]
+  }
+}]

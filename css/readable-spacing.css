@@ -1,0 +1,95 @@
+/* Okunabilir aralıklar: yazılar birbirine ve kartlara yapışmasın (bütün platformlar).
+   Plus Jakarta Sans'ta boşluk 0,17 em'dir; sözcükler bitişik görünür. Yaygın 0,25 em'e tamamlanır. */
+:root[data-ui-font="system"]:not([data-a11y-dys], [data-a11y-spacing]) body :not(.katex, .katex *, svg *, code, pre, pre *, kbd) { word-spacing: .08em; }
+
+/* Hedef kartları: başlık, açıklama ve üstteki yazı arasında nefes payı */
+.goal-panel .hint, .goal-card .hint { margin-bottom: 14px; line-height: 1.55; }
+.goal-panel h2, .goal-panel h3 { margin-bottom: 6px; }
+.goal-card__grid { gap: 12px; }
+.goal-chip { align-content: center; row-gap: 4px; padding: 14px; }
+.goal-chip b { min-width: 0; line-height: 1.35; overflow-wrap: anywhere; hyphens: auto; }
+.day .block__title { overflow-wrap: anywhere; hyphens: auto; }
+.goal-chip small { font-size: 12.5px; line-height: 1.5; }
+
+/* Açıklama satırından sonra gelen kart, ızgara ya da form */
+#view p + :is(.game-grid, .v159-home__grid, .yks-grid, .hm-layout, .daily-list, .v159-form, .ai-fav-grid, .science-formula, .guide-tools),
+#view h2 + :is(.ai-fav-grid, div > .ai-fav-grid),
+#view .page > p.hint + .card,
+#view .card__sub + .btn,
+#view .tday-main .card > .hint + .btn { margin-top: 14px; }
+.lab-group > .hint { line-height: 1.5; }
+
+#view .card > .hint:has(+ a > svg) { margin-bottom: 10px; }
+
+/* Başlık + alt satır ikilileri */
+.subj-continue__text { gap: 4px; }
+.subj-continue__text b { line-height: 1.45; }
+.k-out__t b { line-height: 1.4; }
+.k-out__t small { display: block; margin-top: .25em; line-height: 1.4; }
+.k-tile b { line-height: 1.3; }
+.k-tile span { display: block; margin-top: .2em; line-height: 1.35; }
+.k-head h2 { margin-block: .4em; line-height: 1.3; }
+
+
+/* Sayfa yolu: bütün parçalar aynı satır çizgisinde */
+nav.crumbs > a { align-items: center; }
+nav.crumbs > a .ico { margin-top: 0; }
+
+/* Favori ızgarası başlığa, karne sayıları açıklamalarına yapışmasın */
+#view .card > h2 + div:has(> .ai-fav-grid) { margin-top: 14px; }
+.k-tile span { margin-top: .55em; }
+.k-out__t small { margin-top: .4em; }
+
+/* Bildirim: ekranın yarısına sıkışıp uzamasın, ekran genişliğini kullansın */
+.toast-host { width: max-content; max-width: min(560px, calc(100vw - 24px)); }
+.toast { max-width: 100%; line-height: 1.5; }
+
+/* Demo rozeti dar masaüstünde menü adlarını kısaltmasın */
+@media (min-width: 1100px) and (max-width: 1599px) {
+  .demo-pill__more { display: none; }
+  .topbar:has(.demo-pill) .desktop-nav { gap: 1px; }
+  .topbar:has(.demo-pill) .desktop-nav__link { padding-inline: 3px; }
+}
+
+/* Dar telefonda uzun sekme adları (özellikle Almanca) kutudan taşmasın */
+@media (max-width: 400px) {
+  .fm-tools .yz-seg { flex-wrap: wrap; }
+  .fm-tools .yz-seg > button { flex: 1 1 auto; }
+}
+
+/* Araç kartları, özellik durumu ve günlük plan: satırlar arası pay */
+.hub-tile__txt b { line-height: 1.35; }
+.hub-tile__txt small { margin-top: 4px; line-height: 1.5; }
+.ai-capability__status { margin-block: 6px 10px; }
+.ai-capability__grid h3 { margin-bottom: 4px; }
+.ai-capability__grid li + li { margin-top: 3px; }
+#view .card ol > li > a > small { white-space: nowrap; }
+#view .card ol > li > a > small .ico { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; }
+#view .card ol > li > a + .hint { margin-top: 4px; }
+
+/* Konu sayfasında kartların arkasındaki zemin köşelerden taşmasın */
+.lesson-page .lesson { border-radius: 18px; }
+#view .ai-capability__grid { margin-top: 10px; }
+
+/* ---------- Kart başlıkları ve art arda gelen kartlar (bütün sayfalar) ---------- */
+#view .card__title:has(> .ico:first-child) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+#view .card__title > .ico:first-child { flex: none; width: 18px; height: 18px; margin: 0; color: var(--accent-text); }
+#view .page > :is(.card, .method-section) + .card { margin-top: 16px; }
+#view :not(.form-row) > :is(.form-row, .field) + :is(.form-row, .field, .check-row) { margin-top: 14px; }
+
+/* ---------- Puan ve Hedef ---------- */
+#view .score-page { display: flex; flex-direction: column; gap: 16px; }
+#view .page.score-page > :is(*, .card + .card) { margin-block: 0; }
+#view .score-page .card { padding: clamp(16px, 2.4vw, 24px); }
+.score-target { display: grid; gap: 16px; }
+#view .score-page .score-target > :is(*, .form-row + .check-row) { margin: 0; }
+#view .score-page .hint { line-height: 1.55; }
+.score-prog .hint { margin: 8px 0 0; }
+.score-manual > summary { padding-block: 11px; color: var(--accent-text); font-size: 14px; font-weight: 600; cursor: pointer; }
+.score-manual > .hint { margin: 10px 0 0; }
+#view .score-grid { gap: 12px; margin: 14px 0; }
+.score-nets { gap: 14px; }
+
+/* ---------- Sade yan menü: sıkı ve düzenli grup başlıkları ---------- */
+#sidebar .nav-category { margin-block: 2px; }
+#sidebar .nav-category .nav-group__head { min-height: 44px; padding-block: 8px; }

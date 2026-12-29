@@ -1,0 +1,24 @@
+{
+  "name": "ders-asistani-mobile",
+  "version": "1.99.5",
+  "private": true,
+  "description": "KampüsAI Android uygulaması (Capacitor)",
+  "scripts": {
+    "web": "node ../tools/build-web.mjs www",
+    "sync": "npm run web && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.0",
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/core": "^7.4.0",
+    "@capacitor/local-notifications": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.0"
+  },
+  "overrides": {
+    "tar": "^8.0.2",
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8"
+  }
+}

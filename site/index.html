@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="tr" class="no-webgl" data-tone="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>KampüsAI: lise ve YKS için ücretsiz çalışma uygulaması</title>
+    <meta
+      name="description"
+      content="{{veri:konu}} konu anlatımı, zamanı gelince soran tekrar, deneme takibi, tercih robotu, 3B modeller ve hesabı denetlenen yapay zekâ. Ücretsiz, reklamsız, hesap gerekmez."
+    />
+    <meta name="theme-color" content="#04191c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="KampüsAI: hazırlık bir slayta sığmaz" />
+    <meta property="og:description" content="Konular, tekrar, denemeler, tercih ve yapay zekâ tek uygulamada. Windows, Android, Linux ve web için ücretsiz." />
+    <meta property="og:url" content="{{site:url}}" />
+    <meta property="og:image" content="{{site:url}}media/paylasim.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="{{site:url}}" />
+    <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png" />
+    <link rel="apple-touch-icon" href="brand/apple-touch-icon.png" />
+  </head>
+  <body>
+    <a class="skip-link" href="#icerik">İçeriğe geç</a>
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <!-- Açılış: filmin ilk karesi. Slayt düzeltilir, katlanır ve kâğıt gemi olur. Oturumda bir kez oynar. -->
+    <div class="intro" id="intro" hidden>
+      <div class="intro__slide">
+        <p class="intro__title"><span>YKS’ye Hazırlık</span><span class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></p>
+        <i class="intro__rule"></i>
+      </div>
+      <button class="intro__skip" type="button">Geç</button>
+    </div>
+
+    <header class="nav">
+      <a class="brand" href="#top" aria-label="KampüsAI ana sayfa"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">KampüsAI</span></a>
+      <nav class="nav__links" aria-label="Bölümler">
+        <a href="#tanitim">Film</a>
+        <a href="#konular">Konular</a>
+        <a href="#araclar">Araçlar</a>
+        <a href="#yapay-zeka">Yapay zekâ</a>
+        <a href="#dene">Dene</a>
+        <a href="#hedef">Tercih</a>
+        <a href="#yenilikler">Yenilikler</a>
+        <a href="#sss">Sorular</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="nav__download" href="#indir">İndir</a>
+        <a class="btn btn--sm btn--main" data-link="web" data-empty="hide">Web’de aç</a>
+        <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menüyü aç"><span></span><span></span></button>
+      </div>
+    </header>
+
+    <div class="menu" id="menu" aria-hidden="true">
+      <nav class="menu__nav" aria-label="Menü">
+        <a class="menu__link" href="#tanitim">Film</a>
+        <a class="menu__link" href="#konular">Konular</a>
+        <a class="menu__link" href="#araclar">Araçlar</a>
+        <a class="menu__link" href="#yapay-zeka">Yapay zekâ</a>
+        <a class="menu__link" href="#dene">Dene</a>
+        <a class="menu__link" href="#hedef">Tercih</a>
+        <a class="menu__link" href="#yenilikler">Yenilikler</a>
+        <a class="menu__link" href="#indir">İndir</a>
+        <a class="menu__link" href="#sss">Sorular</a>
+      </nav>
+      <div class="menu__foot"><a class="btn btn--main" data-link="web" data-empty="hide">Web’de aç</a></div>
+    </div>
+
+    <main id="icerik">
+      <!-- 1. Deniz: fırtına diner, rota belirir -->
+      <section class="slide" id="top" data-world="sea" data-tone="dark" style="--len: 2.7">
+        <div class="slide__pin">
+          <div class="slide__copy beat" data-beat="0 0.44">
+            <h1 class="display">Bazen boğulacak gibi olursun.</h1>
+            <p class="lead">KampüsAI lise ve YKS hazırlığını tek uygulamada toplar: konular, tekrar, denemeler, tercih ve yapay zekâ. Ücretsizdir, reklam göstermez, hesap istemez.</p>
+            <div class="actions">
+              <a class="btn btn--main" data-link="web" data-empty="hide">Web’de aç</a>
+              <a class="btn btn--line" href="media/kampusai-film.mp4" data-action="watch">Filmi izle</a>
+            </div>
+            <button class="scene-toggle btn btn--line btn--sm" type="button" hidden>3B sahneleri aç</button>
+            <p class="scene-status" role="status" hidden></p>
+          </div>
+          <div class="slide__copy beat" data-beat="0.56 1.2">
+            <h2 class="display">Rotan hazır.</h2>
+            <p class="lead">Bugün ne çalışacağını, neyi tekrar edeceğini ve hedefine ne kadar kaldığını uygulama söyler.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Tanıtım filmi -->
+      <section class="slide slide--film" id="tanitim" data-world="slides" data-edge="water" data-tone="dark" style="--len: 2.4">
+        <div class="slide__pin film">
+          <div class="film__copy">
+            <h2 class="title">Önce filmi izle.</h2>
+            <p class="lead">80 saniye. Sıkıcı bir slaytla başlar, uygulamanın içinde biter.</p>
+            <ol class="film__scenes" aria-label="Filmin sahneleri">
+                <li><button type="button" data-seek="0"><span>0:00</span>Sıkıcı bir slayt</button></li>
+                <li><button type="button" data-seek="8"><span>0:08</span>Düzeltebilirim</button></li>
+                <li><button type="button" data-seek="20"><span>0:20</span>Hazırlık bir slayta sığmaz</button></li>
+                <li><button type="button" data-seek="32"><span>0:32</span>Fırtına ve rota</button></li>
+                <li><button type="button" data-seek="42"><span>0:42</span>Üç gün sonra</button></li>
+                <li><button type="button" data-seek="52"><span>0:52</span>Hepsini seç</button></li>
+                <li><button type="button" data-seek="56"><span>0:56</span>Uygulamanın içinde</button></li>
+                <li><button type="button" data-seek="76"><span>1:16</span>Bir sonraki slayt senin</button></li>
+            </ol>
+          </div>
+          <div class="film__screen">
+            <div class="film__frame"><span class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <div class="film__video" id="filmDock">
+                <video id="film" src="media/kampusai-film.mp4" poster="media/kampusai-film-poster.jpg" muted loop playsinline preload="none" width="1080" height="1920" aria-label="KampüsAI tanıtım filmi"></video>
+              </div>
+              <div class="film__bar">
+                <button class="film__btn" type="button" data-action="toggle" aria-label="Oynat"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l10.5-6.5z" /><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg></button>
+                <div class="film__track" aria-hidden="true"><i></i></div>
+                <button class="film__btn film__btn--text" type="button" data-action="sound" aria-pressed="false"><span data-sound-label>Sesi aç</span></button>
+                <a class="film__btn film__btn--text" href="media/kampusai-film.mp4" data-action="watch">Büyüt</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Konu kuleleri -->
+      <section class="slide" id="konular" data-world="city" data-edge="torn" data-tone="light" style="--len: 2.6">
+        <div class="slide__pin" id="konuAlan">
+          <div class="slide__copy beat" data-beat="0 0.42">
+            <h2 class="title">Sınavda çıkabilecek her şey üstüne geliyor gibi.</h2>
+          </div>
+          <div class="slide__copy beat" data-beat="0.52 1.2">
+            <h2 class="title">{{veri:konu}} konu. Hepsi yerinde.</h2>
+            <p class="lead">Her kitap uygulamadaki gerçek bir konu. Kuleler dersleri, sıralar sınıfları gösterir.</p>
+            <p class="hint-line" id="konuIpucu">Bir kitaba dokun, konusu açılsın.</p>
+            <div class="actions"><a class="btn btn--main" href="uygulama/index.html#/konular" target="_blank" rel="noopener">Konulara bak</a></div>
+          </div>
+          <a class="book-tip" id="konuEtiket" target="_blank" rel="noopener" hidden><strong></strong><span></span><em>Uygulamada aç</em></a>
+        </div>
+      </section>
+
+      <!-- 4. Uzaya uzanan şerit: gerçek ekranlar -->
+      <section class="slide slide--steps" id="araclar" data-world="orbit" data-edge="blocks" data-tone="auto" style="--len: 8.4">
+        <div class="slide__pin">
+          <div class="slide__copy steps" id="aracAdimlar">
+            <h2 class="steps__title">Hazırlık bir slayta sığmaz.</h2>
+            <div class="steps__stack">
+              <article class="step" data-step="0" data-on>
+                <h3>Bugün ne çalışayım?</h3>
+                <p>Süreni seç, uygulama günün planını kursun. Son testlerine bakıp önce neyi tekrar etmen gerektiğini söyler.</p>
+                <img src="media/arac/bugun.webp" alt="" width="520" height="1125" loading="lazy" />
+              </article>
+              <article class="step" data-step="1" >
+                <h3>Dört sınıfın konuları</h3>
+                <p>Her konuda özet, anlatım, özgün çizimler, kartlar ve test var. 9, 10 ve 11. sınıf Maarif Modeli’ne, 12. sınıf yürürlükteki programa göre.</p>
+                <img src="media/arac/konular.webp" alt="" width="520" height="1125" loading="lazy" />
+              </article>
+              <article class="step" data-step="2" >
+                <h3>Denemede zaman nereye gidiyor?</h3>
+                <p>Denemeyi kâğıtta çöz, cevapları burada işaretle. Turlama Koçu her soruya harcadığın süreyi ölçer ve sana uygun tur sınırlarını gösterir.</p>
+                <img src="media/arac/deneme-kocu.webp" alt="" width="520" height="1125" loading="lazy" />
+              </article>
+              <article class="step" data-step="3" >
+                <h3>Netlerinle nereye girersin?</h3>
+                <p>Tercih Robotu son denemelerini 2025 taban puanlarıyla karşılaştırır. Şehir, üniversite ve bölüm seçip tercih listeni hazırlarsın.</p>
+                <img src="media/arac/tercih.webp" alt="" width="520" height="1125" loading="lazy" />
+              </article>
+              <article class="step" data-step="4" >
+                <h3>Telefon dikkatini dağıtmasın</h3>
+                <p>Odak Sayacı süre tutar. Kilidi açarsan oturum bitene kadar uygulamada yalnız ders araçları ya da yalnız sayaç kalır.</p>
+                <img src="media/arac/odak.webp" alt="" width="520" height="1125" loading="lazy" />
+              </article>
+              <article class="step" data-step="5" >
+                <h3>Dünya’yı elinle çevir</h3>
+                <p>3B kürede katman aç, bir ülkeye dokun, hologram kipinde elinle döndür. Yanında 20 parçalanabilir 3B model daha var.</p>
+                <img src="media/arac/kure.webp" alt="" width="520" height="1125" loading="lazy" />
+              </article>
+              <article class="step" data-step="6" >
+                <h3>184 olay, tek çizgi</h3>
+                <p>İlk Çağ’dan bugüne Türk ve dünya tarihi. Olaya dokunup yerini ve önemini gör, sonra “Hangisi önce?” ile kendini sına.</p>
+                <img src="media/arac/zaman.webp" alt="" width="520" height="1125" loading="lazy" />
+              </article>
+              <article class="step" data-step="7" >
+                <h3>Molada da öğren</h3>
+                <p>20 kısa oyun ve arkadaş düellosu. Oyunlar internetsiz açılır, istersen derse ya da çalışmak istediğin beceriye göre seçersin.</p>
+                <img src="media/arac/oyunlar.webp" alt="" width="520" height="1125" loading="lazy" />
+              </article>
+            </div>
+            <p class="steps__note">Ekranlar uygulamadan, örnek öğrenci verisiyle alındı.</p>
+          </div>
+          <div class="slide__copy beat" data-beat="0.9 1.2">
+            <h2 class="display">Tek uygulama.</h2>
+            <p class="lead">Bunlar yalnızca sekizi. Deney laboratuvarı, formül defteri, yanlış defteri, meslekler ve daha fazlası içeride.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Tekrar dominoları -->
+      <section class="slide" id="tekrar" data-world="domino" data-edge="light" data-tone="light" style="--len: 3.4">
+        <div class="slide__pin">
+          <div class="slide__copy">
+            <h2 class="title">Unutmadan hemen önce sorar.</h2>
+            <p class="lead">Çalıştığın konu 1, 3, 7, 16 ve 35 gün sonra yeniden karşına çıkar. Kartlar, yanlışların ve test konuların tek listede toplanır, en acil olan en üstte durur.</p>
+            <p class="day" aria-hidden="true"><b id="tekrarGun">1</b> gün sonra</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Denetim kapısı -->
+      <section class="slide" id="yapay-zeka" data-world="gate" data-edge="curl" data-tone="dark" style="--len: 4">
+        <div class="slide__pin">
+          <div class="slide__copy">
+            <h2 class="title">Yapay zekâ hesap yapar, uygulama denetler.</h2>
+            <p class="lead">Yazıyla, fotoğrafla ya da sesle sor. Cevaptaki işlem ve birimler uygulamada kontrol edilir. Kesin metin denetimden sonra gelir, sonucu etiketten okursun.</p>
+            <div class="audit" role="tablist" aria-label="Denetim etiketleri" id="denetim">
+              <button type="button" role="tab" aria-selected="true" aria-controls="denetimMetin" data-audit="0">Hesap denetlendi</button>
+              <button type="button" role="tab" aria-selected="false" aria-controls="denetimMetin" data-audit="1">Düzeltildi</button>
+              <button type="button" role="tab" aria-selected="false" aria-controls="denetimMetin" data-audit="2">Denetim dışı</button>
+              <button type="button" role="tab" aria-selected="false" aria-controls="denetimMetin" data-audit="3">Gizlendi</button>
+            </div>
+            <p class="audit__text" id="denetimMetin" aria-live="polite">İşlem tutuyor, sonuç aynen gösterilir.</p>
+            <p class="small">Etiket cevabın tamamının doğru olduğunu göstermez. Yapay zekâ hata yapabilir. Kartlardaki örnekler anlatım içindir.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Kendin dene -->
+      <section class="slide" id="dene" data-world="play" data-edge="light" data-tone="dark" style="--len: 1.35" data-mode="ph">
+        <div class="slide__pin">
+          <div class="play__stage" aria-hidden="true"></div>
+          <div class="slide__copy play">
+            <h2 class="title">Şimdi sen dene.</h2>
+            <p class="lead">Uygulamada 100 deney ve 20 parçalanabilir 3B model var. Dördünü buraya koyduk.</p>
+            <div class="tabs" role="tablist" aria-label="Deneyimler">
+              <button type="button" role="tab" id="tab-ph" aria-selected="true" aria-controls="panel-ph" data-play="ph">pH deneyi</button>
+              <button type="button" role="tab" id="tab-globe" aria-selected="false" aria-controls="panel-globe" data-play="globe" tabindex="-1">Dünya küresi</button>
+              <button type="button" role="tab" id="tab-dna" aria-selected="false" aria-controls="panel-dna" data-play="dna" tabindex="-1">DNA</button>
+              <button type="button" role="tab" id="tab-ocr" aria-selected="false" aria-controls="panel-ocr" data-play="ocr" tabindex="-1">Soru Asistanı</button>
+            </div>
+            <div class="play__panel" id="panel-ph" role="tabpanel" aria-labelledby="tab-ph">
+              <p class="ph" id="play-ph"><span class="ph__k">pH</span> <b data-play-value>2,00</b> <span data-play-label>Asidik</span></p>
+              <label class="range"><span>0,01 M HCl çözeltisine eklenen NaOH: <b data-play-pct>%0</b></span>
+                <input type="range" min="0" max="100" value="0" step="1" id="play-range" aria-label="Eklenen baz miktarı" /></label>
+            </div>
+            <div class="play__panel" id="panel-globe" role="tabpanel" aria-labelledby="tab-globe" hidden><p>Küreyi sürükleyerek döndür. Dokusu NASA Blue Marble, uygulamadaki kürede ülke, başkent ve iklim katmanları da var.</p></div>
+            <div class="play__panel" id="panel-dna" role="tabpanel" aria-labelledby="tab-dna" hidden><p>Sarmalı sürükleyerek döndür. Uygulamada modelleri parçalarına ayırıp her parçanın görevini okuyabilirsin.</p></div>
+            <div class="play__panel" id="panel-ocr" role="tabpanel" aria-labelledby="tab-ocr" hidden>
+              <div class="ocr-demo" id="ocrDemo">
+                <div class="actions">
+                  <button class="btn btn--main btn--sm" type="button" data-ocr="sample">Örnek soruyu oku</button>
+                  <label class="btn btn--line btn--sm ocr-demo__file">Kendi fotoğrafın<input type="file" accept="image/*" data-ocr="file" /></label>
+                </div>
+                <p class="small">Fotoğraf internete gönderilmez, metin bu tarayıcıda okunur. İlk okumada yaklaşık 5 MB’lık okuma motoru iner.</p>
+                <div class="ocr-demo__status" data-ocr-status hidden aria-live="polite"><div class="ocr-demo__bar"><i></i></div><span></span></div>
+                <div class="ocr-demo__out" data-ocr-out hidden aria-live="polite">
+                  <p class="ocr-demo__k">Okunan metin (güven <b data-ocr-conf></b>)</p>
+                  <pre class="ocr-demo__text" data-ocr-text></pre>
+                  <p class="ocr-demo__k">Büyük olasılıkla şu konudan</p>
+                  <ol class="ocr-demo__topics" data-ocr-topics></ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Tercih dağı -->
+      <section class="slide" id="hedef" data-world="mountain" data-edge="torn" data-tone="dark" style="--len: 2">
+        <div class="slide__pin">
+          <div class="slide__copy">
+            <h2 class="title">Hangi bölüm? Şimdiden gör.</h2>
+            <p class="lead">Her ışık bir üniversite programı. Puan türünü seç, puanını kaydır, taban puanı altında kalanlar yansın.</p>
+            <div class="tabs" role="radiogroup" aria-label="Puan türü" id="puanTuru">
+              <button type="button" role="radio" aria-checked="false" data-type="0">TYT</button>
+              <button type="button" role="radio" aria-checked="true" data-type="1">Sayısal</button>
+              <button type="button" role="radio" aria-checked="false" data-type="2">Eşit ağırlık</button>
+              <button type="button" role="radio" aria-checked="false" data-type="3">Sözel</button>
+              <button type="button" role="radio" aria-checked="false" data-type="4">Dil</button>
+            </div>
+            <label class="range"><span>Yerleştirme puanın: <b id="puanDeger">350</b></span>
+              <input type="range" min="100" max="550" value="350" step="1" id="puan" aria-label="Yerleştirme puanı" /></label>
+            <p class="reach" aria-live="polite"><b id="puanSayi">…</b> <span id="puanMetin">program yükleniyor</span></p>
+            <div class="actions"><a class="btn btn--main" href="uygulama/index.html#/tercih" target="_blank" rel="noopener">Tercih Robotu’nu aç</a></div>
+            <p class="small">2025 taban puanları, tahmin amaçlıdır. Veri: YÖK Atlas ve ÖSYM, <a href="https://github.com/cngil/turkiye-university-programs" target="_blank" rel="noopener">cngil/turkiye-university-programs</a> derlemesi (CC BY 4.0).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Slayt sıralayıcısı: son sürümler -->
+      <section class="page page--paper" id="yenilikler" data-tone="light">
+        <div class="wrap">
+          <h2 class="title">Son güncellemelerle gelenler</h2>
+          <p class="lead">Yayındaki sürüm {{app:version}}, {{app:date}} tarihli.</p>
+          <ol class="sorter">
+            <li class="sorter__item sorter__item--wide">
+              <article tabindex="0"><span class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <div class="sorter__text"><h3>Konular genişledi</h3><p>887 konunun tamamı yeniden zenginleştirildi. Eksik kalan 19 konu ve 8 ünite eklendi, her konuya internetsiz çalışan özgün çizimler geldi.</p></div><img src="media/arac/konular.webp" alt="" width="520" height="1125" loading="lazy" />
+              </article>
+              <span class="sorter__v">Sürüm 1.99.1</span>
+            </li>
+            <li class="sorter__item">
+              <article tabindex="0"><span class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <div class="sorter__text"><h3>Her cevapta denetim etiketi</h3><p>Yapay zekâ cevabının altında hangi hesabın denetlendiğini, neyin düzeltildiğini görürsün. İstersen yerel ve internet modelini karşılaştıran çapraz kontrolü açarsın.</p></div>
+              </article>
+              <span class="sorter__v">Sürüm 1.99.0</span>
+            </li>
+            <li class="sorter__item">
+              <article tabindex="0"><span class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <div class="sorter__text"><h3>Uzun sorulara hızlı yanıt</h3><p>Yapay zekâ uzun soruları daha çabuk yanıtlıyor. Uygulama Türkçe, İngilizce ve Almanca kullanılabiliyor.</p></div>
+              </article>
+              <span class="sorter__v">Sürüm 1.98.8</span>
+            </li>
+            <li class="sorter__item">
+              <article tabindex="0"><span class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <div class="sorter__text"><h3>Denemeden sonra yeni plan</h3><p>Yeni bir deneme girince gelecek haftanın programı en çok net kaybettiğin derslere göre kurulur. Elle düzenlediğin programın üzerine yazmaz, onayını bekler.</p></div><img src="media/arac/denemeler.webp" alt="" width="520" height="1125" loading="lazy" />
+              </article>
+              <span class="sorter__v">Sürüm 1.98.7</span>
+            </li>
+            <li class="sorter__item">
+              <article tabindex="0"><span class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <div class="sorter__text"><h3>Yarınki derse hazırlık</h3><p>Okul programına bakıp yarınki dersler için 10 dakikalık ön çalışma hazırlar. Bugün işlenen konuyu tek dokunuşla tekrar listene eklersin.</p></div><img src="media/arac/tekrar.webp" alt="" width="520" height="1125" loading="lazy" />
+              </article>
+              <span class="sorter__v">Sürüm 1.98.6</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 10. İlkeler, sınıf ve canlı durum -->
+      <section class="page page--teal" id="ilkeler" data-tone="dark">
+        <div class="wrap">
+          <h2 class="title">Verin sende kalır.</h2>
+          <div class="facts">
+            <div><h3>Kayıtlar cihazında</h3><p>Denemeler, testler, yanlışlar ve notlar varsayılan olarak cihazından çıkmaz. Eşitleme isteğe bağlıdır.</p></div>
+            <div><h3>Reklam ve izleme yok</h3><p>Üçüncü taraf analiz aracı bulunmaz. Nelerin nerede tutulduğu <a data-link="privacy">gizlilik notunda</a> yazar.</p></div>
+            <div><h3>Bütün sınıf için</h3><p>Aynı ağdaki telefon ve tabletler tek bilgisayardaki yerel modeli paylaşabilir. Öğretmen onayladığı soru setini sınıfa gönderebilir.</p></div>
+          </div>
+          <div class="telemetry" id="telemetry" data-state="wait">
+            <div class="telemetry__head"><h3>Sistem şu an nasıl?</h3><p class="telemetry__clock" id="tmClock">ölçülüyor</p></div>
+            <div class="telemetry__cols">
+              <div><h4>Sunucu</h4><div class="tm" data-tm="core" data-state="wait"><span class="tm__k">İnternetteki yapay zekâ</span><strong class="tm__v">…</strong><small class="tm__s">ölçülüyor</small></div><div class="tm" data-tm="model" data-state="wait"><span class="tm__k">Etkin model</span><strong class="tm__v">…</strong><small class="tm__s">ölçülüyor</small></div><div class="tm" data-tm="quota" data-state="wait"><span class="tm__k">Ortak kota</span><strong class="tm__v">…</strong><small class="tm__s">ölçülüyor</small></div></div>
+              <div><h4>Bu cihaz</h4><div class="tm" data-tm="gl" data-state="wait"><span class="tm__k">3B hızlandırma</span><strong class="tm__v">…</strong><small class="tm__s">ölçülüyor</small></div><div class="tm" data-tm="ocr" data-state="wait"><span class="tm__k">Fotoğraftan metin okuma</span><strong class="tm__v">…</strong><small class="tm__s">ölçülüyor</small></div><div class="tm" data-tm="cpu" data-state="wait"><span class="tm__k">İşlemci</span><strong class="tm__v">…</strong><small class="tm__s">ölçülüyor</small></div><div class="tm" data-tm="offline" data-state="wait"><span class="tm__k">Çevrimdışı çalışma</span><strong class="tm__v">…</strong><small class="tm__s">ölçülüyor</small></div></div>
+            </div>
+            <p class="small">Sunucu değerleri herkese açık durum ucundan okunur. Cihaz bilgileri yalnız bu ekranda hesaplanır, hiçbir yere gönderilmez.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. İndir -->
+      <section class="page page--paper" id="indir" data-tone="light">
+        <div class="wrap">
+          <h2 class="title">Hangi cihazdaysan oradan başla.</h2>
+          <!--if-empty:windows,android,linux--><p class="lead">Kurulum paketleri hazır olduğunda burada olacak.</p><!--/if-empty-->
+          <ul class="plans">
+            <li class="plan plan--web"><h3>Web, iPhone, iPad</h3><p>Kurulum yok, tarayıcıda açılır. iPhone’da Safari’den Paylaş, sonra Ana Ekrana Ekle.</p><a class="btn btn--main" data-link="web" data-soon-label="Yakında">Web’de aç</a></li>
+            <li class="plan" data-os="windows"><h3>Windows</h3><p>Tam ekran çalışma alanı. Kurulum dosyası .exe olarak iner.</p><a class="btn btn--line" data-link="windows" data-soon-label="Yakında">Windows için indir</a></li>
+            <li class="plan" data-os="android"><h3>Android</h3><p>İstersen cihaza inen yapay zekâ modeliyle. Kurulum dosyası .apk olarak iner.</p><a class="btn btn--line" data-link="android" data-soon-label="Yakında">Android için indir</a></li>
+            <li class="plan" data-os="linux"><h3>Pardus ve Linux</h3>
+              <!--if-set:linux--><p>Pardus, Debian ve Ubuntu için .deb, diğer dağıtımlar için AppImage.</p><a class="btn btn--line" data-link="linux">Linux için indir</a><!--/if-set-->
+              <!--if-empty:linux--><p>Kurulum paketi hazırlanıyor, tam sürüm tarayıcıda çalışır.</p><a class="btn btn--line" data-link="web">Web’de aç</a><!--/if-empty-->
+            </li>
+          </ul>
+          <p class="small">İndirme düğmeleri itch.io’daki KampüsAI sayfasını açar. Orada Download’a bas ve cihazına uygun dosyayı seç, ödeme gerekmez. Mağaza dışından indirilen paketlerde Windows ve Android güvenlik uyarısı gösterebilir. Dosyayı yalnızca bu sayfadaki bağlantılardan indir.</p>
+          <p class="small">{{app:sizes}}</p>
+          <!--if-set:linux-->
+          <details class="linux-guide">
+            <summary>Pardus ve Linux için kurulum adımları</summary>
+            <ol class="linux-guide__steps">
+              <li>
+                <b>Pardus, Debian, Ubuntu (.deb)</b>
+                <p>İndirdiğin dosyaya çift tıklayıp paket kurucuyla kur ya da indirdiğin klasörde terminale yaz:</p>
+                <div class="cmd"><code id="cmdDeb">sudo apt install ./KampusAI.deb</code><button class="cmd__copy" type="button" data-copy="#cmdDeb">Kopyala</button></div>
+                <p class="hint">apt eksik kütüphaneleri kendisi kurar; uygulama menüde “KampüsAI” olarak görünür. Kaldırmak için <code>sudo apt remove kampusai</code>.</p>
+              </li>
+              <li>
+                <b>Diğer dağıtımlar (AppImage)</b>
+                <div class="cmd"><code id="cmdAppImage">chmod +x KampusAI.AppImage &amp;&amp; ./KampusAI.AppImage</code><button class="cmd__copy" type="button" data-copy="#cmdAppImage">Kopyala</button></div>
+                <p class="hint">AppImage FUSE 2 ister: Ubuntu 22.04'te <code>libfuse2</code>, 24.04 ve sonrasında <code>libfuse2t64</code> paketi. Açılmazsa .deb paketini kullan.</p>
+              </li>
+              <li>
+                <b>Doğrula (isteğe bağlı)</b>
+                <div class="cmd"><code id="cmdSum">sha256sum KampusAI.deb KampusAI.AppImage</code><button class="cmd__copy" type="button" data-copy="#cmdSum">Kopyala</button></div>
+                <p class="hint">Çıkan değerleri aşağıdaki SHA256 listesiyle karşılaştır.</p>
+              </li>
+            </ol>
+          </details>
+          <!--/if-set-->
+          <details class="sums"><summary>Dosya doğrulama (SHA256)</summary><code>{{app:sums}}</code></details>
+        </div>
+      </section>
+
+      <!-- 12. Sorular -->
+      <section class="page page--white" id="sss" data-tone="light">
+        <div class="wrap faq">
+          <div class="faq__head"><h2 class="title">Sorusu olan?</h2><p class="lead">Cevabını bulamazsan <a href="#iletisim">bize yaz</a>.</p></div>
+          <div class="faq__list">
+            <div class="faq__item">
+              <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-1-q"><span>KampüsAI ücretli mi?</span><i aria-hidden="true"></i></button></h3>
+              <div class="faq__a" id="faq-1" role="region" aria-labelledby="faq-1-q" hidden><p>Hayır, tamamen ücretsiz. Reklam, üçüncü taraf analiz ya da izleme aracı ve veri satışı yok.</p></div>
+            </div>
+            <div class="faq__item">
+              <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-2-q"><span>Hesap açmam gerekiyor mu?</span><i aria-hidden="true"></i></button></h3>
+              <div class="faq__a" id="faq-2" role="region" aria-labelledby="faq-2-q" hidden><p>Hayır. Genel kullanımda e-posta, telefon ya da T.C. kimlik numarası istenmez. Uygulamayı açıp hemen başlarsın.</p></div>
+            </div>
+            <div class="faq__item">
+              <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-3-q"><span>Verilerim nerede saklanıyor?</span><i aria-hidden="true"></i></button></h3>
+              <div class="faq__a" id="faq-3" role="region" aria-labelledby="faq-3-q" hidden><p>Denemeler, testler, yanlış defteri, program ve notlar varsayılan olarak kendi cihazında saklanır. Cihazlar arası eşitleme isteğe bağlıdır. Ayarlar’dan istediğin an kapatabilir, tüm verilerini dışa aktarabilir ya da silebilirsin.</p></div>
+            </div>
+            <div class="faq__item">
+              <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-4-q"><span>İnternet olmadan çalışır mı?</span><i aria-hidden="true"></i></button></h3>
+              <div class="faq__a" id="faq-4" role="region" aria-labelledby="faq-4-q" hidden><p>Konu anlatımları, çizimler, kartlar, testler, oyunlar ve Soru Asistanı’nın metin okuması internetsiz çalışır. Yapay zekâ için internet servisi ya da cihaza indirilmiş bir model gerekir.</p></div>
+            </div>
+            <div class="faq__item">
+              <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-5-q"><span>Yapay zekâ nasıl çalışıyor?</span><i aria-hidden="true"></i></button></h3>
+              <div class="faq__a" id="faq-5" role="region" aria-labelledby="faq-5-q" hidden><p>Üç yol var: cihaza indirilen model (hiçbir veri cihazdan çıkmaz), aynı ağdaki bir bilgisayarda çalışan yerel model ya da internet modu. Yapay zekâ hata yapabilir. Her cevabın altındaki denetim etiketi hangi hesapların denetlendiğini gösterir ama cevabın tamamının doğru olduğu anlamına gelmez, önemli bilgileri ders kitabından kontrol et.</p></div>
+            </div>
+            <div class="faq__item">
+              <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-6" id="faq-6-q"><span>Hangi dersleri kapsıyor?</span><i aria-hidden="true"></i></button></h3>
+              <div class="faq__a" id="faq-6" role="region" aria-labelledby="faq-6-q" hidden><p>9, 10, 11 ve 12. sınıfın ana dersleri: matematik, fizik, kimya, biyoloji, Türk dili ve edebiyatı, tarih, coğrafya, felsefe, din kültürü, İngilizce ve seçmeli alanlar. Toplam {{veri:konu}} konu var. TYT, AYT ve YDT denemelerini de takip edebilirsin.</p></div>
+            </div>
+            <div class="faq__item">
+              <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-7" id="faq-7-q"><span>Taban puanları ne kadar güncel?</span><i aria-hidden="true"></i></button></h3>
+              <div class="faq__a" id="faq-7" role="region" aria-labelledby="faq-7-q" hidden><p>Tercih Robotu 2025 yerleştirme verisini kullanır. Taban puanları her yıl değişir, bu yüzden sonuçlar tahmindir. Tercih yapmadan önce ÖSYM kılavuzunu ve YÖK Atlas’ı kontrol et.</p></div>
+            </div>
+            <div class="faq__item">
+              <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-8" id="faq-8-q"><span>Hangi cihazlarda kullanabilirim?</span><i aria-hidden="true"></i></button></h3>
+              <div class="faq__a" id="faq-8" role="region" aria-labelledby="faq-8-q" hidden><p>Windows, Android, Pardus ve diğer Linux dağıtımları için kurulum dosyaları <a href="#indir">İndir</a> bölümünde. iPhone ve iPad’de web sürümünü Safari’de açıp Ana Ekrana Ekle ile uygulama gibi kullanabilirsin. FUSE bulunmayan Linux sistemlerinde AppImage, --appimage-extract-and-run seçeneğiyle açılır.</p></div>
+            </div>
+            <div class="faq__item">
+              <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-9" id="faq-9-q"><span>Soru ve önerilerimi nereye iletebilirim?</span><i aria-hidden="true"></i></button></h3>
+              <div class="faq__a" id="faq-9" role="region" aria-labelledby="faq-9-q" hidden><p>E-posta: <a data-contact="email"></a><br /><a data-contact="instagram"></a></p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. Final -->
+      <section class="slide" id="basla" data-world="finale" data-edge="torn" data-tone="light" style="--len: 1.7">
+        <div class="slide__pin">
+          <div class="slide__copy">
+            <h2 class="display">Bir sonraki slayt senin.</h2>
+            <p class="lead">En zorlandığın dersi seç ve ilk konusunu bugün bitir.</p>
+            <div class="actions"><a class="btn btn--main" href="#indir">Ücretsiz indir</a><a class="btn btn--line" data-link="web" data-empty="hide">Web’de aç</a></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="iletisim" data-tone="dark">
+      <div class="wrap footer__grid">
+        <div><a class="brand" href="#top" aria-label="KampüsAI başa dön"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">KampüsAI</span></a><p>Lise ve YKS için ücretsiz çalışma uygulaması.</p></div>
+        <nav aria-label="Uygulama"><h3>Uygulama</h3><a data-link="web">Web sürümü</a><a href="#indir">İndirmeler</a><a data-link="privacy">Gizlilik notu</a></nav>
+        <nav aria-label="Bu site"><h3>Bu site</h3><a href="#tanitim">Tanıtım filmi</a><a href="https://kampusai-tanitim.pages.dev/">Alternatif site adresi</a><a href="https://kampusai-yonetim.alperenayleon-67a.workers.dev/">Panel</a></nav>
+        <div><h3>İletişim</h3><a data-contact="email"></a><a data-contact="instagram"></a></div>
+      </div>
+      <p class="wrap footer__end">© {{year}} KampüsAI. Dünya görseli: NASA Blue Marble.</p>
+    </footer>
+
+    <p class="slide-no" id="slaytNo" aria-hidden="true">1</p>
+
+    <dialog class="cinema" id="cinema" aria-label="KampüsAI tanıtım filmi"><div class="cinema__slot"></div><button class="cinema__close" type="button" data-action="close-video">Kapat</button></dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,83 @@
+# Ders Asistanı yapay zeka sunucusu — bu klasörde `npx wrangler deploy` ile yayınlanır (GitHub Actions artık yok)
+name = "ders-asistani"
+main = "worker.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+[vars]
+RATE_CHAT = "12"     # IP başına dakikada en fazla sohbet isteği
+RATE_EMBED = "40"    # IP başına dakikada en fazla hafıza (vektör) isteği
+RATE_SYNC = "30"     # IP başına dakikada en fazla eşitleme isteği
+GUN_CIHAZ = "150"    # cihaz başına günde en fazla internet sorusu
+GUN_IP = "3000"      # IP başına günde (okul Wi-Fi'ında herkes aynı IP'den gelir)
+DK_CIHAZ = "10"      # cihaz başına dakikada
+DK_IP = "120"        # IP başına dakikada
+GUN_EMBED_CIHAZ = "400"   # cihaz başına günde en fazla hafıza (vektör) isteği (her biri en çok 100 metin)
+DK_EMBED_CIHAZ = "30"     # cihaz başına dakikada hafıza isteği
+# Tarayıcıdan bu sunucuyu çağırabilecek adresler (virgülle). localhost/127.0.0.1 ve file:// her zaman açık.
+ORIGINS = "app://local,https://localhost,capacitor://localhost,https://kampusai.alperenayleon-67a.workers.dev,https://kampusai-tanitim.pages.dev,https://html-classic.itch.zone,https://html.itch.zone"
+
+[[ratelimits]]
+name = "TEACHER_FORM_RATE"
+namespace_id = "18901032"
+
+  [ratelimits.simple]
+  limit = 6
+  period = 60
+
+[[ratelimits]]
+name = "TEACHER_AUTH_RATE"
+namespace_id = "18901033"
+
+  [ratelimits.simple]
+  limit = 20
+  period = 60
+
+# Cihazlar arası eşitleme: her kod bir Durable Object (SQLite) odası
+[[durable_objects.bindings]]
+name = "SYNC"
+class_name = "SyncRoom"
+
+# Ortak kota sayacı: tek oda, tüm sunucu örnekleri aynı sayaçları görür
+[[durable_objects.bindings]]
+name = "KOTA"
+class_name = "Kota"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SyncRoom"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Kota"]
+
+# Davet koduyla açılan ortak çalışma notları, kişisel eşitlemeden tamamen ayrı.
+[[durable_objects.bindings]]
+name = "STUDY"
+class_name = "StudyRoom"
+
+[[migrations]]
+tag = "v3"
+new_sqlite_classes = ["StudyRoom"]
+
+[[durable_objects.bindings]]
+name = "CONTRIBUTIONS"
+class_name = "TrainingContributions"
+
+[[migrations]]
+tag = "v4"
+new_sqlite_classes = ["TrainingContributions"]
+
+[[durable_objects.bindings]]
+name = "CLASSES"
+class_name = "OnlineClassroom"
+
+[[migrations]]
+tag = "v5"
+new_sqlite_classes = ["OnlineClassroom"]
+
+# Teacher application/account data lives in the admin Worker, apart from classroom data.
+[[durable_objects.bindings]]
+name = "TEACHER_APPLICATIONS"
+class_name = "TeacherApplications"
+script_name = "kampusai-yonetim"

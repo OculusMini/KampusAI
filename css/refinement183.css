@@ -1,0 +1,71 @@
+/* 1.83 — clear actions, readable evidence and topic illustrations. */
+:where(button, a[href], summary, [role="button"], label[for], select):not(:disabled) { -webkit-tap-highlight-color:rgba(45,190,190,.2); }
+.btn:not(:disabled),.pill-btn:not(:disabled),.mp-chip,.mp-seg__b { cursor:pointer; border-color:var(--border-strong,var(--border)); box-shadow:0 1px 2px #0002; }
+.btn--primary { border-color:var(--accent); }
+.btn:not(:disabled):active,.pill-btn:not(:disabled):active { transform:translateY(1px); }
+:where(button,a[href],summary,[role="button"],select,input,textarea):focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+:where(button,[role="button"],a[href],summary):is([aria-disabled="true"],:disabled) { cursor:not-allowed; opacity:.55; }
+#view :where(p,li) > a:not(.btn) { text-decoration:underline; text-underline-offset:3px; }
+#view :where(a.card,a[class*="tile"],a[class*="hub-card"],a[class*="tour"],button.card) { border-color:var(--border-strong,var(--border)); cursor:pointer; }
+#view :where(a.card,a[class*="tile"],a[class*="hub-card"],a[class*="tour"],button.card):focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+summary { cursor:pointer; }
+@media(hover:hover) {
+ .btn:not(:disabled):hover,.pill-btn:not(:disabled):hover,.mp-chip:hover,.mp-seg__b:hover { border-color:var(--accent); box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 12%,transparent); }
+ #view :where(a.card,a[class*="tile"],a[class*="hub-card"],a[class*="tour"],button.card):hover { border-color:var(--accent); background:var(--surface-2); }
+}
+.evidence-page { max-width:1080px; }
+.evidence-lead { max-width:70ch; line-height:1.7; }
+.evidence-actions { display:flex; flex-wrap:wrap; gap:10px; margin:20px 0; }
+.evidence-kpis { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:24px 0; }
+.evidence-kpi { display:flex; flex-direction:column; gap:12px; padding:24px; }
+.evidence-kpi h2 { font-size:16px; line-height:1.5; font-weight:600; margin:0; }
+.evidence-kpi__value { font-size:34px; font-weight:750; letter-spacing:normal; line-height:1.2; font-variant-numeric:tabular-nums; }
+.evidence-kpi__value.is-empty { font-size:20px; letter-spacing:0; color:var(--text-2); }
+.evidence-kpi p { margin:0; font-size:14px; color:var(--text-2); line-height:1.7; }
+.evidence-columns { display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; }
+.evidence-section { padding:24px; min-width:0; }
+.evidence-section h2 { font-size:20px; line-height:1.4; margin:0 0 12px; }
+.evidence-section > p { line-height:1.75; margin:12px 0; }
+.evidence-rows { margin:16px 0 0; display:grid; gap:0; }
+.evidence-row { display:grid; grid-template-columns:1fr auto; align-items:center; gap:12px; padding:16px 0; border-bottom:1px solid var(--border); }
+.evidence-row:last-child { border-bottom:0; }
+.evidence-row dt { color:var(--text); line-height:1.5; }
+.evidence-row dd { margin:0; text-align:right; font-variant-numeric:tabular-nums; font-weight:600; }
+.evidence-row dd small { display:block; font-weight:400; color:var(--text-2); margin-top:5px; }
+.evidence-empty { padding:16px; margin:16px 0; border:1px dashed var(--border-strong,var(--border)); border-radius:12px; line-height:1.75; background:var(--surface); }
+.evidence-notes { margin:22px 0 32px; padding:18px 22px; }
+.evidence-notes > summary { font-weight:600; padding:5px 0; }
+.evidence-notes p { line-height:1.8; margin:16px 0 0; max-width:85ch; color:var(--text-2); }
+.textbook-figure { display:block; padding:18px; }
+.textbook-figure img { display:block; width:auto; max-width:100%; height:auto; max-height:none; margin:auto; border-radius:10px; background:#fff; object-fit:contain; }
+.textbook-figure figcaption { display:block; line-height:1.65; margin:16px 0 12px; color:var(--text-2); }
+.textbook-figure .btn { min-height:42px; }
+.lesson__body > .gv-fig { margin:22px 0; }
+@media(max-width:700px) {
+ .evidence-kpis,.evidence-columns { grid-template-columns:1fr; gap:12px; }
+ .evidence-kpi,.evidence-section { padding:20px; }
+ .evidence-kpi__value { font-size:30px; }
+ .evidence-row { grid-template-columns:minmax(0,1fr) minmax(110px,auto); font-size:14px; }
+ .evidence-actions .btn { min-height:44px; white-space:normal; height:auto; padding:12px 16px; }
+ .textbook-figure { padding:12px; }
+}
+
+/* Demand-rendered 3D map; no continuous GPU animation. */
+.mp-dimensions { display:flex; gap:14px; justify-content:space-between; align-items:center; flex-wrap:wrap; margin:18px 0; }
+.mp-dimensions__choice { display:flex; gap:8px; }
+.mp-dimensions > p { max-width:60ch; flex:1; min-width:220px; line-height:1.6; margin:0; }
+.mp-three-panel { border:1px solid var(--border-strong,var(--border)); border-radius:20px; background:var(--surface); overflow:hidden; margin-bottom:20px; min-width:0; }
+.mp-three-host { height:clamp(300px,48vw,570px); min-height:300px; background:#0b202a; position:relative; }
+.mp-three-host canvas { display:block; width:100%; height:100%; touch-action:none; cursor:grab; }
+.mp-three-host canvas:active { cursor:grabbing; }
+.mp-three-host canvas:focus-visible { outline-offset:-5px; }
+.mp-three-tools { display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px; padding:18px; border-top:1px solid var(--border); }
+.mp-three-zoom { display:flex; gap:8px; flex-wrap:wrap; }
+.mp-three-tools label { display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:14px; line-height:1.6; }
+.mp-three-tools label input[type=range] { width:150px; padding:0; }
+.mp-three-tools output { font-variant-numeric:tabular-nums; min-width:3ch; }
+.mp-three-help,.mp-three-source { margin:0; padding:0 18px 16px; line-height:1.75; }
+.mp-three-source output { display:block; color:var(--text); font-variant-numeric:tabular-nums; margin-top:8px; }
+.mp-wrap:has(> #mpStage[hidden]) { grid-template-columns:1fr; }
+.mp-stage[hidden],.mp-three-panel[hidden] { display:none!important; }
+@media(max-width:600px) { .mp-dimensions { align-items:stretch; } .mp-dimensions__choice { width:100%; } .mp-dimensions__choice .btn { flex:1; height:44px; } .mp-three-tools .btn { min-height:44px; height:auto; white-space:normal; } }

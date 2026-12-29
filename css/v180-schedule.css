@@ -1,0 +1,5 @@
+/* KampüsAI 1.80 — Ders programı ve hazır programlar */
+
+
+.upgrade180{padding:20px;display:grid;gap:14px;margin:16px 0;min-width:0}.upgrade180 h2{font-size:18px}.upgrade180 p{line-height:1.7;color:var(--muted)}.preset180-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.preset180-grid .btn{display:flex;flex-direction:column;align-items:flex-start;white-space:normal;min-height:70px;text-align:start}.preset180-grid small{color:var(--muted);font-size:11px}.upgrade180-links{display:flex;gap:8px;flex-wrap:wrap}.upgrade180 summary{cursor:pointer;font-weight:700;min-height:44px}.upgrade180 li{margin:10px 0}.upgrade180 time{font-variant-numeric:tabular-nums;color:var(--accent-text)}@media(max-width:700px){.preset180-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.upgrade180{padding:16px}}@media(max-width:360px){.preset180-grid{grid-template-columns:1fr}}
+.upgrade180:is(details):not([open]){gap:0;padding-block:10px}

@@ -1,0 +1,31 @@
+/* v128.css — 3B Dünya Küresi */
+.kr3-layers { display: flex; flex-wrap: wrap; gap: 6px; }
+.kr3-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 13px; cursor: pointer; }
+.kr3-chip:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
+.kr3-chip input { margin: 0; }
+.kr3-sun, .kr3-year { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: var(--radius); background: var(--surface-2); }
+.kr3-sun[hidden], .kr3-year[hidden] { display: none; }
+.kr3-days { display: flex; flex-wrap: wrap; gap: 4px; }
+.kr3-sun .hint { margin: 0; font-size: .84rem; line-height: 1.45; }
+.kr3-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .8rem; color: var(--text-2); }
+.kr3-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.kr3-legend i { width: 14px; height: 4px; border-radius: 2px; display: inline-block; }
+.kr3 .hm-stage { background: radial-gradient(ellipse at center, #0b1a2c 0%, #05080f 75%); }
+
+/* Küre etiketleri: HTML katmanında, her ekran yoğunluğunda keskin; tıklamayı küreye bırakır */
+.kr3-labels { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; contain: strict; }
+.kr3-labels[hidden] { display: none; }
+.kr3-label { position: absolute; left: 0; top: 0; max-width: 240px; padding: 2px 7px; border-radius: 999px; font: 600 11.5px/14px system-ui, sans-serif; letter-spacing: .01em; color: #f4f8ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: rgba(6, 14, 28, .72); border: 1px solid rgba(255, 255, 255, .16); text-shadow: 0 1px 2px rgba(0, 0, 0, .8); will-change: transform; transition: opacity .12s linear; }
+.kr3-label[hidden] { display: none; }
+.kr3-label--poi { border-color: #6cffa6; }
+.kr3-label--line { background: rgba(6, 14, 28, .5); color: #ffe7b0; font-weight: 500; font-style: italic; }
+.kr3-label--eq { border-color: #ff4d4d; }
+.kr3-label--vol { border-color: #ff8c1a; }
+.kr3-label--country { background: transparent; border-color: transparent; font-weight: 700; text-transform: uppercase; font-size: 10.5px; letter-spacing: .06em; color: #fff7e6; }
+.kr3-label--cap { font-weight: 500; font-size: 11px; }
+@media (prefers-reduced-motion: reduce) { .kr3-label { transition: none; } }
+
+/* 1.98.8: Bilimsel denetim sürerken akan taslak yanıt (ai-assistant.js) */
+.msg__draft { opacity: .74; }
+.msg__draft-note { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+.msg__draft-note .ico, .msg__draft-note svg { width: 15px; height: 15px; flex: 0 0 auto; }

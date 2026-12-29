@@ -1,0 +1,159 @@
+﻿/* KampüsAI 1.80 — Hakkında ve Kaynakça düzeni, yeni logo */
+
+/* ---------- Sayfa ---------- */
+.about-page { gap: 18px; }
+.about-page > .page-head { margin-bottom: 8px; }
+
+/* ---------- Kart: tek akış, eşit iç dolgu ve aralık ---------- */
+.about-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 22px 24px;
+}
+.about-sec > * { margin: 0; min-width: 0; }
+.about-sec > p { line-height: 1.6; color: var(--text-2, var(--text)); }
+.about-sec > .card__sub { font-size: 13.5px; color: var(--muted); }
+
+/* Başlık: simge ve metin aynı satırda, ortalı */
+.about-sec .about-sec__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: normal;
+  color: var(--text);
+}
+.about-sec__icon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border: 1px solid color-mix(in srgb, var(--accent-text) 22%, transparent);
+}
+.about-sec .about-sec__title .ico { width: 19px; height: 19px; margin: 0; color: currentColor; }
+.about-sec__label { min-width: 0; overflow-wrap: anywhere; }
+
+/* ---------- Proje: logo + metin + bilgi satırları ---------- */
+.about-hero {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.about-hero__logo {
+  --logo-mask: url("../assets/brand/logo-shape.png");
+  width: 72px;
+  height: 72px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-solid);
+}
+.about-hero__body { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.about-hero__body > p { margin: 0; line-height: 1.6; color: var(--text-2, var(--text)); }
+
+/* Etiket / değer satırları (Proje ve İletişim kartları aynı düzen) */
+.about-sec .about-meta {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 2px 16px;
+  list-style: none;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 8px);
+  background: color-mix(in srgb, var(--surface-2) 45%, transparent);
+}
+.about-sec .about-meta li {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: baseline;
+  padding: 10px 0;
+  line-height: 1.45;
+}
+.about-sec .about-meta li + li { border-top: 1px solid var(--border); }
+.about-sec .about-meta b { display: block; min-width: 0; color: var(--muted); font-weight: 600; }
+.about-sec .about-meta a { overflow-wrap: anywhere; }
+
+/* ---------- Düğme satırları ---------- */
+.about-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.about-actions > .btn { flex: 0 1 auto; max-width: 100%; }
+
+/* ---------- Özellik kartları ---------- */
+.about-sec .about-feats { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 12px; }
+.about-sec .about-feat { gap: 12px; padding: 14px; min-width: 0; align-items: flex-start; }
+.about-feat > span { min-width: 0; }
+.about-feat b { line-height: 1.35; }
+.about-feat small { margin-top: 4px; line-height: 1.45; }
+.about-feat .ico { margin-top: 1px; }
+
+/* ---------- Listeler ---------- */
+.about-sec .about-list { margin: 0; padding-left: 20px; gap: 10px; }
+.about-sec .about-list li { padding-left: 2px; }
+.about-sec .about-list li::marker { color: var(--muted); }
+
+/* ---------- Kaynakça grupları ---------- */
+.about-sources { display: grid; gap: 10px; }
+.about-source-group {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 8px);
+  background: color-mix(in srgb, var(--surface-2) 35%, transparent);
+}
+.about-source-group > summary.about-h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 16px;
+  min-height: 44px;
+  box-sizing: border-box;
+  cursor: pointer;
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--text-2, var(--text));
+}
+.about-source-group > summary::-webkit-details-marker { display: none; }
+.about-source-group > summary::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: translateY(-2px) rotate(45deg);
+}
+.about-source-group[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.about-source-group > summary:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px; border-radius: var(--radius-sm, 8px); }
+.about-source-group[open] > summary { border-bottom: 1px solid var(--border); }
+.about-source-group > .about-list { margin: 0; padding: 12px 16px 14px 36px; }
+
+/* ---------- Yüksek kontrast: dolgu yok, belirgin kenar ---------- */
+:root[data-a11y-contrast] :is(.about-sec .about-meta, .about-source-group, .about-sec__icon) { background: transparent; border-color: var(--border-strong); }
+
+/* ---------- Telefon ---------- */
+@media (max-width: 560px) {
+  .about-page { gap: 14px; }
+  .about-sec { padding: 18px 16px; gap: 12px; }
+  .about-sec .about-sec__title { font-size: 17px; gap: 10px; }
+  .about-sec__icon { width: 32px; height: 32px; border-radius: 10px; }
+  .about-sec .about-sec__title .ico { width: 17px; height: 17px; }
+  .about-hero { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .about-hero__logo { width: 60px; height: 60px; padding: 5px; border-radius: 14px; }
+  .about-sec .about-meta { padding: 2px 12px; font-size: 13.5px; }
+  .about-sec .about-meta li { grid-template-columns: 6.5em minmax(0, 1fr); column-gap: 12px; }
+  .about-actions > .btn { flex: 1 1 100%; height: auto; min-height: 44px; padding-block: 8px; white-space: normal; text-align: center; }
+  .about-source-group > summary.about-h { padding: 12px 14px; }
+  .about-source-group > .about-list { padding: 10px 14px 12px 32px; }
+}

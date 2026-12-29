@@ -1,0 +1,21 @@
+/* Bugün → Başla: 20 dakikalık yönlendirmeli çalışma */
+.guided-card { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 18px; border-color: var(--accent); }
+.guided-card > div:first-child { flex: 1 1 320px; min-width: 0; }
+.guided-card h2 { margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
+.guided-card p { margin: 0; line-height: 1.6; max-width: 68ch; }
+.guided-card__acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.guided-card__acts .guided-start { min-height: 52px; padding-inline: 28px; font-size: 1.05rem; font-weight: 700; }
+.guided-result { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px 18px; margin: 10px 0 12px; }
+.guided-result dt { color: var(--muted); font-size: .85rem; }
+.guided-result dd { margin: 2px 0 0; font-weight: 700; overflow-wrap: anywhere; }
+.guided-bar { position: relative; z-index: 2; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; margin: 6px 16px; padding: 10px 14px; border: 1px solid var(--accent); border-radius: 14px; background: var(--surface-solid, var(--surface)); }
+.guided-bar__text { display: grid; gap: 2px; min-width: 0; }
+.guided-bar__text span { color: var(--muted); font-size: .85rem; }
+.guided-bar__acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.guided-bar .btn { min-height: 44px; }
+@media (max-width: 560px) {
+  .guided-card__acts, .guided-card__acts .btn { width: 100%; justify-content: center; }
+  .guided-bar { margin: 6px 12px; padding: 8px 12px; }
+  .guided-bar__acts { width: 100%; }
+  .guided-bar__acts .btn--primary { flex: 1 1 auto; }
+}

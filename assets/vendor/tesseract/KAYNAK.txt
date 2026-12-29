@@ -1,0 +1,4 @@
+Tesseract.js 5.1.1 (Apache-2.0) ve tesseract.js-core 5.1.1 (Apache-2.0, Tesseract OCR 5 WebAssembly).
+SIMD ve uyumlu LSTM çekirdekleri (tesseract-core-simd-lstm.js/.wasm, tesseract-core-lstm.js/.wasm) resmî tesseract.js-core 5.1.1 npm paketinden alındı.
+Dil verisi: @tesseract.js-data/tur 1.0.0, 4.0.0_best_int/tur.traineddata.gz (tessdata_best_int, Apache-2.0).
+KampüsAI Soru Asistanı (js/modules/soru-asistani.js) bu klasörü yalnız ilk taramada yükler; internet gerekmez.

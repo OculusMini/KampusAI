@@ -1,0 +1,22 @@
+.yks-filters, .yks-grid, .skill-grid, .lab-branch-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 15rem),1fr)); gap: .85rem; }
+.yks-filters { margin-bottom: .7rem; }
+.yks-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%, 21rem),1fr)); }
+.yks-item, .skill-card, .prereq-check, .lab-branch { display: grid; gap: .65rem; align-content: start; min-width: 0; }
+.yks-item h2, .skill-card h2, .lab-branch h2 { margin: 0; }
+.yks-item details { border-top: 1px solid var(--border); padding-top: .65rem; }
+.yks-item summary { cursor: pointer; color: var(--accent-text); padding: .3rem 0; }
+.yks-questions { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 7rem),1fr)); gap: .65rem; }
+.yks-questions label { display: grid; gap: .2rem; }
+.yks-questions .input { min-width: 0; padding-inline: .45rem; }
+.skill-card details { padding-block: .4rem; }
+.skill-evidence { margin: 0; padding-inline-start: 1.2rem; }
+.skill-evidence li { margin-block: .4rem; overflow-wrap: anywhere; }
+.skill-check fieldset { border: 0; margin: 0 0 .9rem; padding: 0; min-width: 0; }
+.skill-check legend { margin-bottom: .4rem; font-weight: 650; }
+.skill-check label { display: flex; align-items: baseline; gap: .5rem; padding: .25rem 0; cursor: pointer; }
+.skill-check input { accent-color: var(--accent); }
+.skill-check [role="status"] { margin-top: .65rem; }
+.skill-check [role="status"]:empty { display: none; }
+.lab-branch:hover { border-color: var(--accent); }
+.lab-branch { text-decoration: none; color: inherit; }
+.lab-branch-grid .btn { justify-content: start; white-space: normal; }

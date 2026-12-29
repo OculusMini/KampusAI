@@ -1,0 +1,77 @@
+node_modules/
+dist/
+desktop/app/
+desktop/dist/
+mobile/www/
+mobile/android/
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
+
+# Yapay zeka eğitim kiti (egitim/): büyük ve makineye özel dosyalar
+egitim/.venv/
+egitim/veri/
+egitim/cikti/
+egitim/rapor/gunluk/
+egitim/rapor/cevaplar/
+egitim/bulut_anahtari.txt
+egitim/hf_anahtari.txt
+egitim/dagitim/
+egitim/araclar/
+egitim/cikti-*/
+egitim/rapor-*/gunluk/
+egitim/rapor-*/cevaplar/
+egitim/yayin.json
+egitim/unsloth_compiled_cache/
+egitim/rapor/yks_cevaplar/
+egitim/veri/yks/
+
+# Android yayın imza anahtarı (asla repoya eklenmez; GitHub gizli değerlerinde durur)
+imza-anahtari/
+*.jks
+*.keystore
+
+# Linux (Pardus) yapay zeka motoru: CI derler (tools/llama-linux.sh)
+llama-linux/
+llama-linux.tgz
+
+# Özel STEM ağırlıkları, gerçek çıkarım günlükleri ve yerel servis sırları.
+*.gguf
+*.safetensors
+SoruAsistani/
+SoruAsistanı/
+egitim/rapor/stem-v2/
+server/.stem-local/
+.kampusai-stem/
+
+# Yerel sohbet ekleri ve üretilen çalışma çıktıları (kaynak kod değildir)
+.codex-remote-attachments/
+output/
+tmp/
+
+# Local release bundles and website build outputs
+releases/
+site/public/uygulama/
+site/.wrangler/
+mobile/android/local.properties
+
+# Cloudflare Worker local-only secret values (Wrangler dev)
+server/.dev.vars*
+site/admin/.dev.vars*
+/.wrangler/
+
+# Yerel araç zinciri, Worker durumları ve büyük çalışma çıktıları (git dışında tutulur)
+.devtools/
+outputs/
+.codex-pptx-build/
+server/.wrangler/
+site/admin/.wrangler/
+*.dev.vars*
+.env
+.env.*
+egitim/katki_anahtari.txt
+egitim/modeller/
+
+# Yerel model deneme çıktısı
+gemma-check/

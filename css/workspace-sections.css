@@ -1,0 +1,59 @@
+.workspace-tool-picker [aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.workspace-steps { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); gap: 12px; margin: 18px 0; }
+.workspace-step { display: flex; align-items: center; gap: 12px; min-width: 0; text-decoration: none; }
+.workspace-step__number { border-radius: 50%; display: grid; place-items: center; min-width: 32px; height: 32px; background: var(--accent-soft); }
+.workspace-mode { display: grid; gap: 6px; padding: 12px; font-size: 13px; }
+.workspace-mode[hidden] { display: none; }
+.workspace-mode select { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); }
+.workspace-favorite { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.workspace-favorite > .btn { flex: 1 1 180px; justify-content: flex-start; white-space: normal; }
+.workspace-favorite > div, .workspace-tool-picker { display: flex; flex-wrap: wrap; gap: 8px; }
+.workspace-tool-picker .btn { white-space: normal; min-height: 44px; }
+/* Described workspace cards keep titles intact on narrow screens. */
+.workspace-step { display:grid; grid-template-columns:32px minmax(0,1fr) 18px; align-items:center; gap:6px 12px; }
+.workspace-step__number { grid-column:1; grid-row:1 / span 2; }
+.workspace-step > b { grid-column:2; grid-row:1; min-width:0; word-break:normal; }
+.workspace-step > p { grid-column:2; grid-row:2; margin:0; font-size:.875rem; color:var(--muted); line-height:1.5; }
+.workspace-step > span:last-child { grid-column:3; grid-row:1 / span 2; }
+
+/* Calculation cards are entire links with a visible action, including on touchscreens. */
+.workspace-steps .workspace-step--tool {
+  grid-template-columns: 36px minmax(0, 1fr); grid-template-rows: auto 1fr auto;
+  gap: 10px 12px; padding: 20px; min-height: 210px; cursor: pointer;
+  border: 1px solid var(--border-strong); background: var(--surface);
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.workspace-step--tool .workspace-step__number {width:36px;height:36px;color:var(--accent-text);font-weight:700;}
+.workspace-steps .workspace-step--tool > b {font-size:1.05rem;line-height:1.4;}
+.workspace-steps .workspace-step--tool > p {color:var(--text-2);line-height:1.6;}
+.workspace-steps .workspace-step--tool > .workspace-step__cta {
+  grid-column:1 / -1;grid-row:3;display:flex;justify-content:space-between;
+  align-items:center;gap:12px;margin-top:8px;min-height:44px;width:100%;
+  white-space:normal;font-weight:650;pointer-events:none;
+}
+.workspace-steps .workspace-step--tool:hover {border-color:var(--accent-text);background:var(--accent-soft);box-shadow:var(--shadow-soft);}
+.workspace-steps .workspace-step--tool:focus-visible {outline:3px solid var(--accent-text);outline-offset:3px;}
+.workspace-steps .workspace-step--tool:active {background:var(--surface-2);}
+@media(max-width:480px){.workspace-steps .workspace-step--tool{min-height:190px;padding:16px;}}
+
+.method-section { display: grid; gap: 14px; }
+.method-results, .method-topics { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); }
+.method-result { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius); }
+.method-result dl { display: grid; gap: 8px; }
+.method-result dl > div { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.method-result dd { margin: 0; font-weight: 700; }
+.method-question { font-size: 1.1rem; line-height: 1.6; overflow-wrap: anywhere; }
+.method-solution { padding: 12px; border-radius: var(--radius); background: var(--accent-soft); }
+.method-section form { display: grid; gap: 12px; max-width: 28rem; }
+/* Birleşik sayfalar (Özet, Haritam, İlgilerim ve Meslekler, Puanım ve Bölümler): iki modül alt alta */
+.joined-page { display: flow-root; }
+.joined-part { scroll-margin-top: 12px; min-width: 0; }
+.joined-part + .joined-part { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); }
+.joined-part > .page, #view .joined-part > .module-scope > .page { max-width: none; margin: 0; padding: 0; }
+@media print {
+  html:not(.print-karne) .joined-part[data-part="karne"], html.print-karne .joined-page > :not([data-part="karne"]) { display: none !important; }
+  .joined-part + .joined-part { margin: 0; padding: 0; border: 0; }
+}
+/* Düğme, üstündeki başlığa ve açıklamaya yapışmaz */
+#rtScore, #rtAdd { margin-top: 12px; }
+.card > p.hint + a.btn { margin-top: 10px; }

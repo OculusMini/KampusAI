@@ -1,0 +1,171 @@
+.startup-brand {
+  /* Renkler kullanıcının seçtiği paletten gelir; zemin açık ya da koyu temaya uyar. */
+  --intro-paper: #1b1e23;
+  --intro-ink: #eceef1;
+  --intro-accent: var(--custom-accent, #ecc854);
+  --intro-on: var(--custom-on-accent, #22252b);
+  --startup-duration: 1050ms;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--intro-paper);
+  color: var(--intro-ink);
+  font-family: var(--font-display, system-ui, sans-serif);
+  touch-action: manipulation;
+}
+
+[data-theme="light"] .startup-brand { --intro-paper: #e9ebee; --intro-ink: #2d3037; }
+
+.startup-kinetic {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.startup-kinetic__campus,
+.startup-kinetic__ai {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: min(24vw, 46vh);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -.09em;
+}
+
+.startup-kinetic__campus {
+  animation: kinetic-campus var(--startup-duration) cubic-bezier(.22, .68, .3, 1) both;
+}
+
+.startup-kinetic__wipe {
+  position: absolute;
+  inset: -6% -15%;
+  background: var(--intro-accent);
+  transform: translateX(100%) skewX(-9deg);
+  animation: kinetic-wipe var(--startup-duration) cubic-bezier(.42, 0, .22, 1) both;
+}
+
+.startup-kinetic__ai {
+  color: var(--intro-on);
+  font-size: min(33vw, 58vh);
+  animation: kinetic-ai var(--startup-duration) ease-out both;
+}
+
+.startup-lockup {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 26px);
+  animation: kinetic-lockup var(--startup-duration) cubic-bezier(.2, .65, .35, 1) both;
+}
+
+.startup-logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(52px, 10vw, 94px);
+  aspect-ratio: 1;
+  border-radius: 18%;
+  background: var(--intro-accent);
+  color: var(--intro-on);
+}
+
+.startup-logo .logo-mark {
+  width: 76%;
+  height: 76%;
+  background: var(--intro-on);
+}
+
+.startup-word {
+  position: relative;
+  font-size: clamp(34px, 8vw, 78px);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -.065em;
+}
+
+.startup-word span {
+  margin-inline-start: .08em;
+  padding: 0 .12em;
+  color: var(--intro-on);
+  background: linear-gradient(var(--intro-accent), var(--intro-accent)) left center / 100% 86% no-repeat;
+  animation: kinetic-mark var(--startup-duration) ease-out both;
+}
+
+.startup-skip {
+  position: absolute;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  min-width: 56px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--intro-paper);
+  color: var(--intro-ink);
+  font: 600 13px system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.startup-skip:focus-visible {
+  outline: 2px solid var(--intro-accent);
+  border-radius: 6px;
+}
+
+.startup-brand.is-leaving {
+  animation: kinetic-leave .24s ease-out both;
+  pointer-events: none;
+}
+
+@keyframes kinetic-campus {
+  0% { opacity: 1; transform: translateX(8%) scale(1.13); }
+  32% { opacity: 1; transform: translateX(-2%) scale(1); }
+  57%, 100% { opacity: 0; transform: translateX(-23%) scale(.96); }
+}
+
+@keyframes kinetic-wipe {
+  0%, 22% { transform: translateX(100%) skewX(-9deg); }
+  53% { transform: translateX(0) skewX(-9deg); }
+  80%, 100% { transform: translateY(-108%) skewX(-9deg); }
+}
+
+@keyframes kinetic-ai {
+  0%, 31% { opacity: 0; transform: translateX(13%); }
+  50%, 58% { opacity: 1; transform: translateX(0); }
+  76%, 100% { opacity: 0; transform: translateY(-23%); }
+}
+
+@keyframes kinetic-lockup {
+  0%, 66% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes kinetic-mark {
+  0%, 72% { background-size: 0 86%; color: var(--intro-ink); }
+  100% { background-size: 100% 86%; color: var(--intro-on); }
+}
+
+@keyframes kinetic-leave {
+  from { opacity: 1; visibility: visible; }
+  to { opacity: 0; visibility: hidden; }
+}
+
+:root[data-ui-motion-level="gentle"] .startup-kinetic {
+  display: none;
+}
+
+@media (max-width: 520px) {
+  .startup-kinetic__campus { font-size: min(25vw, 37vh); }
+  .startup-kinetic__ai { font-size: min(58vw, 48vh); }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .startup-brand { display: none !important; }
+}
+
+[data-a11y-motion] .startup-brand {
+  display: none !important;
+}

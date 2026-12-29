@@ -1,0 +1,94 @@
+/* 1.70: a single rounded focus surface and a usable desktop icon rail. */
+#view #composer .composer__input, #view #composer .composer__input:focus,
+#view #composer .composer__input:focus-visible {
+  outline: none; box-shadow: none; border: 0; background: transparent;
+  border-radius: 18px; padding: 12px 14px; min-height: 64px;
+}
+#view #composer:focus-within {border-color:var(--accent-text);box-shadow:0 0 0 2px var(--accent-soft);}
+#view #composer .composer__row {gap:6px;}
+.ais-primary {display:grid;gap:12px;padding:14px;border:1px solid var(--border-strong);border-radius:18px;background:var(--surface);}
+.ais-primary .ais-h {margin:0 0 10px;font-size:1rem;}
+.ais-primary .ais-status {padding:6px 10px;background:var(--surface-solid);}
+.ais-primary #aisTry {min-height:40px;text-align:center;white-space:normal;}
+.ais-dialog .ais-primary .ais-mode {min-height:64px;}
+.ais-dialog .ais-adv>summary::after {content:'+';margin-inline-start:auto;color:var(--accent-text);}
+.ais-dialog .ais-adv[open]>summary::after {content:'−';}
+.ais-dialog .ais-modes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.ais-dialog .ais-mode {min-width:0;height:auto;padding:14px;text-align:start;white-space:normal;}
+.ais-dialog .ais-mode__title {display:flex;gap:8px;align-items:center;line-height:1.4;}
+.ais-dialog .ais-mode__text {display:block;margin-top:8px;font-size:13px;line-height:1.55;}
+.ais-dialog .ais-sub {margin:18px 0;}
+.ais-dialog .seg {display:flex;flex-wrap:wrap;max-width:100%;}
+.ais-dialog .seg button {white-space:normal;min-height:40px;}
+.ais-download {margin:20px 0;border:1px solid var(--border);border-radius:16px;padding:14px;}
+.ais-download>summary {display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:650;min-height:40px;}
+.ais-download .dev-card {margin-top:12px;}
+.ais-dialog .ais-adv>summary {display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:44px;}
+.ais-dialog .ais-tabs {display:flex;flex-wrap:wrap;height:auto;}
+.ais-dialog .ais-tabs button {white-space:normal;min-height:44px;}
+@media(max-width:600px){.ais-dialog .ais-modes{grid-template-columns:1fr;}.ais-dialog .ais-mode{padding:12px;}.ais-dialog .ais-mode__text{margin-top:4px;}}
+@media(min-width:861px){
+ .app.is-collapsed #sidebar {width:76px;min-width:76px;max-width:76px;flex-basis:76px;}
+ .app.is-collapsed #sidebar .nav-category,.app.is-collapsed #sidebar #navPins {margin:6px 0;padding:6px 0;border:0;border-top:1px solid var(--border);border-radius:0;background:transparent;overflow:visible;}
+ .app.is-collapsed #sidebar .nav-group__head {display:none;}
+ .app.is-collapsed #sidebar .nav-group__body {display:flex;align-items:center;gap:4px;width:100%;}
+ .app.is-collapsed #sidebar .nav__item {display:flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;margin:0 auto;flex:none;}
+ .app.is-collapsed #sidebar .nav__item .ico {display:block;width:20px;height:20px;flex:0 0 20px;margin:0;}
+ .app.is-collapsed #sidebar .nav__badge,.app.is-collapsed #sidebar .side-section {display:none;}
+ .app.is-collapsed #sidebar .nav-group__body [data-more]:not(.is-active) {display:none;}
+ .app.is-collapsed #sidebar .sidebar__scroll {padding:0 8px;margin:8px -8px 0;}
+}
+
+.ais-dialog {background:var(--surface-solid);}
+
+/* Contextual information stays available beside the tool it explains. */
+.accuracy-info {border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text-2);text-align:start;}
+.accuracy-info>summary {cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:13px;font-weight:600;list-style:none;}
+.accuracy-info>summary::-webkit-details-marker {display:none;}
+.accuracy-info>summary::after {content:"+";margin-inline-start:auto;font-size:18px;}
+.accuracy-info[open]>summary::after {content:"−";}
+.accuracy-info>summary .ico {width:17px;height:17px;flex:none;color:var(--accent-text);}
+.accuracy-info>p {margin:0;padding:0 14px 14px;font-size:13px;line-height:1.65;}
+.science-accuracy {margin:12px 0 18px;}
+.accuracy-info>summary:focus-visible,.a11y-group>summary:focus-visible {outline:2px solid var(--accent-text);outline-offset:2px;border-radius:10px;}
+/* First show common settings; keep optional helpers together without removing any. */
+.a11y-dialog {width:min(580px,100%);}
+.a11y-dialog .modal__body {gap:8px;}
+.a11y-dialog .a11y-dysmode {padding:14px;margin:0 0 4px;}
+.a11y-dialog .a11y-row {grid-template-columns:34px minmax(0,1fr) auto;gap:10px;padding:14px 0;}
+.a11y-dialog .a11y-row:has(>.seg) {grid-template-columns:34px minmax(0,1fr);}
+.a11y-dialog .a11y-row>.seg {grid-column:2/-1;justify-self:start;display:flex;flex-wrap:wrap;max-width:100%;}
+.a11y-dialog .a11y-seg button {padding:8px 10px;min-height:40px;white-space:normal;}
+.a11y-dialog .a11y-row__t small {line-height:1.55;color:var(--text-2);}
+.a11y-dialog .a11y-voice {grid-column:2/-1;min-width:0;max-width:100%;}
+.a11y-dialog .a11y-voice .select {min-width:0;max-width:100%;width:100%;}
+.a11y-dialog .a11y-elkey {min-width:0;}
+.a11y-dialog .a11y-elkey input {min-width:0;width:100%;}
+.a11y-group {border:1px solid var(--border-strong);border-radius:14px;min-width:0;background:var(--surface);}
+.a11y-group>summary {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:14px;cursor:pointer;min-height:64px;list-style:none;}
+.a11y-group>summary::-webkit-details-marker {display:none;}
+.a11y-group>summary>b {font-size:14px;}
+.a11y-group>summary>span {grid-column:1;font-size:12px;line-height:1.5;color:var(--text-2);}
+.a11y-group>summary::after {content:"+";grid-column:2;grid-row:1/3;align-self:center;color:var(--accent-text);font-size:22px;}
+.a11y-group[open]>summary::after {content:"−";}
+.a11y-group[open]>summary {border-bottom:1px solid var(--border);}
+.a11y-group>div {padding:0 14px 12px;}
+@media(max-width:400px){.a11y-dialog .a11y-row{grid-template-columns:28px minmax(0,1fr) auto;gap:8px;}.a11y-dialog .a11y-row__ico{width:28px;height:30px;}.a11y-dialog .a11y-row__t b{font-size:13px;}.a11y-dialog .a11y-row>.seg,.a11y-dialog .a11y-voice,.a11y-dialog .a11y-elkey{grid-column:1/-1;}}
+/* Native fallback inherits light/dark mode; supported browsers also theme the picker. */
+select {color-scheme:inherit;accent-color:var(--accent);font-family:var(--font);color:var(--text);}
+select option,select optgroup {background-color:var(--surface-solid);color:var(--text);}
+select:focus-visible {outline:2px solid var(--accent-text);outline-offset:2px;}
+@supports (appearance:base-select) {
+ select:not([multiple]):not([size]),select[size="1"] {appearance:base-select;background-image:none;align-items:center;gap:10px;padding-inline-end:12px;}
+ select:not([multiple]):not([size])::picker(select),select[size="1"]::picker(select) {appearance:base-select;background:var(--surface-solid);color:var(--text);border:1px solid var(--border-strong);border-radius:12px;box-shadow:var(--shadow);padding:6px;margin-block:6px;max-block-size:min(360px,60dvh);overflow:auto;}
+ select::picker-icon {color:var(--muted);margin-inline-start:auto;}
+ select option {padding:10px 12px;min-height:40px;border-radius:8px;white-space:normal;overflow-wrap:anywhere;}
+ select option:checked {background:var(--accent-soft);color:var(--accent-text);font-weight:600;}
+ select option:where(:hover,:focus-visible) {background:var(--surface-hover);outline:1px solid var(--border-strong);outline-offset:-1px;}
+ select option::checkmark {color:var(--accent-text);}
+ select option:disabled {color:var(--muted);}
+}
+@media(forced-colors:active){select,select option,select::picker(select){forced-color-adjust:auto;}.a11y-group,.accuracy-info{border-color:CanvasText;}}
+
+/* Mobile checkbox sizing must not collapse the switch track under its thumb. */
+input.switch[type="checkbox"] {width:42px;min-width:42px;height:24px;min-height:24px;justify-self:end;}

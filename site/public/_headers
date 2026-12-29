@@ -1,0 +1,17 @@
+# Cloudflare static asset headers.
+# surum.json is read by the Windows/Android app from another origin (CORS) and must never be stale.
+/surum.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-cache, max-age=0
+# Yıllık bilgi (YKS tarihi, taban puanlar): uygulama başka adresten okur.
+/yillik-bilgi.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-cache, max-age=0
+/taban-puan-*
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-cache, max-age=0
+# Uygulama: js/core/csp.js ile aynı politika (denetim: tools/csp-check.mjs).
+/uygulama/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-rKhlgpglB8kVhuzWlnMpeqR4d/cVu0b4TawA2oFW6Wo=' 'sha256-n5VfjXlRPCoqQY9zvWl4SUm97Oph43nucBeh0uAaSuU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: http: data: blob:; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; frame-ancestors 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

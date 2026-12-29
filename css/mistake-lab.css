@@ -1,0 +1,7 @@
+.mistake-lab {max-width:1060px;margin-inline:auto;}
+.mistake-lab header {margin-block:18px;}
+.mistake-lab .card {margin-block:16px;}
+.mistake-lab-option {display:flex;gap:12px;align-items:baseline;padding:12px;border:1px solid var(--border);border-radius:12px;margin-block:8px;cursor:pointer;overflow-wrap:anywhere;}
+.mistake-lab fieldset {border:0;padding:0;margin:0 0 16px;min-width:0;}
+.mistake-lab #mistakeLabFeedback {white-space:pre-wrap;overflow-wrap:anywhere;}
+.mistake-lab .mis__actions {display:flex;flex-wrap:wrap;gap:8px;}

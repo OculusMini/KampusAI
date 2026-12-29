@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 1,
+  "datasetId": "kampusai-curriculum",
+  "snapshotDate": "2026-10-30",
+  "model": "grade/subject/unit/outcome",
+  "summary": {
+    "localModules": 47,
+    "localUnits": 262,
+    "localLessons": 901,
+    "officialCourses": 27,
+    "officialModules": 65,
+    "officialUnits": 308,
+    "officialCodeReferences": 2619,
+    "referencesWithLegacyCandidates": 253,
+    "unresolvedSourceUnits": 0,
+    "emptySourceModules": [
+      "electives/saglik-bilgisi-ve-trafik-kulturu-dersi.json"
+    ],
+    "localModulesWithoutGradeSpecificPortalMatch": [
+      "10/din",
+      "11/din",
+      "11/psikoloji",
+      "11/sosyoloji",
+      "12/cagdas",
+      "12/din",
+      "12/felsefe",
+      "9/almanca",
+      "9/din",
+      "9/saglik"
+    ],
+    "verifiedLessonMappings": 0,
+    "allMebLessonsComplete": false
+  },
+  "modules": [
+    {
+      "grade": 10,
+      "subjectId": "biyoloji",
+      "file": "notes/10/biyoloji.json",
+      "units": 3,
+      "outcomes": 26,
+      "sha256": "415b9b6f7b19f1d5d26a4c0893bb9c46800f6df83a4c75f487bf864a968d663c"
+    },
+    {
+      "grade": 10,
+      "subjectId": "cografya",
+      "file": "notes/10/cografya.json",
+      "units": 7,
+      "outcomes": 22,
+      "sha256": "39acab93e27cc7252a70564b0d88c9e32d799acf4a81a2d335cd2691cb4e29b5"
+    },
+    {
+      "grade": 10,
+      "subjectId": "din",
+      "file": "notes/10/din.json",
+      "units": 5,
+      "outcomes": 17,
+      "sha256": "1b0c7f1b726292e6325c4a01269fbb851497d0035c54db1678b47b171bcb13eb"
+    },
+    {
+      "grade": 10,
+      "subjectId": "edebiyat",
+      "file": "notes/10/edebiyat.json",
+      "units": 5,
+      "outcomes": 31,
+      "sha256": "0aced32c121138857d6c491595208941785b61341e9f7adcebe3b1b3bcd5de9b"
+    },
+    {
+      "grade": 10,
+      "subjectId": "felsefe",
+      "file": "notes/10/felsefe.json",
+      "units": 9,
+      "outcomes": 22,
+      "sha256": "53a843b76dc7873b51643c54b42e696f964c628e622a0fed2ee291158371d58a"
+    },
+    {
+      "grade": 10,
+      "subjectId": "fizik",
+      "file": "notes/10/fizik.json",
+      "units": 5,
+      "outcomes": 27,
+      "sha256": "7469d0b5dcbcdd48e9f6c84d7bc83d9cecdecd106cbfed4cfa0e992055253b14"
+    },
+    {
+      "grade": 10,
+      "subjectId": "ingilizce",
+      "file": "notes/10/ingilizce.json",
+      "units": 8,
+      "outcomes": 25,
+      "sha256": "ce00e28560099c7351c555044ac3c99423a7cc05fd0a0eea3f2e9f785e492656"
+    },
+    {
+      "grade": 10,
+      "subjectId": "kimya",
+      "file": "notes/10/kimya.json",
+      "units": 5,
+      "outcomes": 22,
+      "sha256": "0f58a6b226852f74dcb0a41d4739f1a119dd72a0cbf8c712e0d620d7dcf6f5f9"
+    },
+    {
+      "grade": 10,
+      "subjectId": "matematik",
+      "file": "notes/10/matematik.json",
+      "units": 7,
+      "outcomes": 27,
+      "sha256": "fcbdb692f11df83a84f867287fcb33b38fdf0919bb147351247d2d363156b397"
+    },
+    {
+      "grade": 10,
+      "subjectId": "tarih",
+      "file": "notes/10/tarih.json",
+      "units": 3,
+      "outcomes": 17,
+      "sha256": "1e6e43fd65713570739cb7b7784e61c39fa9b4550b338a8239fd2b5889751d0c"
+    },
+    {
+      "grade": 11,
+      "subjectId": "biyoloji",
+      "file": "notes/11/biyoloji.json",
+      "units": 5,
+      "outcomes": 17,
+      "sha256": "cb55f6375341eea0afba916a99f4911ecb44d3ac78ae920a5b779bf9d938a89f"
+    },
+    {
+      "grade": 11,
+      "subjectId": "cografya",
+      "file": "notes/11/cografya.json",
+      "units": 7,
+      "outcomes": 16,
+      "sha256": "207215c0f14c986376a8e688572a2d76823183861bfa0d06d92a177ce717d13b"
+    },
+    {
+      "grade": 11,
+      "subjectId": "din",
+      "file": "notes/11/din.json",
+      "units": 5,
+      "outcomes": 15,
+      "sha256": "7bd01598d01f737d974fc0c7b8cbf9302aa8921e7699aaffcae5705979469750"
+    },
+    {
+      "grade": 11,
+      "subjectId": "edebiyat",
+      "file": "notes/11/edebiyat.json",
+      "units": 5,
+      "outcomes": 18,
+      "sha256": "4670ffef2c235ec24e6e788a0dcf71a44c07490b481978e756df3938bb3a0f1b"
+    },
+    {
+      "grade": 11,
+      "subjectId": "felsefe",
+      "file": "notes/11/felsefe.json",
+      "units": 6,
+      "outcomes": 12,
+      "sha256": "e8c566d0ef457a19664ff786cae1b02fdcfdab5c0644c2aa7051d2340a218ff7"
+    },
+    {
+      "grade": 11,
+      "subjectId": "fizik",
+      "file": "notes/11/fizik.json",
+      "units": 5,
+      "outcomes": 24,
+      "sha256": "ad8982d7dbb1cfac2ea54b1859030910c0eea58e1c1eebe042b9e3fa5abe5501"
+    },
+    {
+      "grade": 11,
+      "subjectId": "ingilizce",
+      "file": "notes/11/ingilizce.json",
+      "units": 18,
+      "outcomes": 36,
+      "sha256": "2a1a5e4f197f108fc01937694712c2051070ffc72f33d2b1a4a3fad8b69a8aa3"
+    },
+    {
+      "grade": 11,
+      "subjectId": "kimya",
+      "file": "notes/11/kimya.json",
+      "units": 4,
+      "outcomes": 16,
+      "sha256": "395e86edbb99630bdfe608605648e9579f00704b81982b6d5a948eaa3c449293"
+    },
+    {
+      "grade": 11,
+      "subjectId": "matematik",
+      "file": "notes/11/matematik.json",
+      "units": 12,
+      "outcomes": 35,
+      "sha256": "4b6236628b74e053b3eab73801f9f14bb7dcdeca531079a0176b2c71e2ee78a7"
+    },
+    {
+      "grade": 11,
+      "subjectId": "psikoloji",
+      "file": "notes/11/psikoloji.json",
+      "units": 4,
+      "outcomes": 8,
+      "sha256": "4a497c0cab6482cd3e49e408472a020cbcfdfa327a1778aeb9e642b529660414"
+    },
+    {
+      "grade": 11,
+      "subjectId": "sosyoloji",
+      "file": "notes/11/sosyoloji.json",
+      "units": 4,
+      "outcomes": 6,
+      "sha256": "a2189eccab60676037f41ba5466fdbdb613cc3efe7ac5879ecf47656336a7759"
+    },
+    {
+      "grade": 11,
+      "subjectId": "tarih",
+      "file": "notes/11/tarih.json",
+      "units": 3,
+      "outcomes": 17,
+      "sha256": "b031d10439257821139c387efdf0a525e6697b59c09e92368335334918925366"
+    },
+    {
+      "grade": 12,
+      "subjectId": "biyoloji",
+      "file": "notes/12/biyoloji.json",
+      "units": 4,
+      "outcomes": 25,
+      "sha256": "cba21b3122c079bf40181fdcc15e12dee6dbbdb0ff9ad87ed3d90a58f8579579"
+    },
+    {
+      "grade": 12,
+      "subjectId": "cagdas",
+      "file": "notes/12/cagdas.json",
+      "units": 4,
+      "outcomes": 6,
+      "sha256": "7b8e62f52a88cf0e6982269c2fd3d41d2ebf25d02e43576b1d07f2e021d4095e"
+    },
+    {
+      "grade": 12,
+      "subjectId": "cografya",
+      "file": "notes/12/cografya.json",
+      "units": 4,
+      "outcomes": 23,
+      "sha256": "816f16076d2fba19cae866a75a26c9b47d35ecf7bf598122a417442af9d172fd"
+    },
+    {
+      "grade": 12,
+      "subjectId": "din",
+      "file": "notes/12/din.json",
+      "units": 5,
+      "outcomes": 15,
+      "sha256": "9ba2891db82bddf8e106fbe862b966a067407cae575846bfbeea4e5477a63eea"
+    },
+    {
+      "grade": 12,
+      "subjectId": "edebiyat",
+      "file": "notes/12/edebiyat.json",
+      "units": 7,
+      "outcomes": 14,
+      "sha256": "203c8f94e6277a246beefec24cc751dd962271f93f1afc0b6c242ff84d1671f4"
+    },
+    {
+      "grade": 12,
+      "subjectId": "felsefe",
+      "file": "notes/12/felsefe.json",
+      "units": 4,
+      "outcomes": 13,
+      "sha256": "6835b8b05cbb454b91310f562a271658a6d8d0bb1574832881d6ab738cd68b14"
+    },
+    {
+      "grade": 12,
+      "subjectId": "fizik",
+      "file": "notes/12/fizik.json",
+      "units": 6,
+      "outcomes": 21,
+      "sha256": "762320762cdfb5fdecd67dd88485f9bbb9d29cf480c0bb10ef22931e4f45ad64"
+    },
+    {
+      "grade": 12,
+      "subjectId": "ingilizce",
+      "file": "notes/12/ingilizce.json",
+      "units": 16,
+      "outcomes": 31,
+      "sha256": "d31f9fc2a34b30318df34fe7d0f86484fe62ebbcd8990a0010c301579a20d3cd"
+    },
+    {
+      "grade": 12,
+      "subjectId": "inkilap",
+      "file": "notes/12/inkilap.json",
+      "units": 8,
+      "outcomes": 21,
+      "sha256": "15f2c4eba9d8820b0e1c9b894b9a9d643be474e8bea2832ad360b08dfc5e9ebd"
+    },
+    {
+      "grade": 12,
+      "subjectId": "kimya",
+      "file": "notes/12/kimya.json",
+      "units": 4,
+      "outcomes": 19,
+      "sha256": "03ff01244733aa0cc24188a16c5b914252ff31a9d5e365d49b9a81015aced70a"
+    },
+    {
+      "grade": 12,
+      "subjectId": "matematik",
+      "file": "notes/12/matematik.json",
+      "units": 8,
+      "outcomes": 30,
+      "sha256": "e5859318be68838f4440f9680b6876da139da6f77253fb4f7c1f3cf69c5cdd17"
+    },
+    {
+      "grade": 9,
+      "subjectId": "almanca",
+      "file": "notes/9/almanca.json",
+      "units": 2,
+      "outcomes": 3,
+      "sha256": "719d209b775172abc5d7596a0bf61e7ae3abc8eedde91df1a916fc6f6a376af4"
+    },
+    {
+      "grade": 9,
+      "subjectId": "beden",
+      "file": "notes/9/beden.json",
+      "units": 1,
+      "outcomes": 2,
+      "sha256": "3b2c9cd1044bc88bccc94ba008b22dbd284aba1645c63ae3654826cf4dd32644"
+    },
+    {
+      "grade": 9,
+      "subjectId": "biyoloji",
+      "file": "notes/9/biyoloji.json",
+      "units": 2,
+      "outcomes": 19,
+      "sha256": "e09eb28e6159416ef3ed7a9f30674cc560afcc54e335f9d656ea007dce956f30"
+    },
+    {
+      "grade": 9,
+      "subjectId": "cografya",
+      "file": "notes/9/cografya.json",
+      "units": 8,
+      "outcomes": 27,
+      "sha256": "65fce2db4958124e2e163a5b877e6cf4cb25a7cbde1f9f272faa74860e179fe9"
+    },
+    {
+      "grade": 9,
+      "subjectId": "din",
+      "file": "notes/9/din.json",
+      "units": 5,
+      "outcomes": 20,
+      "sha256": "a44ff02c6b2152d92108388c33175a4633fc98f66e69089e2d2943cd75e3a513"
+    },
+    {
+      "grade": 9,
+      "subjectId": "edebiyat",
+      "file": "notes/9/edebiyat.json",
+      "units": 4,
+      "outcomes": 22,
+      "sha256": "c746a30fa0c19390a811daf47c9c924a8b07a0e62af3d4206003e2788cb40468"
+    },
+    {
+      "grade": 9,
+      "subjectId": "fizik",
+      "file": "notes/9/fizik.json",
+      "units": 6,
+      "outcomes": 30,
+      "sha256": "4ccad01964d19625bb9a43a9f3d00781a12ec0f04e8e0ff3a892643f3611f13c"
+    },
+    {
+      "grade": 9,
+      "subjectId": "gorsel",
+      "file": "notes/9/gorsel.json",
+      "units": 1,
+      "outcomes": 2,
+      "sha256": "0e59f0f971bdff54deb8c9a9b6cd931e81ef7ecc5349638b9cb1e399d3a30799"
+    },
+    {
+      "grade": 9,
+      "subjectId": "ingilizce",
+      "file": "notes/9/ingilizce.json",
+      "units": 9,
+      "outcomes": 26,
+      "sha256": "e9b5e7a50a4862473274f4c662c41c2599ad8f84abad5df453431db2723d78bc"
+    },
+    {
+      "grade": 9,
+      "subjectId": "kimya",
+      "file": "notes/9/kimya.json",
+      "units": 3,
+      "outcomes": 26,
+      "sha256": "7640277652d4ca6d2fc59dd749aae0f609e97c2d5dbe228a2444a155d2b42392"
+    },
+    {
+      "grade": 9,
+      "subjectId": "matematik",
+      "file": "notes/9/matematik.json",
+      "units": 8,
+      "outcomes": 27,
+      "sha256": "437879333610c980882a71193d36460113118dbeff9e740a9d05a70ddf477539"
+    },
+    {
+      "grade": 9,
+      "subjectId": "muzik",
+      "file": "notes/9/muzik.json",
+      "units": 1,
+      "outcomes": 2,
+      "sha256": "035844b3d59d30816f49196f5dabd33e263882a3507bd237cf0d6e5622e83381"
+    },
+    {
+      "grade": 9,
+      "subjectId": "saglik",
+      "file": "notes/9/saglik.json",
+      "units": 3,
+      "outcomes": 5,
+      "sha256": "033dac8ce112ce98ae4ae6667af4fd85c821a150df354af2bd4d0627df9acf5b"
+    },
+    {
+      "grade": 9,
+      "subjectId": "tarih",
+      "file": "notes/9/tarih.json",
+      "units": 4,
+      "outcomes": 16,
+      "sha256": "14ed973df5141f4cc48ea987a8229b30934bc76271a144fa33c901cc3bbf5396"
+    }
+  ],
+  "unassignedElectives": [
+    "astronomi-ve-uzay-bilimleri-dersi",
+    "cagdas-turk-ve-dunya-tarihi-dersi",
+    "demokrasi-ve-insan-haklari-dersi",
+    "iklim-cevre-ve-yenilikci-cozumler-dersi",
+    "islam-bilim-tarihi-dersi",
+    "mantik-dersi",
+    "psikoloji-dersi",
+    "saglik-bilgisi-ve-trafik-kulturu-dersi",
+    "sosyal-bilim-calismalari-dersi",
+    "sosyoloji-dersi",
+    "turk-kultur-ve-medeniyet-tarihi-dersi"
+  ],
+  "catalogue": "official/manifest.json",
+  "pdfCatalogue": "pdf-index/manifest.json",
+  "coverage": "coverage.json",
+  "lessonSchema": "lesson.schema.json",
+  "integrationPolicy": "explicit-import-only-preserve-existing-keys",
+  "allMebLessonsComplete": false
+}

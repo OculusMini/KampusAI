@@ -1,0 +1,12 @@
+{
+  "columns": 591,
+  "rows": 199,
+  "west": 25.441666666666663,
+  "east": 45.10833333333332,
+  "north": 42.35833333333332,
+  "south": 35.758333333333326,
+  "encoding": "signed-int16-little-endian-metres-row-major-north-to-south",
+  "source": "NOAA ETOPO 2022 v1, 60 arc-second grid sampled every 2 cells (~3 km)",
+  "url": "https://www.ncei.noaa.gov/products/etopo-global-relief-model",
+  "missing": null
+}
