@@ -1,5 +1,5 @@
 // v1.81 arayüz denetimi (gerçek tarayıcı, ağ kapalı):
-//   1) Hedefe göre ana ekran: "Hedefin ne?" kartı, seçimle değişen kartlar, Ana Panelim'den hedef değiştirme, geç
+//   1) Sade ana ekran ve Ana Panelim'deki hedef seçimi
 //   2) İnternetsiz doğal ses: indirme, kaldırma, worker'da Piper üretimi (model yerel önbellekte varsa)
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -12,24 +12,48 @@ try {
   const { page } = await h.device();
   await page.setViewportSize({ width: 390, height: 844 });
 
-  // 1) Hedefe göre ana ekran
-  await page.waitForSelector("[data-goal-card] [data-goal-pick]");
-  assert.equal(await page.locator("[data-goal-card] .goal-chip").count(), 7);
+  // 1) Ana ekran: mesaj kutusu ve tek düğme; hedef Ana Panelim'den seçilir, düğme ona uyar
+  await page.waitForSelector(".home__start");
+  assert.deepEqual(await page.evaluate(() => [...document.querySelector(".home").children].filter((e) => e.getClientRects().length && getComputedStyle(e).visibility !== "hidden" && e.id !== "aiNotice").map((e) => e.classList[0] === "btn" ? "start" : e.classList[0])),
+    ["home__brand", "home__title", "composer", "start", "home-favs"], "home holds the message box, one action and favourites");
+  // Favoriler: ana ekrandan eklenir, kalıcıdır, dokununca açılır, yeniden dokununca çıkar
+  await page.evaluate(() => App.favorites.save([]));
+  assert.equal(await page.locator(".home-fav").count(), 1, "without favourites only the add button stays");
+  await page.click("[data-home-fav-add]");
+  await page.fill("[data-fav-search]", "formül");
+  assert.deepEqual(await page.locator("[data-fav-pick]:visible").evaluateAll((els) => els.map((e) => e.dataset.favPick)), ["tool:formuller"]);
+  await page.click('[data-fav-pick="tool:formuller"]');
+  await page.fill("[data-fav-search]", "yokböylebirsayfa");
+  assert.equal(await page.locator("[data-fav-none]").isVisible(), true);
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => !document.querySelector("[data-fav-search]") && document.activeElement?.matches("[data-home-fav-add]"));
+  await page.reload();
+  await page.locator('[data-home-fav="tool:formuller"]').click();
+  await page.waitForFunction(() => App.router.current().name === "formuller");
+  await navigate(page, "");
+  await page.click("[data-home-fav-add]");
+  await page.click('[data-fav-pick="tool:formuller"]');
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => document.querySelectorAll(".home-fav").length === 1);
+  await page.fill("#composerInput", "türev");
+  assert.equal(await page.locator(".home .ai-context").isVisible(), true, "what is sent with a question is told while writing");
+  await page.fill("#composerInput", "");
+  assert.equal(await page.locator('#sidebar a[href="#/panel"]').count(), 1, "goal and shortcuts stay reachable from the menu");
+  await navigate(page, "panel");
+  assert.equal(await page.locator(".goal-panel .goal-chip").count(), 7);
   const before = await page.evaluate(() => App.smartHome.order());
-  await page.click('[data-goal-card] [data-goal-pick="say"]');
-  await page.waitForSelector("[data-goal-card] [data-goal-open]");
-  assert.equal(await page.locator("#goalHomeChoices").isVisible(), false, "choices fold away after picking");
-  await page.click("[data-goal-open]");
-  assert.equal(await page.locator("#goalHomeChoices").isVisible(), true, "goal can be changed later");
-  await page.click("[data-goal-open]");
-  const say = await page.evaluate(() => ({ goal: App.prefs.get("homeGoal", ""), order: App.smartHome.order(), exam: App.prefs.get("examType", "") }));
-  assert.equal(say.goal, "say");
+  await page.click('.goal-panel [data-goal-pick="say"]');
+  await page.waitForFunction(() => App.prefs.get("homeGoal", "") === "say");
+  const say = await page.evaluate(() => ({ order: App.smartHome.order(), exam: App.prefs.get("examType", "") }));
   assert.deepEqual(say.order, ["bugun", "denemeler", "konular", "formuller", "bilim-lab", "tekrar"]);
   assert.notDeepEqual(say.order, before);
   assert.equal(say.exam, "AYT");
-  assert.equal(await page.locator('.v159-home a[href="#/bilim-lab"]').count(), 1, "goal tool shown as a home card");
-  assert.match(await page.locator("#goalCardTitle").innerText(), /AYT Sayısal/);
-  ok("hedef kartı: AYT Sayısal seçildi, ana ekran 6 karta göre düzenlendi, deneme türü AYT");
+  assert.equal(await page.locator('.v159-home__grid a[href="#/bilim-lab"]').count(), 1, "goal tool shown as a shortcut");
+  await page.evaluate(() => App.goalHome.apply("dil"));
+  await navigate(page, "");
+  assert.equal(await page.locator(".home__start").getAttribute("href"), "#/konusma", "start button follows the goal");
+  await page.evaluate(() => App.goalHome.apply("say"));
+  ok("ana ekran: mesaj kutusu ve tek düğme; hedef Ana Panelim'de, düğme hedefe uyuyor");
 
   await navigate(page, "panel");
   await page.waitForSelector('.goal-panel [data-goal-pick="soz"]');
@@ -42,18 +66,6 @@ try {
   await page.locator('.v159-manage__item[data-widget="atlas"] [data-action="toggle"]').click();
   assert.ok(!(await page.evaluate(() => App.smartHome.order())).includes("atlas"));
   ok("Ana Panelim: hedef Sözel'e çevrildi, kartlar yeniden düzenlendi, elle gizleme korunuyor");
-
-  // Geç: kart bir daha görünmez
-  await page.evaluate(() => { App.prefs.set("homeGoal", ""); App.prefs.set("homeGoalSkip", false); });
-  await navigate(page, "");
-  await page.waitForSelector("[data-goal-skip]");
-  await page.click("[data-goal-skip]");
-  await page.waitForFunction(() => !document.querySelector("[data-goal-skip]") && document.querySelector(".v159-home"));
-  await page.reload();
-  await page.waitForSelector(".v159-home");
-  assert.equal(await page.locator("[data-goal-skip]").count(), 0);
-  assert.equal(await page.locator("#goalHomeChoices").isVisible(), false);
-  ok("geç: kart kapandı ve yeniden açılışta görünmüyor");
 
   const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   assert.ok(over <= 2, "mobile overflow " + over);

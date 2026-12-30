@@ -1,28 +1,27 @@
 (function () {
   const { esc } = App.utils;
-  /* Yan menü altı başlıktır; başlığa basınca o işe yarayan sayfalar altında tek sıra açılır, onların altında başka
-     liste yoktur. Bir bölümün diğer sayfaları, sayfanın üstündeki sekmelerdedir (#sectionTabs); menüdeki alt sayfa
-     bağlantıları yalnız menüde arama yapılırken görünür. */
+  /* Yan menü altı başlıktır. Başlığa basınca sayfaları, alt sayfası olan bir sayfaya basınca onlar da hemen altında
+     girintili bir çizgiyle açılır. Aynı anda tek liste açıktır; açık sayfanın listesi kendiliğinden açılır. */
   const subs = new Map();
-  /** Sayfanın üstündeki bölüm sekmeleri; bölümü olmayan ya da tek sayfalı ekranlarda gizlidir */
-  function paintTabs(route) {
-    const box = document.getElementById("sectionTabs"), W = App.workspaceNavigation;
-    if (!box || !W) return;
-    const section = W.sectionFor(route.name), items = section ? W.submenu(section.id) : [];
-    // Kartlı giriş sayfası bağlantıları zaten gösterir; Sesli Öğretmen sayfa değil, asistanın üstünde açılan penceredir.
-    box.hidden = items.length < 2 || route.name === "sesli" || (!section.home && route.name === section.id);
-    if (box.hidden) { box.innerHTML = ""; return; }
-    const path = W.activeSub(route);
-    box.setAttribute("aria-label", W.text(section.title));
-    box.innerHTML = '<div class="section-tabs__row">' + items.map(([to, ...label]) => '<a href="#/' + esc(to) + '"' + (to === path ? ' aria-current="page"' : "") + ">" + esc(W.text(label)) + "</a>").join("") + "</div>";
-    const row = box.firstElementChild, on = row.querySelector("[aria-current]");
-    if (on) row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
+  let last = null;
+  const filtering = () => !!document.querySelector("#sidebar .nav.is-filtering");
+  /** Yalnız verilen bölümün alt sayfalarını açar (null: hepsi kapanır); arama sırasında görünen sonuçlara dokunmaz */
+  function openSub(id) {
+    for (const [key, { parent, list }] of subs) {
+      parent.setAttribute("aria-expanded", String(key === id));
+      if (!filtering()) list.hidden = key !== id;
+    }
   }
-  /** Açık sayfanın sekmesini işaretler */
+  /** Açık sayfayı menüde işaretler ve listesini açar */
   function sync(route) {
-    paintTabs(route);
-    const path = App.workspaceNavigation?.activeSub(route);
-    for (const { list } of subs.values()) list.querySelectorAll("[data-sub-route]").forEach((link) => link.classList.toggle("is-active", link.dataset.subRoute === path));
+    const W = App.workspaceNavigation, path = W?.activeSub(route), section = W?.sectionFor(route.name)?.id || null, key = section + "|" + path;
+    for (const { list } of subs.values()) list.querySelectorAll("[data-sub-route]").forEach((link) => {
+      const on = link.dataset.subRoute === path;
+      link.classList.toggle("is-active", on);
+      if (on) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current");
+    });
+    // Sayfa değişmediyse kullanıcının kapattığı liste kapalı kalır
+    if (key !== last) { last = key; openSub(section); }
   }
   function nest(parent, id) {
     const items = App.workspaceNavigation?.submenu(id) || [];
@@ -34,6 +33,17 @@
     list.hidden = true;
     list.innerHTML = items.map(([path]) => '<a class="nav__item nav__item--sub" href="#/' + esc(path) + '" data-sub-route="' + esc(path) + '"><span class="sidebar__label"></span></a>').join("");
     parent.after(list);
+    parent.setAttribute("role", "button");
+    parent.setAttribute("aria-expanded", "false");
+    parent.setAttribute("aria-controls", list.id);
+    parent.insertAdjacentHTML("beforeend", '<span class="nav__more" aria-hidden="true">' + App.icon("chevronD") + "</span>");
+    // Satır alt sayfaları açar; arama sonucunda ise doğrudan sayfaya gider
+    parent.addEventListener("click", (e) => {
+      if (filtering() || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      openSub(parent.getAttribute("aria-expanded") === "true" ? null : id);
+    });
+    parent.addEventListener("keydown", (e) => { if (e.key === " ") { e.preventDefault(); parent.click(); } });
     subs.set(id, { parent, list, items });
   }
   function organize() {
@@ -107,6 +117,8 @@
     if (all) all.dataset.routeAlso = App.hub.TOOLS.map((t) => t[0]).filter((r) => !W?.teacherRoutes.includes(r) && !anchors.get(W ? W.menuRoute(r) : r)?.closest(".nav-group")).join(",");
     for (const [r,a] of anchors) if (r === "favorilerim" || (App.workspaceNavigation && App.workspaceNavigation.menuRoute(r) !== r)) a.remove();
     subs.clear();
+    last = null;
+    nav.querySelectorAll(".nav__more").forEach((el) => el.remove());
     for (const [r, a] of anchors) if (a.isConnected) nest(a, r);
     App.workspaceSections?.installModePicker(nav);
 
@@ -140,7 +152,7 @@
       }
     }
     language();
-    App.i18n.onChange(() => { language(); if (App.router?.current) paintTabs(App.router.current()); });
+    App.i18n.onChange(language);
     App.hydrateIcons(nav);
     if (App.router?.current) sync(App.router.current());
   }

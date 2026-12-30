@@ -6,7 +6,8 @@ try {
   const { page } = await h.device("gelisimim");
   await page.evaluate(() => App.startup.dismiss());
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.locator('#sectionTabs a[href="#/calisma-yontemim"]').click();
+  await page.click("#menuBtn");
+  await page.locator('.nav-sub:not([hidden]) a[href="#/calisma-yontemim"]').click();
   await page.getByRole("heading", { name: "Çalışma yöntemim", exact: true }).waitFor();
   await page.locator('a[href="#/calisma-yontemim/equations"]').click();
   await page.locator("[data-method-start]").click();
@@ -71,9 +72,9 @@ try {
   for (const routes of Object.values(groupRoutes)) {
     for (const name of routes) {
       await navigate(page, name);
-      const links = await page.locator("#sectionTabs a").evaluateAll(items => items.map(item => item.getAttribute("href")));
+      const links = await page.locator(".nav-sub:not([hidden]) a").evaluateAll(items => items.map(item => item.getAttribute("href")));
       assert.deepEqual(links, routes.map(route => "#/" + route));
-      assert.equal(await page.locator('#sectionTabs [aria-current="page"]').getAttribute("href"), "#/" + name);
+      assert.equal(await page.locator('.nav-sub:not([hidden]) [aria-current="page"]').getAttribute("href"), "#/" + name);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     }
   }

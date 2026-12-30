@@ -37,8 +37,8 @@ async function probe(root) {
     page.on("request", (r) => requests.push(new URL(r.url()).pathname));
     const style = () => page.evaluate(() => {
       const pick = (sel, props) => { const el = document.querySelector(sel); if (!el) return null; const cs = getComputedStyle(el); return props.map((p) => cs.getPropertyValue(p)).join("|"); };
-      return [pick("body", ["background-color", "font-family", "color"]), pick(".v159-home", ["display", "gap", "border-radius"]), pick(".home__title", ["font-size", "font-weight", "letter-spacing"]),
-        pick("#sidebar", ["width", "position", "backdrop-filter"]), pick(".goal-card, .v159-home__grid", ["display", "grid-template-columns"])];
+      return [pick("body", ["background-color", "font-family", "color"]), pick(".home__start", ["display", "min-height", "border-radius"]), pick(".home__title", ["font-size", "font-weight", "letter-spacing"]),
+        pick("#sidebar", ["width", "position", "backdrop-filter"]), pick("#composer", ["display", "border-radius"])];
     });
     const keys = () => page.evaluate(() => Object.keys(App).filter((k) => k !== "lazyBundles").sort());   // eşleme yalnız pakette
     const startKeys = await keys(), startStyle = await style();

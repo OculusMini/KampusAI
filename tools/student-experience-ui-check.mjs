@@ -11,7 +11,7 @@ const active = (page) => page.evaluate(() => ({
 }));
 try {
   const { page } = await h.device("", { context: { viewport: { width: 1280, height: 937 } } });
-  await page.waitForSelector("[data-goal-card]");
+  await page.waitForSelector(".home__start");
   assert.equal(await page.locator(".modal, .tour").count(), 0, "nothing opens by itself");
 
   // Tek vurgu, tıklamada, geri/ileride ve adres değişiminde

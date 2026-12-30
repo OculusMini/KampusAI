@@ -28,9 +28,9 @@
   }
 
   const phone = () => matchMedia("(max-width: 860px)").matches;
-  /** Telefonda yazma kutusunun seçenek satırı kapalıdır: adım gelince açılır, geçince kapanır */
+  /** Yazma kutusunun seçenekleri kapalıdır: adım gelince açılır, geçince kapanır */
   function composerOptions() {
-    if (phone()) document.querySelector("#composer .composer__options-toggle")?.click();
+    document.querySelector("#composer .composer__options-toggle")?.click();
   }
   function openSettings() {
     App.modules.settings.open();
@@ -46,7 +46,7 @@
     { id: "welcome", center: true, route: "#/", name: true },
     { id: "menu", route: "#/", target: "#sidebar nav", enter: showMenu, leave: hideMenu,
       title: ["Menü", "Menu", "Menü"],
-      text: ["Yan menüde altı başlık var. Birine basınca o işe yarayan sayfalar altında açılır. Bir bölümün diğer sayfaları, açtığın sayfanın üstündeki sekmelerdedir. Aradığını üstteki kutuya yazarak da bulabilirsin.", "The side menu has six headings. Press one and its pages open below it. A section's other pages are tabs at the top of the page you open. You can also type what you need in the search box above.", "Das Seitenmenü hat sechs Überschriften. Tippst du auf eine, öffnen sich darunter ihre Seiten. Weitere Seiten eines Bereichs findest du als Tabs oben auf der Seite. Über das Suchfeld findest du alles auch per Namen."] },
+      text: ["Yan menüde altı başlık var. Birine basınca o işe yarayan sayfalar altında açılır. Yanında ok olan sayfaya basınca onun alt sayfaları da hemen altında açılır. Aradığını üstteki kutuya yazarak da bulabilirsin.", "The side menu has six headings. Press one and its pages open below it. A page with an arrow opens its own sub-pages right below it. You can also type what you need in the search box above.", "Das Seitenmenü hat sechs Überschriften. Tippst du auf eine, öffnen sich darunter ihre Seiten. Eine Seite mit Pfeil öffnet ihre Unterseiten direkt darunter. Über das Suchfeld findest du alles auch per Namen."] },
     { id: "assistant", route: "#/", target: "#composer",
       title: ["Yapay zekâ asistanın", "Your AI assistant", "Dein KI-Assistent"],
       text: ["Takıldığın soruyu, anlamadığın konuyu ya da \"bugün ne çalışayım?\" sorusunu buraya yaz. Cevaplar adım adım ve formüllerle gelir.", "Type a question you are stuck on, a topic you do not understand, or \"what should I study today?\". Answers come step by step, with formulas.", "Schreib hier eine Aufgabe, bei der du hängst, ein Thema, das du nicht verstehst, oder „Was soll ich heute lernen?“. Die Antworten kommen Schritt für Schritt und mit Formeln."] },

@@ -15,9 +15,9 @@ try {
   await page.locator('[data-widget="konular"] [data-action="toggle"]').click();
   const after=await page.evaluate(()=>App.smartHome.order());
   assert.equal(after.includes("konular"),!before.includes("konular"));
+  assert.equal(await page.locator('.v159-home__grid a[href="#/konular"]').count(),after.includes("konular")?1:0);
   await page.evaluate(()=>App.router.go(""));
-  await page.waitForSelector(".v159-home");
-  assert.equal(await page.locator('.v159-home a[href="#/konular"]').count(),after.includes("konular")?1:0);
+  await page.waitForSelector(".home__start");
 
   await page.evaluate(()=>App.modules.settings.open());
   await page.click("#setVisualTheme");

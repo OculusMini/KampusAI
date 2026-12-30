@@ -1,12 +1,10 @@
 /* =========================================================
    goal-home.js — hedefe göre ana ekran (v1.81)
 
-   Ana ekrandaki başlangıç kartı tek bir eylem öne çıkarır; hedef seçilirse eylem ona göre değişir ve tek dokunuşla
-   "Benim Alanım" kartlarını o hedefe uyan altı araçla doldurur; diğer araçlar menüde ve Tüm Araçlar'da
-   kalır. Seçim yalnız bu cihazda saklanır (homeGoal); Ana Panelim'den değiştirilir ya da kartlar elle düzenlenir.
-   Açılış animasyonuna dokunmaz: kart ana ekranın içinde, açılış bittikten sonra görünür.
+   Ana ekranda mesaj kutusunun altında başlama düğmesi ve öğrencinin favorileri durur (Favorilerim sayfasıyla aynı liste); hedef seçilirse düğmenin eylemi ona göre değişir.
+   Hedef ve kısayol kartları Ana Panelim'dedir. Seçim yalnız bu cihazda saklanır (homeGoal).
 
-   App.goalHome = { GOALS, current(), apply(id), cardHtml(), panelHtml() }
+   App.goalHome = { GOALS, current(), apply(id), startHtml(), favoritesHtml(), panelHtml() }
    ========================================================= */
 (function () {
   const esc = App.utils.esc;
@@ -51,72 +49,74 @@
     okul: () => ["konular", "book", T("Ders anlatımı aç", "Open a lesson", "Lektion öffnen")],
     kesif: () => ["bilim-lab", "lightbulb", T("İlk deneyini yap", "Run your first experiment", "Mach dein erstes Experiment")]
   };
-  function startHtml(g) {
+  function startHtml() {
+    const g = current();
     const other = g && START[g.id] ? START[g.id]() : null;
-    if (other) return '<a class="btn btn--primary goal-card__start" href="#/' + other[0] + '">' + App.icon(other[1]) + esc(other[2]) + "</a>";
+    if (other) return '<a class="btn btn--primary home__start" href="#/' + other[0] + '">' + App.icon(other[1]) + esc(other[2]) + "</a>";
     const running = App.guided && App.guided.load(), open = running && !running.endedAt;
-    return '<button class="btn btn--primary goal-card__start" type="button" data-guided="' + (open ? "resume" : "start") + '">' + App.icon("play") +
+    return '<button class="btn btn--primary home__start" type="button" data-guided="' + (open ? "resume" : "start") + '">' + App.icon("play") +
       esc(open ? T("Çalışmana devam et", "Continue your session", "Einheit fortsetzen")
         : T("Bugün {n} dakika çalış", "Study {n} minutes today", "Heute {n} Minuten lernen").replace("{n}", App.guided ? App.guided.minutes() : 20)) + "</button>";
   }
 
-  /** Ana ekranda yazı kutusunun altındaki başlangıç kartı: tek öne çıkan eylem ve istenince değişen hedef */
-  function cardHtml() {
-    const g = current(), asking = !g && !App.prefs.get("homeGoalSkip", false);
-    const chips = '<div class="goal-card__grid goal-card__grid--compact" id="goalHomeChoices"' + (asking ? "" : " hidden") + ">" + GOALS.map((x) => chip(x, g && x.id === g.id)).join("") + "</div>";
-    const themes = ["dark", "light"].map((id) => '<button type="button" class="btn btn--sm" data-start-theme="' + id + '" aria-pressed="' + (App.theme.current === id) + '">' +
-      App.icon(App.theme.list[id].icon) + esc(App.t(App.theme.list[id].labelKey)) + "</button>").join("");
-    return '<section class="goal-card" data-goal-card aria-labelledby="goalCardTitle"><div class="goal-card__head"><div>' +
-      '<h2 id="goalCardTitle">' + esc(g ? T("Hedefin: ", "Your goal: ", "Dein Ziel: ") + T(...g.title) : asking ? T("Hedefin ne?", "What's your goal?", "Was ist dein Ziel?") : T("Bugün nereden başlayalım?", "Where shall we start today?", "Womit fangen wir heute an?")) + "</h2>" +
-      (asking ? "<p>" + esc(T("Seçersen kısayolların ona göre dizilir. Seçmeden de başlayabilirsin.", "Pick one and your shortcuts follow it. You can also start without choosing.", "Wähle eins, dann passen sich deine Kurzwege an. Du kannst auch ohne Auswahl anfangen.")) + "</p>"
-        : '<button class="goal-card__open" data-goal-open type="button" aria-expanded="false" aria-controls="goalHomeChoices">' +
-          esc(g ? T("Hedefi değiştir", "Change goal", "Ziel ändern") : T("Hedef seç", "Choose a goal", "Ziel wählen")) + App.icon("chevronD") + "</button>") +
-      "</div>" + startHtml(g) + "</div>" + chips +
-      (asking ? '<div class="goal-card__foot"><span class="goal-card__themes" role="group" aria-label="' + esc(T("Görünüm", "Appearance", "Design")) + '">' + themes + "</span>" +
-        '<button type="button" class="btn btn--ghost btn--sm goal-card__skip" data-goal-skip>' + esc(T("Şimdilik geç", "Skip for now", "Vorerst überspringen")) + "</button></div>" : "") + "</section>";
+  /** Ana ekrandaki favoriler: her biri tek dokunuşla açılır, sondaki düğme ekleme penceresini açar */
+  function favoritesInner() {
+    const F = App.favorites, add = T("Favori ekle", "Add favourite", "Favorit hinzufügen");
+    return F.list().map(F.item).filter(Boolean).map((x) =>
+      '<button class="btn home-fav" type="button" data-home-fav="' + esc(x.key) + '">' + App.icon(x.icon) + "<span>" + esc(x.title) + "</span></button>").join("") +
+      '<button class="btn home-fav home-fav--add" type="button" data-home-fav-add>' + App.icon("plus") + "<span>" + esc(add) + "</span></button>";
   }
+  const favoritesHtml = () => '<section class="home-favs" data-home-favs aria-label="' + esc(T("Favorilerin", "Your favourites", "Deine Favoriten")) + '">' + favoritesInner() + "</section>";
+  function paintFavorites() {
+    document.querySelectorAll("[data-home-favs]").forEach((el) => { el.innerHTML = favoritesInner(); });
+  }
+  /** Sayfa seçme penceresi: dokununca eklenir, yeniden dokununca çıkar. Sıra pencere açıkken değişmez. */
+  function pickFavorites() {
+    const F = App.favorites, W = App.workspaceNavigation, chosen = F.list();
+    const rows = [...new Set([...chosen, ...App.hub.TOOLS.filter((x) => x[0] && x[0] !== "favorilerim" && W.visible(x[0])).map((x) => "tool:" + x[0])])].map(F.item).filter(Boolean);
+    const m = App.ui.modal({
+      title: T("Favori ekle", "Add favourite", "Favorit hinzufügen"),
+      body: '<p class="hint">' + esc(T("Dokunduğun sayfa ana ekrana eklenir. Çıkarmak için yeniden dokun.", "Tap a page to add it to the home screen. Tap again to remove it.", "Tippe auf eine Seite, um sie zur Startseite hinzuzufügen. Tippe erneut, um sie zu entfernen.")) + "</p>" +
+        '<input class="input" type="search" data-fav-search autocomplete="off" placeholder="' + esc(T("Sayfa ara", "Search pages", "Seite suchen")) + '" aria-label="' + esc(T("Sayfa ara", "Search pages", "Seite suchen")) + '">' +
+        '<div class="fav-pick">' + rows.map((x) => '<button class="btn fav-pick__item" type="button" data-fav-pick="' + esc(x.key) + '" aria-pressed="' + chosen.includes(x.key) + '">' + App.icon(x.icon) + "<span>" + esc(x.title) + "</span></button>").join("") + "</div>" +
+        '<p class="hint" data-fav-none hidden role="status">' + esc(T("Bu adla sayfa yok.", "No page with this name.", "Keine Seite mit diesem Namen.")) + "</p>",
+      onClose: () => document.querySelector("[data-home-fav-add]")?.focus({ preventScroll: true })
+    });
+    const box = m.el, fold = (s) => s.toLocaleLowerCase("tr");
+    box.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-fav-pick]");
+      if (!b) return;
+      F.toggle(b.dataset.favPick);
+      b.setAttribute("aria-pressed", String(F.list().includes(b.dataset.favPick)));
+    });
+    box.querySelector("[data-fav-search]").addEventListener("input", (e) => {
+      const q = fold(e.target.value.trim());
+      let any = false;
+      box.querySelectorAll("[data-fav-pick]").forEach((b) => { b.hidden = !fold(b.textContent).includes(q); any = any || !b.hidden; });
+      box.querySelector("[data-fav-none]").hidden = any;
+    });
+  }
+
   /** Ana Panelim sayfasındaki hedef seçimi */
   function panelHtml() {
     const g = current();
     return '<section class="goal-panel" aria-labelledby="goalPanelTitle"><h2 id="goalPanelTitle">' + esc(T("Çalışma hedefin", "Your study goal")) + "</h2><p class=\"hint\">" +
-      esc(T("Bir hedef seçince ana ekran kartları o hedefe göre yeniden düzenlenir. Kartları aşağıdan elle de değiştirebilirsin.",
-        "Picking a goal rearranges the home cards for it. You can still change the cards below by hand.")) + "</p>" +
+      esc(T("Bir hedef seçince aşağıdaki kısayollar ve ana ekrandaki başlama düğmesi ona göre değişir. Kısayolları elle de düzenleyebilirsin.",
+        "Picking a goal changes the shortcuts below and the start button on the home screen. You can also edit the shortcuts by hand.",
+        "Ein Ziel ändert die Kurzwege unten und die Starttaste auf der Startseite. Du kannst die Kurzwege auch selbst bearbeiten.")) + "</p>" +
       '<div class="goal-card__grid">' + GOALS.map((x) => chip(x, g && g.id === x.id)).join("") + "</div></section>";
   }
 
-  /** Ana ekrandaki "Benim Alanım" bölümünü yerinde yeniler (sohbet ekranı yeniden çizilmez) */
-  function repaintHome(from) {
-    const home = from.closest(".home");
-    if (!home || !App.smartHome) return App.router.refresh();
-    const wrap = document.createElement("div");
-    wrap.innerHTML = App.smartHome.html();
-    const old = home.querySelectorAll("[data-goal-card], .v159-home");
-    old.forEach((el, i) => (i === old.length - 1 ? el.replaceWith(...wrap.childNodes) : el.remove()));
-    App.hydrateIcons(home);
-  }
+  window.addEventListener("da:favorites", paintFavorites);
   document.addEventListener("click", (e) => {
-    const toggle = e.target.closest("[data-goal-open]");
-    if (toggle) {
-      const open = toggle.getAttribute("aria-expanded") !== "true";
-      toggle.setAttribute("aria-expanded", String(open));
-      document.getElementById("goalHomeChoices").hidden = !open;
-      return;
-    }
-    const theme = e.target.closest("[data-start-theme]");
-    if (theme) {
-      App.theme.set(theme.dataset.startTheme);
-      document.querySelectorAll("[data-start-theme]").forEach((b) => b.setAttribute("aria-pressed", String(b === theme)));
-      return;
-    }
-    const pick = e.target.closest("[data-goal-pick]"), skip = e.target.closest("[data-goal-skip]");
-    if (!pick && !skip) return;
-    if (skip) { App.prefs.set("homeGoalSkip", true); repaintHome(skip); return; }
-    if (!apply(pick.dataset.goalPick)) return;
-    const g = current();
-    App.ui.toast(T("Ana ekran hedefe göre düzenlendi: ", "Home arranged for: ") + T(...g.title));
-    if (pick.closest(".goal-panel")) App.router.refresh();
-    else repaintHome(pick);
+    if (e.target.closest("[data-home-fav-add]")) return pickFavorites();
+    const fav = e.target.closest("[data-home-fav]");
+    if (fav) return App.favorites.open(fav.dataset.homeFav);
+    const pick = e.target.closest("[data-goal-pick]");
+    if (!pick || !apply(pick.dataset.goalPick)) return;
+    App.ui.toast(T("Kısayollar hedefe göre düzenlendi: ", "Shortcuts arranged for: ", "Kurzwege angepasst an: ") + T(...current().title));
+    App.router.refresh();
   });
 
-  App.goalHome = { GOALS, current, apply, cardHtml, panelHtml };
+  App.goalHome = { GOALS, current, apply, startHtml, favoritesHtml, panelHtml };
 })();

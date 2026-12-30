@@ -58,16 +58,6 @@
     return per.length ? per.reduce((a, b) => a + b, 0) : null;
   }
 
-  /** Ana ekrandaki küçük sayaç */
-  function countdownHtml() {
-    const n = daysLeft();
-    if (n == null || n < 0) return "";
-    const g = get();
-    return '<a class="yks-count" href="#/denemeler" title="' + esc(t("goal.dateTip", { date: App.utils.fmtDate(g.examDate, true) })) + '">' +
-      App.icon("flag") + "<span><b>" + (n === 0 ? esc(t("goal.today")) : esc(t("goal.daysLeft", { n }))) + "</b>" +
-      (g.estimated ? ' <small>' + esc(t("goal.estimated")) + "</small>" : "") + "</span></a>";
-  }
-
   /** Denemeler'deki hedef kartı. computed: [{ exam, c }] (tarih sırasıyla) */
   function cardHtml(type, computed) {
     const g = get();
@@ -211,5 +201,5 @@
     });
   }
 
-  App.goals = { init, load, get, save, daysLeft, targetTotal, countdownHtml, cardHtml, edit, summaryTR, DEFAULT_DATE };
+  App.goals = { init, load, get, save, daysLeft, targetTotal, cardHtml, edit, summaryTR, DEFAULT_DATE };
 })();

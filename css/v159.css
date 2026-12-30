@@ -93,10 +93,6 @@
 }
 
 /* Five accessible accent sets, layered over original dark/light mode. */
-.v159-home{margin:20px auto 0;width:min(940px,100%);padding:15px;border-radius:20px;border:1px solid var(--border);background:var(--surface)}
-.v159-home__head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;font-weight:700;color:var(--text)}
-.v159-home__head a{display:inline-flex;gap:5px;align-items:center;color:var(--accent-text);font-size:12px}
-.v159-home__head .ico{width:15px;height:15px}
 .v159-home__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px}
 .v159-widget{display:grid;align-content:start;gap:6px;min-width:0;padding:13px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text)}
 .v159-widget:hover,.v159-widget:focus-visible{border-color:var(--accent)}
@@ -112,7 +108,6 @@
 .v159-manage__item .icon-btn{border:1px solid var(--border);border-radius:10px;width:34px;height:34px}
 .v159-manage__item .icon-btn[disabled]{opacity:.25}
 @media(max-width:500px){
-  .v159-home{padding:11px;margin-top:10px}
   .v159-home__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .v159-widget{padding:10px}
   .v159-manage__item .btn{font-size:11px;padding:0 8px}

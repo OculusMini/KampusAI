@@ -2,7 +2,7 @@
 (function(){
   const esc=App.utils.esc, T=(tr,en)=>(App.i18n && App.i18n.pick ? App.i18n.pick(tr,en) : (App.i18n.lang==="en"?en:tr));
   const tools=[
-    ["panel","widget",["Ana Panelim","My Dashboard"],["Kişisel ana ekran ve kart yerleşimi","Personalize widgets and shortcuts"],"track","ana ekran kişiselleştir widget"],
+    ["panel","widget",["Ana Panelim","My Dashboard"],["Çalışma hedefin ve kısayolların","Your study goal and shortcuts"],"track","ana ekran kişiselleştir widget"],
   ];
   for(const item of tools){
     App.toolCategories.groups.find(g=>g.id===item[4])?.routes.push(item[0]);
@@ -38,12 +38,6 @@
       '<span class="v159-widget__icon">'+App.icon(item[1])+'</span><strong>'+esc(T(...item[2]))+'</strong>'+
       '<small>'+esc(T(...item[3]))+'</small></a>';
   }
-  function homeHtml(){
-    const current=order(),list=current.map(widgetFor).filter(Boolean);
-    return (G()?G().cardHtml():"")+'<section class="v159-home"><div class="v159-home__head"><span>'+esc(T("Benim Alanım","My Workspace"))+
-      '</span><a href="#/panel">'+App.icon("settings")+esc(T("Düzenle","Customize"))+'</a></div>'+
-      '<div class="v159-home__grid">'+list.map(widgetHtml).join("")+'</div></section>';
-  }
   function panel(view){
     App.setTitle(T("Ana Panelim","My Dashboard"));
     let list=order();
@@ -58,7 +52,7 @@
           '<button type="button" class="btn btn--sm" data-action="toggle" aria-pressed="'+selected+'">'+esc(selected?T("Görünür","Visible"):T("Gizli","Hidden"))+'</button>'+
           '<button type="button" class="icon-btn" data-action="up" aria-label="'+esc(T("Yukarı taşı","Move up"))+'" '+(idx<1?'disabled':'')+'>'+App.icon("arrowUp")+'</button>'+
           '<button type="button" class="icon-btn" data-action="down" aria-label="'+esc(T("Aşağı taşı","Move down"))+'" '+(idx<0||idx===list.length-1?'disabled':'')+'>'+App.icon("chevronD")+'</button></div>';
-        }).join("")+'</div><p class="hint">'+esc(T("Ana sohbet ekranı ve bu panel aynı kart düzenini kullanır.","The chat home and dashboard share this layout."))+'</p>'+
+        }).join("")+'</div>'+
         '<div class="v159-home__grid">'+list.map(widgetFor).filter(Boolean).map(widgetHtml).join("")+'</div></div>';
       App.hydrateIcons(view);
     }
@@ -85,7 +79,7 @@
       return "default";
     }
   };
-  App.smartHome={html:homeHtml,order,render:panel};
+  App.smartHome={order,render:panel};
   App.router.register("panel",panel);
 
   // Compatibility bridge: older entry points use the shared appearance state.

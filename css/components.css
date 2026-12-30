@@ -180,13 +180,6 @@
   overflow-wrap: anywhere;
 }
 .home__title b { font-weight: 400; background: var(--title-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.home__study-context {
-  width: min(720px, 100%);
-  display: grid;
-  justify-items: center;
-  gap: 12px;
-  padding-block: 16px;
-}
 
 .composer {
   width: min(720px, 100%);
@@ -202,8 +195,6 @@
 }
 .composer:focus-within { border-color: var(--border-strong); }
 .composer.is-drop { border-color: var(--accent-text); box-shadow: 0 0 0 3px var(--accent-soft); }
-.composer__row { display: flex; align-items: flex-end; gap: 4px; min-height: 44px; }
-.composer__row > .icon-btn, .composer__options > .icon-btn, .composer__model { margin-bottom: 4px; }
 .composer__context {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   min-width: 0; padding: 5px 8px 5px 12px; border-radius: 14px;
@@ -214,32 +205,37 @@
 .composer__context small { color: var(--text-2); overflow-wrap: anywhere; }
 .composer__context .icon-btn { flex: 0 0 44px; width: 44px; height: 44px; }
 .composer-follow-up { white-space: normal; }
-.composer__input {
-  flex: 1; min-width: 0;
-  background: none; border: 0; outline: none;
-  font-size: 16px;
-  padding: 10px 6px;
-  resize: none;
-  max-height: 180px;
-  line-height: 1.45;
-  align-self: center;
+/* Kutu tek satırdır: + düğmesi, yazı alanı, gönder. Fotoğraf, ses, veri, ipucu ve model + ile alt satırda açılır. */
+#view #composer { gap: 4px; padding: 6px; border-radius: 28px !important; }
+#view #composer:focus-within { border-color: var(--accent-text); box-shadow: 0 0 0 2px var(--accent-soft); }
+#view #composer .composer__row { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: end; gap: 4px; }
+#view #composer .composer__input, #view #composer .composer__input:focus, #view #composer .composer__input:focus-visible {
+  grid-area: 1 / 2; width: 100%; min-width: 0; min-height: 44px; max-height: 180px; padding: 10px 6px;
+  border: 0; border-radius: 0; outline: none; box-shadow: none; background: transparent; font-size: 16px; line-height: 24px; resize: none;
 }
-.composer__input::placeholder { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.composer__model {
-  display: inline-flex; align-items: center; gap: 6px;
-  height: 36px; padding: 0 10px;
-  border-radius: var(--radius-pill);
-  font-size: 13.5px; font-weight: 500; white-space: nowrap;
-  color: var(--text-2);
+#view #composer .composer__input::placeholder { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#view #composer .composer__row > .icon-btn { width: 44px; height: 44px; margin: 0; border: 0; border-radius: 50% !important; }
+#view #composer .composer__options-toggle { grid-area: 1 / 1; background: transparent; color: var(--text-2); }
+#view #composer .composer__options-toggle:hover { background: var(--surface-2); color: var(--text); }
+#view #composer .composer__options-toggle .ico { width: 21px; height: 21px; transition: transform .18s var(--ease); }
+#view #composer .composer__options-toggle[aria-expanded="true"] .ico { transform: rotate(45deg); }
+#view #composer .composer__send { grid-area: 1 / 3; background: var(--accent); color: var(--on-accent, #fff); }
+#view #composer .composer__send:hover { background: var(--accent-hover); }
+#view #composer .composer__send:disabled { background: transparent; color: var(--muted); opacity: 1; }
+#view #composer .composer__send .ico { width: 20px; height: 20px; }
+#view #composer .composer__stop, #view #composer .composer__stop:hover { background: var(--text); color: var(--bg); }
+#view #composer .composer__stop .ico { width: 15px; height: 15px; }
+#view #composer .composer__options { grid-area: 2 / 1 / 3 / -1; display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 4px 4px; }
+#view #composer .composer__options-toggle[aria-expanded="false"] + .composer__options { display: none; }
+#view #composer .composer__options > button {
+  display: inline-flex; align-items: center; gap: 7px; width: auto; height: auto; min-height: 44px; margin: 0; padding: 0 14px;
+  border: 1px solid var(--border-strong) !important; border-radius: 22px !important; background: transparent; color: var(--text); font: 600 14px/1.25 var(--font); white-space: nowrap;
 }
-.composer__model:hover { background: var(--surface-2); color: var(--text); }
-.composer__model .ico { width: 15px; height: 15px; color: var(--muted); }
-.composer__toggle[aria-pressed="true"] { color: var(--accent-text); background: var(--accent-soft); }
-.composer__send { background: var(--accent); color: var(--on-accent, #fff); }
-.composer__send:hover { background: var(--accent-hover); color: var(--on-accent, #fff); }
-.composer__stop { background: var(--text); color: var(--bg); }
-.composer__stop:hover { background: var(--text-2); color: var(--bg); }
-.composer__stop .ico { width: 15px; height: 15px; }
+#view #composer .composer__options > button:hover { background: var(--surface-2); }
+#view #composer .composer__options > button[aria-pressed="true"] { border-color: var(--accent-text) !important; background: var(--accent-soft); color: var(--accent-text); }
+#view #composer .composer__options .ico { width: 17px; height: 17px; flex: none; }
+@media (max-width: 480px) { #view #composer .composer__options > button { gap: 5px; padding: 0 10px; font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { #view #composer .composer__options-toggle .ico { transition: none; } }
 .composer__preview {
   display: flex; align-items: center; gap: 10px;
   padding: 6px 6px 2px;
@@ -616,8 +612,6 @@ button.block:hover { border-color: color-mix(in srgb, var(--c) 55%, transparent)
   .msg--user .msg__bubble { max-width: 90%; }
 }
 @media (max-width: 480px) {
-  .composer__model-name { display: none; }
-  .composer__model { padding: 0 8px; }
 }
 .modal code { font-family: var(--mono); font-size: 13px; background: var(--surface-3); padding: 1px 5px; border-radius: 5px; }
 
@@ -778,10 +772,6 @@ button.opt:disabled { cursor: default; }
 @media (max-width: 600px) { .focus-chip span { max-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
 
 /* Hedefler */
-.yks-count { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; min-height: 40px; padding: 6px 14px; border-radius: var(--radius-pill); background: var(--surface); border: 1px solid var(--border); color: var(--text-2); font-size: 14px; text-decoration: none; overflow-wrap: anywhere; -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
-.yks-count .ico { width: 16px; height: 16px; flex: none; color: var(--accent-text); }
-.yks-count small { color: var(--muted); font-size: 12px; }
-.yks-count:hover { border-color: var(--border-strong); color: var(--text); }
 .goal-card { padding: 18px; margin-bottom: 14px; }
 .goal-card__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
 .goal-card .card__title .ico { width: 17px; height: 17px; vertical-align: -3px; margin-right: 6px; color: var(--accent-text); }
@@ -960,7 +950,6 @@ nav.crumbs > a .ico { flex: none; margin-top: 1px; }
 .err-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 
 /* ---------------- Sokratik mod ---------------- */
-.composer__soc[aria-pressed="true"] { color: #f2b33d; background: rgba(242, 179, 61, .16); }
 .soc-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding: 8px 10px; border-radius: 12px; background: rgba(242, 179, 61, .08); border: 1px dashed rgba(242, 179, 61, .35); }
 .soc-actions > .ico { color: #f2b33d; width: 16px; height: 16px; }
 .soc-actions .hint { margin-right: auto; }
@@ -1320,14 +1309,6 @@ a.about-feat:hover { background: var(--surface-hover); }
   .lesson-dock__btn.is-off { visibility: hidden; }
   .lesson-nav { display: none; }
 }
-/* Keep writing separate from optional assistant controls. */
-.composer .composer__row { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
-.composer .composer__input { flex:1 0 100%; order:-1; width:100%; min-height:64px; padding:12px 10px; border-bottom:1px solid var(--border); border-radius:0; }
-.composer .composer__model { margin-left:auto; max-width:60%; overflow:hidden; }
-.composer .composer__model-name { overflow:hidden; text-overflow:ellipsis; }
-.composer .composer__model .ico { flex:none; }
-.composer .composer__row > button { min-height:44px; }
-@media(max-width:480px) { .composer .composer__model { max-width:36%; } }
 
 /* Sınıfa katılma */
 .cl-steps { margin: 8px 0 16px; padding-inline-start: 22px; display: grid; gap: 6px; color: var(--text-2); }

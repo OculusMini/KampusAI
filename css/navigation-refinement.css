@@ -1,11 +1,4 @@
 /* 1.70: a single rounded focus surface and a usable desktop icon rail. */
-#view #composer .composer__input, #view #composer .composer__input:focus,
-#view #composer .composer__input:focus-visible {
-  outline: none; box-shadow: none; border: 0; background: transparent;
-  border-radius: 18px; padding: 12px 14px; min-height: 64px;
-}
-#view #composer:focus-within {border-color:var(--accent-text);box-shadow:0 0 0 2px var(--accent-soft);}
-#view #composer .composer__row {gap:6px;}
 .ais-primary {display:grid;gap:12px;padding:14px;border:1px solid var(--border-strong);border-radius:18px;background:var(--surface);}
 .ais-primary .ais-h {margin:0 0 10px;font-size:1rem;}
 .ais-primary .ais-status {padding:6px 10px;background:var(--surface-solid);}

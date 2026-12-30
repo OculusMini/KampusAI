@@ -1,3 +1,11 @@
+# 1.99.10
+
+30 Aralık 2026'da GitHub'da Windows ve Android için yayınlandı.
+
+- Ana ekran sadeleşti: mesaj kutusu, tek bir başlama düğmesi ve favorilerin var. "Favori ekle" ile istediğin sayfayı ana ekrana koyar, yeniden dokununca çıkarırsın. Çalışma hedefi ve kısayollar Ana Panelim sayfasında, YKS sayacı ve günün notu Bugün sayfasında, internetsiz kullanılabilenler yapay zekâ ayarlarındadır. Kayıtlı hedef ve kısayollar korunur.
+- Yapay zekâ mesaj kutusu tek satır oldu: fotoğraf, ses, veriler, ipucu ve model "+" düğmesinin altında açılır.
+- Alt sayfalar artık yan menünün içinde açılır: sayfaların üstündeki sekme satırı kalktı.
+
 # 1.99.9
 
 30 Aralık 2026'da GitHub'da Windows ve Android için yayınlandı.

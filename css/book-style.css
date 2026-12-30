@@ -97,7 +97,6 @@
 :root[data-ui-style="book"]:not([data-a11y-contrast]) :is(.btn.btn--primary .ico, .tabbar__fab-btn .ico) { color:inherit !important; }
 :root[data-ui-style="book"]:not([data-a11y-contrast]) .btn[aria-pressed="true"] { background:var(--text) !important; color:var(--bg) !important; border-color:var(--text) !important; }
 :root[data-ui-style="book"]:not([data-a11y-contrast]) :is(.progress, .progress i) { border-radius:99px !important; }
-:root[data-ui-style="book"]:not([data-a11y-contrast]) :is(.composer__row .icon-btn, .composer__options .icon-btn, .composer__model) { background:none !important; border:0 !important; border-radius:var(--radius-sm) !important; box-shadow:none !important; }
 :root[data-ui-style="book"]:not([data-a11y-contrast]) .guided-card { background:var(--accent) !important; border:0 !important; color:var(--on-accent) !important; }
 :root[data-ui-style="book"]:not([data-a11y-contrast]) :is(.guided-card h2, .guided-card p) { color:var(--on-accent) !important; }
 :root[data-ui-style="book"]:not([data-a11y-contrast]) .guided-card h2 { font-weight:700 !important; font-size:26px !important; }
@@ -128,9 +127,9 @@
 /* ---- Kendi köşe değerini taşıyan parçalar da aynı köşe ölçüsünü kullanır ---- */
 :root[data-ui-style="book"]:not([data-a11y-contrast]) :is(.icon-btn, .input, .select, .textarea, .tab, .chip, .mp-seg__b, .tc-tab, .vd-tab, .rq-chip, .zc-type, .map-chip, .focus-preset, .listen-btn, .yks-count, .a11y-skip,
   .badge, .du-badge, .zc-tag, .root-chip, .lesson-dock__btn, .tabbar__item, .tabbar__fab-btn, .hub-tile__ico, .hub-sec__icon, .about-sec__icon, .goal-card__icon, .v159-widget__icon, .empty__icon,
-  .science-virtual-cta, .game-card__go, .composer__input, .nav-filter input, .workspace-mode select) { border-radius: var(--radius-sm) !important; }
+  .science-virtual-cta, .game-card__go, .nav-filter input, .workspace-mode select) { border-radius: var(--radius-sm) !important; }
 :root[data-ui-style="book"]:not([data-a11y-contrast]) :is(.tabs, .mp-seg, .mp-modes, .tc-tabs, .seg, .composer, .lesson, .lesson-dock, .panel, .block, .score-tile, .goal-chip, .hub-sec__toggle, .practice-hub__mode, .side-section__toggle, .zc-ev, .zc-dossier-section,
-  .science-virtual, .science-virtual-art, .v159-manage__item, .v159-home, .ld-fig, .ai-notice, .appearance-preset, .appearance-palette, .appearance-tabs button, .appearance-swatch, .appearance-preview__tag, .atmosphere-option, #daily182 li) { border-radius: var(--radius) !important; }
+  .science-virtual, .science-virtual-art, .v159-manage__item, .ld-fig, .ai-notice, .appearance-preset, .appearance-palette, .appearance-tabs button, .appearance-swatch, .appearance-preview__tag, .atmosphere-option, #daily182 li) { border-radius: var(--radius) !important; }
 :root[data-ui-style="book"]:not([data-a11y-contrast]) .v159-widget { background-image: none !important; }
 
 /* ---- Etiketler tümü büyük harf değil ---- */
@@ -199,7 +198,24 @@
 #app #sidebar .nav-filter .input { border-radius: 22px !important; }
 #app #sidebar .nav.is-filtering .nav-group__head { display: none; }
 #app #sidebar .nav.is-filtering .nav-group__body { padding: 0; }
+#app #sidebar .nav__more { display: flex; flex: none; margin-left: auto; }
+#app #sidebar .nav__item[aria-expanded] { gap: 10px; padding-right: 10px; }
+#app #sidebar .nav__item[aria-expanded] .sidebar__label { letter-spacing: -.01em; }
+#app #sidebar .nav__more .ico { width: 16px; height: 16px; color: var(--text-2) !important; transform: rotate(-90deg); transition: transform .18s var(--ease); }
+#app #sidebar [aria-expanded="true"] > .nav__more .ico { transform: none; }
+/* Alt sayfalar: sayfanın simgesinin altından inen kavisli çizginin içinde */
+#app #sidebar .nav-sub { margin: 2px 0 8px 25px; padding-left: 9px; border-left: 2px solid var(--border-strong); border-radius: 12px 0 0 12px; }
+#app #sidebar .nav__item--sub { padding-inline: 13px; }
+/* Listesi açıkken sarı işaret alt sayfadadır; ana satır yalnız kalın yazılır */
+#app #sidebar .nav:not(.is-filtering) .nav__item.is-active[aria-expanded="true"] { background: none !important; color: var(--text) !important; }
+#app #sidebar .nav:not(.is-filtering) .nav__item.is-active[aria-expanded="true"]:hover { background: var(--surface-3) !important; }
+#app #sidebar .nav:not(.is-filtering) .nav__item.is-active[aria-expanded="true"] > .ico, #app #sidebar .nav:not(.is-filtering) .nav__item.is-active[aria-expanded="true"] > [data-icon] .ico { color: var(--k) !important; }
+#app #sidebar .nav__item.is-active[aria-expanded="true"] > .nav__more .ico { color: var(--text-2) !important; }
+#app #sidebar .nav__item.is-active[aria-expanded="false"] > .nav__more .ico { color: var(--on-accent) !important; }
+#app #sidebar .nav.is-filtering .nav__more { display: none; }
+#app #sidebar .nav.is-filtering .nav-sub { margin: 0; padding: 0; border: 0; }
 #app #sidebar .nav.is-filtering .nav__item--sub { padding-left: 47px; }
+@media (prefers-reduced-motion: reduce) { #app #sidebar .nav__more .ico { transition: none; } }
 #app #sidebar .side-section { padding-top: 10px; border-top: 1px solid var(--border); }
 @media (min-width: 861px) {
   #app:not(.is-collapsed) #sidebar { width: 272px; }

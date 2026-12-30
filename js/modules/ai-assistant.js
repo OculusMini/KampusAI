@@ -212,7 +212,8 @@
   function composerHtml(placeholder) {
     const busyHere = live.controller && mounted && live.chatId === mounted.chatId;
     const selected = !!(followUpDraft && followUpDraft.chatId === mounted?.chatId);
-    const label = (tr, en, de) => '<span class="composer__mobile-label">' + esc(App.i18n.pick(tr, en, de)) + "</span>";
+    const optionsLabel = followT("Fotoğraf, ses ve diğer seçenekler", "Photo, voice and other options", "Foto, Sprache und weitere Optionen");
+    const label = (tr, en, de) => '<span class="composer__label">' + esc(App.i18n.pick(tr, en, de)) + "</span>";
     return (
       '<form class="composer" id="composer" autocomplete="off">' +
         '<div class="composer__context"' + (selected ? "" : " hidden") + '><span role="status"><strong>' + esc(followT("Seçili çözüm", "Selected solution", "Gewählte Lösung")) + '</strong><small>' + esc(followT("Soru ve yanıt metni kullanılır; fotoğraf gönderilmez.", "Uses the question and answer text, not the photo.", "Frage und Antwort werden als Text verwendet, ohne das Foto.")) + '</small></span><button type="button" class="icon-btn" data-act="clear-follow-up" aria-label="' + esc(followT("Çözüm bağlamını kaldır", "Clear solution context", "Lösungskontext entfernen")) + '">' + App.icon("close") + '</button></div>' +
@@ -220,17 +221,17 @@
           (draft.image ? previewInner() : "") +
         "</div>" +
         '<div class="composer__row">' +
-          '<textarea class="composer__input" id="composerInput" rows="1" placeholder="' + esc(selected ? followHint() : placeholder) + '" data-placeholder="' + esc(placeholder) + '" aria-label="' + esc(t("ai.inputLabel")) + '">' + esc(draft.text) + "</textarea>" +
-          '<button class="icon-btn composer__options-toggle" type="button" data-act="options" aria-expanded="false" aria-controls="composerOptions">' +
-            App.icon("settings") + '<span>' + esc(followT("Araçlar", "Tools", "Werkzeuge")) + '</span>' + App.icon("chevronD") + '</button>' +
+          // Ek seçenekler + düğmesinin altındadır; kutuda yalnız yazı alanı ve gönder düğmesi durur
+          '<button class="icon-btn composer__options-toggle" type="button" data-act="options" aria-expanded="false" aria-controls="composerOptions" title="' + esc(optionsLabel) + '" aria-label="' + esc(optionsLabel) + '">' + App.icon("plus") + "</button>" +
           '<div class="composer__options" id="composerOptions">' +
           '<button class="icon-btn icon-btn--sm" type="button" data-act="attach" title="' + esc(t("ai.attach")) + '">' + App.icon("image") + label("Fotoğraf", "Photo", "Foto") + "</button>" +
           '<button class="icon-btn icon-btn--sm composer__voice" type="button" data-act="voice" title="' + esc(App.i18n.pick("Sesli öğretmen", "Voice teacher", "Sprachlehrer")) + '">' + App.icon("mic") + label("Sesli", "Voice", "Sprache") + "</button>" +
           '<button class="icon-btn icon-btn--sm composer__toggle" type="button" data-act="data" aria-pressed="' + useData + '" title="' + esc(useData ? t("ai.dataOn") : t("ai.dataOff")) + '">' + App.icon("database") + label("Veriler", "Data", "Daten") + "</button>" +
           '<button class="icon-btn icon-btn--sm composer__toggle composer__soc" type="button" data-act="socratic" aria-pressed="' + socratic + '" title="' + esc(socratic ? t("soc.on") : t("soc.off")) + '">' + App.icon("compass") + label("İpucu", "Hints", "Tipps") + "</button>" +
-          '</div>' +
           '<button class="composer__model" type="button" data-act="model" data-ai-pill aria-label="' + esc(modelLabel()) + '" title="' + esc(statusText()) + '">' +
-            '<span class="dot dot--' + dotClass() + '" data-ai-dot></span><span class="composer__model-name" data-ai-model>' + esc(modelText()) + "</span>" + App.icon("chevronD") + label("Model", "Model", "Modell") + "</button>" +
+            '<span class="dot dot--' + dotClass() + '" data-ai-dot></span><span class="composer__label" data-ai-model>' + esc(modelText()) + "</span></button>" +
+          '</div>' +
+          '<textarea class="composer__input" id="composerInput" rows="1" placeholder="' + esc(selected ? followHint() : placeholder) + '" data-placeholder="' + esc(placeholder) + '" aria-label="' + esc(t("ai.inputLabel")) + '">' + esc(draft.text) + "</textarea>" +
           (busyHere
             ? '<button class="icon-btn icon-btn--sm composer__send composer__stop" type="button" data-act="stop" title="' + esc(t("ai.stop")) + '">' + App.icon("stop") + "</button>"
             : '<button class="icon-btn icon-btn--sm composer__send" type="submit" title="' + esc(t("ai.send")) + '"' + (draft.text.trim() || draft.image ? "" : " disabled") + ">" + App.icon("send") + "</button>") +
@@ -249,20 +250,14 @@
   function heroHtml() {
     const name = App.prefs.get("userName", "");
     const first = name ? name.trim().split(/\s+/)[0] : "";
-    const countdown = App.goals ? App.goals.countdownHtml() : "";
-    const dailyNote = App.motivation ? '<p class="home-note">' + App.icon("quote") +
-      "<span>" + esc(App.motivation.today().text) + "</span></p>" : "";
     return (
       '<div class="home">' +
         '<div class="home__brand" aria-hidden="true">' + App.icon("logo") + "</div>" +
         '<h1 class="home__title">' + (first ? "<b>" + esc(t("ai.hello", { name: first })) + "</b><br>" : "") + esc(t("ai.headline")) + "</h1>" +
-        (App.goalHome && !App.goalHome.current() ? '<p class="home__lead">' + esc(App.i18n.pick("Soru sor, konu çalış, test çöz. YKS ve okul derslerin tek yerde.", "Ask, study, take quizzes. YKS and school lessons in one place.", "Fragen, lernen, Tests machen. YKS und Schulfächer an einem Ort.")) + "</p>" : "") +
         composerHtml(t("ai.placeholder")) +
         contextHtml() +
         '<p class="ai-notice" id="aiNotice" hidden></p>' +
-        capabilityHtml() +
-        (App.smartHome ? App.smartHome.html() : "") +
-        (countdown || dailyNote ? '<div class="home__study-context">' + countdown + dailyNote + "</div>" : "") +
+        (App.goalHome ? App.goalHome.startHtml() + App.goalHome.favoritesHtml() : "") +
       "</div>"
     );
   }

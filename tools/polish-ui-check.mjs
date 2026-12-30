@@ -150,19 +150,12 @@ try {
     await page.waitForTimeout(500);
     for (const width of [320, 390]) {
       await page.setViewportSize({ width, height: 844 });
-      const capability = await page.evaluate(() => {
-        const card = document.querySelector("[data-ai-capability]");
-        const rect = selector => {
-          const element = card?.querySelector(selector);
-          if (!element) return null;
-          const box = element.getBoundingClientRect();
-          return { top: box.top, bottom: box.bottom };
-        };
-        return { open: card?.open, strip: rect("summary"), input: document.querySelector("#composerInput").getBoundingClientRect().bottom };
-      });
-      assert.ok(capability.strip && !capability.open, "AI capability is a closed one-line strip on phone");
-      assert.ok(capability.strip.bottom - capability.strip.top <= 60, "strip stays compact");
-      assert.ok(capability.input < 844 / 2, "message box stays above the fold");
+      const home = await page.evaluate(() => ({
+        input: document.querySelector("#composerInput").getBoundingClientRect().bottom,
+        start: document.querySelector(".home__start").getBoundingClientRect().bottom,
+      }));
+      assert.ok(home.input < 844 / 2, "message box stays above the fold");
+      assert.ok(home.start < 844 * 0.7, "the single action needs no scrolling");
     }
     await page.setViewportSize({ width: 390, height: 844 });
     await page.waitForTimeout(300);

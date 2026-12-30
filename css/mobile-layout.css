@@ -1,7 +1,5 @@
 .hub-sec__toggle,
 .hub-mobile-reset,
-.composer__mobile-label,
-.composer__options-toggle,
 .mobile-controls-icon,
 .mobile-quick-a11y,
 .mobile-link-arrow,
@@ -9,8 +7,6 @@
   display: none;
 }
 
-.composer__options { display: contents; }
-.composer__send:disabled { display: none; }
 
 @media (max-width: 860px) {
   :root {
@@ -220,106 +216,12 @@
     font-weight: 700;
     line-height: 1.15;
   }
-  #view .home__study-context { padding-block: 12px 5px; }
-  #view .home .home-note { display: none; }
-  #view .home .goal-card__open { min-height: 44px; }
 
-  #view #composer {
-    max-width: min(100%, 630px);
-    padding: 9px;
-    border: 1px solid var(--phone-edge);
-    border-radius: 22px;
-    background-color: var(--phone-surface);
-    background-image: var(--phone-rim);
-  }
-  #view #composer:focus-within { border-color: var(--accent-text); }
-
-  #view #composer .composer__row {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 6px;
-    align-items: stretch;
-  }
-  #view #composer .composer__input {
-    grid-area: 1 / 1 / 2 / -1;
-    width: 100%;
-    min-width: 0;
-    min-height: 60px;
-    padding: 12px 57px 12px 12px;
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    background: var(--bg);
-    font-size: 1rem;
-    line-height: 1.5;
-  }
-
-  #view #composer .composer__input::placeholder { color: var(--muted); }
-  #view #composer .composer__send {
-    grid-area: 1 / 2 / 2 / 3;
-    z-index: 1;
-    justify-self: end;
-    align-self: end;
-    display: inline-grid;
-    width: 44px;
-    height: 44px;
-    margin: 0 8px 8px 0;
-    border-radius: 11px;
-  }
-  #view #composer .composer__send:disabled { display: inline-grid; background: var(--phone-control); color: var(--muted); }
-
-  #view #composer :is(.composer__options-toggle, .composer__options > button, .composer__model) {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    width: 100%;
-    min-width: 0;
-    max-width: none;
-    height: auto;
-    min-height: 44px;
-    margin: 0;
-    padding: 5px;
-    border: 1px solid var(--phone-edge);
-    border-radius: 11px;
-    background: var(--phone-control);
-    color: var(--text);
-    white-space: normal;
-  }
-  #view #composer :is(.composer__options-toggle[aria-expanded="true"], .composer__options > button[aria-pressed="true"]) {
-    border-color: var(--accent-text);
-    background: var(--accent-soft);
-    color: var(--accent-text);
-  }
-  #view #composer .composer__options-toggle { grid-area: 2 / 1; padding-inline: 10px; font: 650 .75rem/1.25 var(--font); }
-  #view #composer .composer__options-toggle .ico:last-child { width: 12px; height: 12px; }
-  #view #composer .composer__options-toggle[aria-expanded="true"] .ico:last-child { transform: rotate(180deg); }
-  #view #composer .composer__mobile-label { display: inline; font: 650 .75rem/1.25 var(--font); overflow-wrap: anywhere; }
-  #view #composer .composer__row > button .ico, #view #composer .composer__options .ico { width: 16px; height: 16px; flex: none; }
-  #view #composer .composer__send .ico { width: 20px; height: 20px; }
-  #view #composer .composer__options {
-    grid-area: 3 / 1 / 4 / -1;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-    margin-top: 2px;
-    padding-top: 8px;
-    border-top: 1px solid var(--border);
-  }
-  #view #composer .composer__options-toggle[aria-expanded="false"] + .composer__options { display: none; }
-  #view #composer .composer__model { grid-area: 2 / 2; justify-content: flex-end; padding-inline: 10px; white-space: nowrap; }
-  #view #composer .composer__model .composer__mobile-label { display: none; }
-  #view #composer .composer__model-name { display: block; white-space: nowrap; min-width: 0; max-width: 16ch; overflow: hidden; text-overflow: ellipsis; color: var(--text-2); }
-  #view #composer .composer__model > .ico, #view #composer .composer__model > .dot { flex-shrink: 0; }
+  #view #composer { max-width: min(100%, 630px); }
   #view .composer-follow-up { min-height: 44px; }
 
   #view .chat__bottom { padding: 6px var(--phone-gutter) 8px; }
   #view .msg__body { max-width: 100%; min-width: 0; }
-
-  #view .v159-home {
-    padding: 0;
-    border: 0;
-    background: transparent;
-  }
 
   #view .v159-widget {
     grid-template-columns: auto minmax(0, 1fr);
@@ -541,11 +443,6 @@
   }
 }
 
-@media (max-width: 360px) {
-  #view #composer .composer__options-toggle .ico:last-child { display: none; }
-  #view #composer .composer__model-name { max-width: 13ch; }
-}
-
 /* Keep mobile controls, headings and cards readable instead of compressing them together. */
 @media (max-width: 600px) {
   .topbar { min-height: 56px; gap: 6px; padding-inline: 8px; }
@@ -617,8 +514,8 @@
   .map-chips .map-chip { min-width: 44px; justify-content: center; }
   .mh-all { gap: 0 16px; }
   .mh-all a, .sl-links a { min-height: 48px; }
-  .fm-link, .v159-home__head a, .crumbs a, .teacher-mode__remember, .context-note > summary, .settings-danger > summary, #sidebar .brand { min-height: 44px !important; }
-  .fm-link, .crumbs a, .v159-home__head a { display: inline-flex; align-items: center; }
+  .fm-link, .crumbs a, .teacher-mode__remember, .context-note > summary, .settings-danger > summary, #sidebar .brand { min-height: 44px !important; }
+  .fm-link, .crumbs a { display: inline-flex; align-items: center; }
   .card > .check-row { margin-top: 8px; }
   .settings-options { gap: 8px; }
 }

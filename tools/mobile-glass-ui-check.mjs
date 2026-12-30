@@ -20,7 +20,7 @@ try {
   assert.equal(await page.locator("#tabbar a").count(), 5);
   assert.match(await page.locator("#tabbar a").nth(2).innerText(), /Yapay Zekâ/);
   assert.equal(await page.locator("#a11yBtn").isVisible(), false);
-  for (const selector of ["#menuBtn", "#searchBtn", "#quickBtn", '.composer [data-act="model"]',
+  for (const selector of ["#menuBtn", "#searchBtn", "#quickBtn", 
     ".composer__options-toggle", ".composer__send"]) await tapTarget(selector);
   // Paketteki yazı tipi varsayılan görünümde istenince yüklenir; Türkçe harfleri taşımalıdır.
   assert.ok(await page.evaluate(async () => (await document.fonts.load('16px "Plus Jakarta Sans"', "Öğrenme")).length > 0));
@@ -29,7 +29,7 @@ try {
   assert.equal(await page.locator("#composerOptions").isVisible(), false);
   await page.locator(".composer__options-toggle").click();
   assert.equal(await page.locator(".composer__options-toggle").getAttribute("aria-expanded"), "true");
-  for (const action of ["attach", "voice", "data", "socratic"]) await tapTarget('#composerOptions [data-act="' + action + '"]');
+  for (const action of ["attach", "voice", "data", "socratic", "model"]) await tapTarget('#composerOptions [data-act="' + action + '"]');
   const data = page.locator('#composerOptions [data-act="data"]');
   const pressed = await data.getAttribute("aria-pressed");
   await data.click();
@@ -94,7 +94,7 @@ try {
         if (!route) {
           await page.locator(".composer__options-toggle").click();
           await fit();
-          for (const selector of ['[data-act="attach"] .composer__mobile-label', '[data-act="options"] span']) {
+          for (const selector of ['[data-act="attach"] .composer__label', '[data-act="model"] .composer__label']) {
             assert.equal(await page.locator("#composer " + selector).evaluate(el => {
               const label = document.createRange();
               label.selectNodeContents(el);
@@ -108,8 +108,8 @@ try {
   }
   await page.setViewportSize({ width: 1280, height: 900 });
   await navigate(page, "");
-  assert.equal(await page.locator(".composer__options-toggle").isVisible(), false);
-  assert.equal(await page.locator('#composer [data-act="model"]').isVisible(), true);
+  assert.equal(await page.locator(".composer__options-toggle").isVisible(), true);
+  assert.equal(await page.locator('#composer [data-act="model"]').isVisible(), false);
   assert.deepEqual(h.errors, []);
   console.log("Mobile Glass UI: 44px controls, chat and options, settings, drawer and seven routes in both themes at three widths passed.");
 } finally {

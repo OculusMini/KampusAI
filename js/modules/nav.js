@@ -150,15 +150,15 @@
         a.hidden = !App.workspaceNavigation.permitted(a.dataset.route || "") || (words.length > 0 && !words.every((w) => text.includes(w)));
         if (!a.hidden) count++;
       });
-      // Arama sonucu düz listedir: eşleşen alt sayfalar, bölümlerinin hemen altında aynı hizada görünür.
+      // Aramada yalnız eşleşen alt sayfalar görünür; arama yokken açık olan liste görünür.
       App.navigationLayout?.subs.forEach(({ parent, list }, id) => {
         let hits = 0;
         list.querySelectorAll("a").forEach((a) => {
-          a.hidden = !words.length || (a.dataset.subRoute === id && !parent.hidden) || !matches(subText(a), words);
+          a.hidden = !!words.length && ((a.dataset.subRoute === id && !parent.hidden) || !matches(subText(a), words));
           if (!a.hidden) hits++;
         });
-        list.hidden = !hits;
-        count += hits;
+        list.hidden = words.length ? !hits : parent.hidden || parent.getAttribute("aria-expanded") !== "true";
+        if (words.length) count += hits;
       });
       nav.querySelectorAll(".nav-group").forEach((g) => {
         g.classList.toggle("nav-filter-empty", !!words.length && !g.querySelector("a.nav__item:not([hidden])"));

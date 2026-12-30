@@ -189,8 +189,6 @@
 :root[data-ui-style="glass"]:not([data-a11y-contrast]) #composer .composer__input {
   background:transparent;border:0;box-shadow:none;outline:none;
 }
-:root[data-ui-style="glass"]:not([data-a11y-contrast]) .composer__model { background:var(--chip-bg);border:1px solid var(--glass-edge); }
-:root[data-ui-style="glass"]:not([data-a11y-contrast]) .v159-home { border:0;background:transparent;padding:16px 0; }
 :root[data-ui-style="glass"]:not([data-a11y-contrast]) .v159-home__grid { gap:12px; }
 :root[data-ui-style="glass"]:not([data-a11y-contrast]) .v159-widget { padding:16px;gap:8px; }
 :root[data-ui-style="glass"]:not([data-a11y-contrast]) .v159-widget__icon { width:36px;height:36px;border:1px solid var(--glass-edge);border-radius:12px;box-shadow:var(--glass-inset); }

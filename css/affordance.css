@@ -187,12 +187,6 @@
 
 
 /* Ana ekrandaki "Benim Alanım › Düzenle" bağlantısı küçük bir düğme gibi görünür */
-:root:not([data-a11y-contrast]) .v159-home__head a {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px;
-  border: 1px solid var(--ctl-line-soft); border-radius: var(--radius-pill);
-  background: var(--ctl-fill); color: var(--text); font-weight: 600; text-decoration: none;
-}
-:root:not([data-a11y-contrast]) .v159-home__head a:hover { background: var(--ctl-fill-hover); border-color: var(--accent); }
 
 /* Kart köşesindeki yıldız / sabitleme ve sesli dinleme düğmeleri */
 :root:not([data-a11y-contrast]) :is(.fm-star, .hub-pin) {

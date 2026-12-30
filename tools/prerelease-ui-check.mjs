@@ -51,7 +51,7 @@ try {
     () => window.App && App.startup && !App.startup.active,
   );
   // İlk açılışta hiçbir pencere ya da tur kendiliğinden açılmaz; tur istenirse başlar.
-  await page.waitForSelector("[data-goal-card]");
+  await page.waitForSelector(".home__start");
   await page.waitForTimeout(1500);
   assert.equal(await page.locator(".tour, .modal").count(), 0);
   await page.evaluate(() => App.tour.start());

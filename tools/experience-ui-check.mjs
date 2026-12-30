@@ -3,24 +3,20 @@ import {uiHarness,navigate} from './ui-harness.mjs';
 const h=await uiHarness(),layouts=[];
 try{
  const {page:p}=await h.device();await p.evaluate(()=>App.startup.dismiss());await p.emulateMedia({reducedMotion:'reduce'});
- await p.evaluate(()=>App.goals.save({examDate:"2099-06-20",estimated:false,auto:false}));
  for(const width of [320,390,480,481,768,1024,1440]){
   await p.setViewportSize({width,height:800});
   await navigate(p,'');
   await p.locator('#composerInput').fill('YKS için bir soru.');
   const sizes=await p.evaluate(()=>{
    const rect=selector=>document.querySelector(selector).getBoundingClientRect();
-   const composer=rect('#composer'),countdown=rect('.yks-count'),note=rect('.home-note');
+   const composer=rect('#composer'),start=rect('.home__start');
    const row=rect('.composer__row'),send=rect('.composer__send');
-   return {afterComposer:countdown.top-composer.bottom,noteVisible:note.height>0,afterCountdown:note.top-countdown.bottom,sendInside:send.right<=row.right+1&&send.bottom<=row.bottom+1};
+   return {afterComposer:start.top-composer.bottom,actions:document.querySelectorAll('.home > :is(a, button, section, details)').length,sendInside:send.right<=row.right+1&&send.bottom<=row.bottom+1};
   });
-  assert.ok(sizes.afterComposer>=12,'Countdown must clear the composer at '+width);
-  assert.equal(sizes.noteVisible,width>860,'Daily note visibility at '+width);
-  if(sizes.noteVisible) assert.ok(sizes.afterCountdown>=8,'Daily note must clear the countdown at '+width);
+  assert.ok(sizes.afterComposer>=12,'Start button must clear the composer at '+width);
+  assert.equal(sizes.actions,2,'Home keeps the start button and favourites at '+width);
   assert.ok(sizes.sendInside,'Send button must fit at '+width);
  }
- await p.locator('.yks-count').click();
- await p.waitForURL('**/#/denemeler');
  await navigate(p,'');
  await p.locator('#composerInput').fill('');
  for(const lang of ['tr','en','de']){

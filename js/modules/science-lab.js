@@ -41,7 +41,7 @@
     return App.labs.render(host.querySelector('[data-experiment-library]'),params);
   }
   function overview(host, branch) {
-    // Katalog ve modeller sayfanın üstündeki sekmelerdedir; kart yalnız başka sayfaya gidenler içindir.
+    // Katalog ve modeller yan menüde, laboratuvarın altındadır; kart yalnız başka sayfaya gidenler içindir.
     host.innerHTML = (branch.id === 'sanal' ? featured() : '') + '<div class="lab-branch-grid">' + branch.cards.filter(([href]) => !href.startsWith('bilim-lab/')).map(([href, icon, label, desc]) =>
       '<a class="card lab-branch" href="#/' + href + '">' + App.icon(icon) + '<h2>' + esc(T(...label)) +
       '</h2><p>' + esc(T(...desc)) + '</p></a>').join('') + '</div>';
@@ -113,7 +113,7 @@
     const mode = params[0], detail = nested.get(mode);
     const branch = detail?.branch || branches.find(item => item.id === mode) || branches[0];
     view.innerHTML = '<div class="page science-lab"><header class="science-lab-head"><h1>' + esc(title()) +
-      '</h1>' + (detail ? '' : '<p>' + esc(T(...branch.label)) + '</p>') + '</header>' + (detail ? (mode === 'deneyler' && params[1] ? '<a class="btn btn--sm science-lab-back" href="#/bilim-lab/deneyler">' + App.icon('arrowLeft') +
+      '</h1>' + (params[1] ? '' : '<p>' + esc(mode === 'deneyler' ? T('Deney Kataloğu', 'Experiment Catalogue', 'Experimentkatalog') : mode === 'modeller' ? T('Hesaplamalı Modeller', 'Computational Models', 'Berechnungsmodelle') : T(...branch.label)) + '</p>') + '</header>' + (detail ? (mode === 'deneyler' && params[1] ? '<a class="btn btn--sm science-lab-back" href="#/bilim-lab/deneyler">' + App.icon('arrowLeft') +
         esc(T('Bölüme dön', 'Back to section', 'Zurück zum Bereich')) + '</a>' : '') + accuracyInfo(mode) : '') +
       '<div class="science-lab-content"></div></div>';
     const host = view.querySelector('.science-lab-content');
@@ -123,7 +123,7 @@
       case 'modeller': cleanup = models(host, params[1]); break;
       default: overview(host, branch);
     }
-    host.querySelectorAll('h1').forEach(el => { const h = document.createElement('h2'); h.className = el.className; h.textContent = el.textContent; el.replaceWith(h); });
+    host.querySelectorAll('h1').forEach(el => { if (el.textContent.trim() === title()) return el.remove(); const h = document.createElement('h2'); h.className = el.className; h.textContent = el.textContent; el.replaceWith(h); });
     const isExperiment = detail && (mode !== 'deneyler' || !!host.querySelector('#labHost') || ['ph','ekosistem'].includes(params[1]));
     let guideCleanup;
     if (isExperiment) { const panel=document.createElement('section'); panel.className='card lab-inquiry'; host.after(panel); /* önce deney, altında rehber */ const resolved = mode==='modeller' ? (Object.hasOwn(App.scienceLabModel.experiments, params[1] || '') ? params[1] : Object.keys(App.scienceLabModel.experiments)[0]) : params.slice(1).join('/'); guideCleanup=App.labInquiry.mount(panel,host,mode+'/'+resolved); }

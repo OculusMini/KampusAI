@@ -51,7 +51,7 @@ try {
   };
   for(const width of [320,374,430]){
     await page.setViewportSize({width,height:880});
-    assert.ok(await chooser.isVisible());assert.ok(await model.isVisible());
+    assert.ok(await chooser.isVisible());assert.equal(await model.isVisible(),false);
     assert.match((await model.getAttribute('aria-label')),/Model seç/);
     assert.equal(await chooser.getAttribute('aria-expanded'),'false');
     assert.ok(await input.isVisible()); assert.ok(await send.isVisible());
@@ -60,7 +60,7 @@ try {
     await chooser.focus();await page.keyboard.press('Enter');
     assert.equal(await chooser.getAttribute('aria-expanded'),'true');
     assert.deepEqual(await tools.evaluateAll(all=>all.map(b=>[b.dataset.act,Math.round(b.getBoundingClientRect().height)])),
-      [['attach',44],['voice',44],['data',44],['socratic',44]]);
+      [['attach',44],['voice',44],['data',44],['socratic',44],['model',44]]);
     await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(()=>document.activeElement.dataset.act),'attach');
     await page.keyboard.press('Escape');
@@ -68,9 +68,11 @@ try {
     assert.equal(await page.evaluate(()=>document.activeElement.dataset.act),'options');
   }
   await page.setViewportSize({width:1264,height:920});
-  assert.equal(await chooser.isVisible(),false);
+  assert.ok(await chooser.isVisible());assert.equal(await model.isVisible(),false);
+  assert.ok((await composer.boundingBox()).height<=62,'one quiet row until the options are opened');
+  await chooser.click();
   assert.equal(await tools.evaluateAll(all=>all.every(b=>b.getBoundingClientRect().width>0)),true);
-  assert.ok(await model.isVisible());
+  assert.ok(await model.isVisible());await chooser.click();
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await page.setViewportSize({width:374,height:880});
   await source.click();assert.ok(await overlay.isVisible());

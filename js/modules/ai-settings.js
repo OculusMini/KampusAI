@@ -142,7 +142,8 @@
       '<section class="ais-primary"><div><h3 class="ais-h" id="aisModeTitle">' + esc(T("Yapay zekâ nerede çalışsın?", "Where should AI run?")) + "</h3>" +
       '<p class="hint ais-simple-help">' + esc(T("Kararsızsan Otomatik’i seç. Diğer ayarlar isteğe bağlıdır.", "Choose Automatic if unsure. The other settings are optional.")) + "</p>" +
       '<div class="ais-status" id="aisStatus"><span class="dot" id="aisStatusDot" aria-hidden="true"></span><span id="aisStatusText" role="status">' + esc(T("Durum kontrol ediliyor…", "Checking…")) + "</span>" +
-        '<button class="btn btn--sm" type="button" id="aisTry">' + App.icon("refresh") + esc(T("Bağlantıyı dene", "Test connection")) + "</button></div></div>" +
+        '<button class="btn btn--sm" type="button" id="aisTry">' + App.icon("refresh") + esc(T("Bağlantıyı dene", "Test connection")) + "</button></div>" +
+        App.modules.assistant.capabilityHtml() + "</div>" +
       '<div class="ais-modes" role="radiogroup" aria-labelledby="aisModeTitle" data-seg="aiMode">' +
         modeCard("auto", "sparkle", T("Otomatik (önerilen)", "Automatic (recommended)"),
           T("Önce tercih ettiğin bağlantıyı kullanır.", "Tries your preferred connection first.")) +
