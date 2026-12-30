@@ -1,30 +1,30 @@
 {
   "app": "kampusai",
-  "version": "1.99.7",
+  "version": "1.99.8",
   "date": "2026-12-30",
   "notes": [
-    "İlk açılışta art arda pencere ve zorunlu tur yok",
-    "Bugün sayfası ne çalışılacağını, süresini ve ilk adımı gösterir",
-    "Her sayfanın adı menüde, üst çubukta ve başlıkta aynıdır",
-    "Test hazırlarken soru sayısı her yerde aynıdır, önizlemede formüller düzgün görünür, vazgeçmek hata sayılmaz"
+    "Yan menü yenilendi",
+    "Üst menüdeki Yapay Zekâ her sayfada belirgin durur",
+    "Konu anlatımlarında Ön koşullar kutusu en başa alındı ve küçültüldü",
+    "Deneme Simülasyonu, Deneme Turlama Koçu ve Takıldığım Adımı Bul kaldırıldı"
   ],
   "files": [
     {
       "platform": "windows",
       "name": "KampusAI.exe",
-      "bytes": 139104165,
-      "sha256": "bf2f47045aa89462ebd17252cf3de545a1b241d9df3656a9391722b88be37c19"
+      "bytes": 139083192,
+      "sha256": "06bec5219d1c05fd40156994d340ce7cafc4bdb1f917bdb21afc4d3abd41cc62"
     },
     {
       "platform": "android",
       "name": "KampusAI.apk",
-      "bytes": 41371925,
-      "sha256": "9df402d3021e41540be58b6f94d44bf686589e02be5221a1a77d51a2de372e02"
+      "bytes": 41339086,
+      "sha256": "e947f9e880a645740bebe6c030054dd075e4b5041ddb56d7e6343e1a8d7cf009"
     }
   ],
   "downloads": {
-    "windows": "https://github.com/OculusMini/KampusAI/releases/download/v1.99.7/KampusAI.exe",
-    "android": "https://github.com/OculusMini/KampusAI/releases/download/v1.99.7/KampusAI.apk",
+    "windows": "https://github.com/OculusMini/KampusAI/releases/download/v1.99.8/KampusAI.exe",
+    "android": "https://github.com/OculusMini/KampusAI/releases/download/v1.99.8/KampusAI.apk",
     "linux": "https://github.com/OculusMini/KampusAI/releases/tag/v1.99.6"
   },
   "page": "https://github.com/OculusMini/KampusAI/releases/latest"
