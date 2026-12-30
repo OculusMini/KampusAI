@@ -50,7 +50,7 @@
 .game-end { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 26px 18px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); text-align: center; }
 .game-end > .ico { width: 42px; height: 42px; color: var(--warn); }
 .game-end h2 { margin: 0; }
-.game-end__score { font-size: 46px; font-weight: 800; line-height: 1; color: var(--subj, var(--accent-text)); font-variant-numeric: tabular-nums; }
+.game-end__score { font-size: 46px; font-weight: 700; line-height: 1; color: var(--subj, var(--accent-text)); font-variant-numeric: tabular-nums; }
 .game-end__acts { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
 .game-review { width: 100%; text-align: left; margin-top: 8px; }
 .game-review h3 { font-size: 14px; margin: 0 0 8px; }

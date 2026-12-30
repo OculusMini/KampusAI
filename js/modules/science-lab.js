@@ -125,7 +125,7 @@
     host.querySelectorAll('h1').forEach(el => { const h = document.createElement('h2'); h.className = el.className; h.textContent = el.textContent; el.replaceWith(h); });
     const isExperiment = detail && (mode !== 'deneyler' || !!host.querySelector('#labHost') || ['ph','ekosistem'].includes(params[1]));
     let guideCleanup;
-    if (isExperiment) { const panel=document.createElement('section'); panel.className='card lab-inquiry'; host.before(panel); const resolved = mode==='modeller' ? (Object.hasOwn(App.scienceLabModel.experiments, params[1] || '') ? params[1] : Object.keys(App.scienceLabModel.experiments)[0]) : params.slice(1).join('/'); guideCleanup=App.labInquiry.mount(panel,host,mode+'/'+resolved); }
+    if (isExperiment) { const panel=document.createElement('section'); panel.className='card lab-inquiry'; if (matchMedia('(max-width: 860px)').matches) host.after(panel); else host.before(panel); /* telefonda önce deney, altında rehber */ const resolved = mode==='modeller' ? (Object.hasOwn(App.scienceLabModel.experiments, params[1] || '') ? params[1] : Object.keys(App.scienceLabModel.experiments)[0]) : params.slice(1).join('/'); guideCleanup=App.labInquiry.mount(panel,host,mode+'/'+resolved); }
     App.setTitle(title()); App.hydrateIcons(view);
     return () => { if (guideCleanup) guideCleanup(); if (typeof cleanup === 'function') cleanup(); };
   }

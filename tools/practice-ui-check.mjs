@@ -33,18 +33,26 @@ try {
   await page.setViewportSize({width:390,height:844});await page.evaluate(()=>{App.i18n.setLang('tr');App.theme.set('dark');});
   await page.setViewportSize({width:1440,height:1000});await go('rehber');await page.screenshot({path:path.join(h.qa,'guide-desktop.png'),fullPage:true});
   // All tour steps: navigation, real targets/fallbacks, keyboard, sections, escape.
-  await page.evaluate(()=>App.tour.start(0)); const total=await page.evaluate(()=>App.tour.steps.length);assert.ok(total>=40);
-  for(let i=0;i<total;i++) {
-    try { await page.waitForFunction((i)=>App.tour.current()===i&&document.querySelector('.tour__card:not(.is-moving)'),i,{timeout:12000}); }
-    catch(e) { throw new Error('Tour step '+i+' did not settle: '+JSON.stringify(await page.evaluate(()=>({step:App.tour.current(),route:location.hash,active:App.tour.isActive(),card:document.querySelector('.tour__card')?.className}))),{cause:e}); }
-    const text=await page.locator('.tour__body').innerText();assert.ok(text.trim().length>25&&!/tour\.\w+\.(title|text)/.test(text));report.tour.push({i,text:text.slice(0,90)});
-    if(i<total-1) {
+  // Varsayılan tanıtım kısadır; bölümler tek tek seçildiğinde bütün adımlar gezilir.
+  const total=await page.evaluate(()=>App.tour.steps.length);assert.ok(total>=40);
+  const visited=new Set();
+  await page.evaluate(()=>App.tour.start());
+  for(const section of ['',...await page.evaluate(()=>App.tour.sections.map(s=>String(s.step)))]) {
+    await page.waitForSelector('.tour__card:not(.is-moving)');
+    if(section) await page.locator('#tourSection').selectOption(section);
+    for(let n=0;;n++) {
+      let i;
+      try {
+        await page.waitForFunction(([s,n])=>document.querySelector('#tourSection')?.value===s&&document.querySelector('.tour__card:not(.is-moving)')&&document.querySelector('.tour__count').textContent.trim().startsWith(n+1+' '),[section,n],{timeout:12000});
+      } catch(e) { throw new Error('Tour section '+section+' step '+n+' did not settle: '+await page.locator('.tour__count').innerText(),{cause:e}); }
+      i=await page.evaluate(()=>App.tour.current());visited.add(i);
+      const text=await page.locator('.tour__body').innerText();assert.ok(text.trim().length>25&&!/tour\.\w+\.(title|text)/.test(text));report.tour.push({i,text:text.slice(0,90)});
+      if(i===total-1) { if(!section) assert.ok(n<10,'short tour stays short'); break; }
       await page.waitForFunction(()=>{const b=document.querySelector('[data-tour="next"]');if(!b)return false;const r=b.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth;});
-      const next=page.locator('[data-tour="next"]'), box=await next.boundingBox();
-      assert.ok(box&&box.y>=0&&box.y+box.height<=1000,'tour next action stays in the viewport at step '+i+': '+JSON.stringify(box));
-      await next.click();
+      await page.locator('[data-tour="next"]').click();
     }
   }
+  assert.equal(visited.size,total,'every step is reachable');
   await page.keyboard.press('Escape');await page.waitForFunction(()=>!App.tour.isActive());
   console.log('Tour: all '+total+' steps opened with complete copy.');
   for(const size of [{width:320,height:568},{width:390,height:844},{width:768,height:600},{width:1440,height:900}]) {

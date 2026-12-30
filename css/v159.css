@@ -10,11 +10,11 @@
 #sidebar .sidebar-profile:focus-visible { outline:3px solid var(--accent-text); outline-offset:2px; }
 .sidebar-profile__avatar {
   width:42px;height:42px;flex:none;border-radius:14px;display:grid;place-items:center;
-  background:linear-gradient(140deg,#7563d9,#5b87d6);font-size:15px;font-weight:750;
+  background:linear-gradient(140deg,#7563d9,#5b87d6);font-size:15px;font-weight:700;
   color:#fff;box-shadow:0 4px 14px rgba(70,65,150,.19);
 }
 .sidebar-profile__info{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
-.sidebar-profile__name{color:var(--text);font-size:14px;font-weight:730;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sidebar-profile__name{color:var(--text);font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sidebar-profile__subtitle{color:var(--muted);font-size:11px}
 .sidebar-profile__gear{width:20px;height:20px;flex:none;color:var(--accent-text)}
 .sidebar-profile__gear .ico{width:19px;height:19px}
@@ -23,7 +23,7 @@
 .app.is-collapsed .sidebar-profile__info,.app.is-collapsed .sidebar-profile__gear{display:none}
 #sidebar .sidebar__scroll{margin-top:13px}
 .modal--settings{width:min(720px,100%)}
-.modal--settings .modal__head h2{font-size:21px;font-weight:750}
+.modal--settings .modal__head h2{font-size:21px;font-weight:700}
 .modal--settings .modal__body{min-width:0}
 .settings-panel{display:grid;gap:19px;min-width:0}
 .settings-hero{
@@ -33,14 +33,14 @@
 }
 .settings-hero__avatar{
   display:grid;place-items:center;flex:none;width:60px;height:60px;border-radius:17px;
-  background:linear-gradient(145deg,#8068e4,#4e8bcb);color:#fff;font-size:22px;font-weight:750
+  background:linear-gradient(145deg,#8068e4,#4e8bcb);color:#fff;font-size:22px;font-weight:700
 }
 .settings-hero__info{display:grid;min-width:0;flex:1;gap:4px}
 .settings-hero__eyebrow{font-size:11px;font-weight:700;color:var(--accent-text);letter-spacing:.05em;text-transform:uppercase}
-.settings-hero__info strong{font-size:21px;line-height:1.2;font-weight:750;overflow-wrap:anywhere}
+.settings-hero__info strong{font-size:21px;line-height:1.2;font-weight:700;overflow-wrap:anywhere}
 .settings-hero__info small{font-size:12px;line-height:1.4;color:var(--muted)}
 .settings-section{display:grid;gap:11px;min-width:0}
-.settings-section__title{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:720}
+.settings-section__title{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700}
 .settings-section__title .ico{width:18px;height:18px;color:var(--accent-text)}
 .settings-fields{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;

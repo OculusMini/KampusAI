@@ -195,11 +195,8 @@ try {
   await page.locator('form[data-form="login"] [type="submit"]').click();
   await page.locator(".teacher-mode__active h2").waitFor({ timeout: 15000 });
   await page.goto(app + "/#/", { waitUntil: "domcontentloaded" });
-  const capabilityDismiss = page.locator("[data-dismiss-ai-capability]");
-  await capabilityDismiss.waitFor({ timeout: 10000 });
-  await capabilityDismiss.click();
-  await page.reload({ waitUntil: "domcontentloaded" });
-  assert.equal(await page.locator("[data-ai-capability]").count(), 0, "dismissed AI capability card stays hidden on later visits");
+  await page.locator("[data-ai-capability]").waitFor({ timeout: 10000 });
+  assert.equal(await page.locator("[data-ai-capability]").evaluate((el) => el.open), false, "AI capability strip starts closed");
   console.log("Browser teacher workflow: CORS application/status, admin login/search/approval/activation issue, teacher activation/session/login passed.");
 } finally {
   if (browser) await browser.close();

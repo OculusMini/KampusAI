@@ -489,14 +489,14 @@
         (missingLang ? '<p class="hint" style="margin:-8px 0 14px">' + esc(t("cur.onlyTurkish")) + "</p>" : "") +
 
         (outcome.ai ? aiNote(outcome.ai, t("cur.aiLessonNote"), 'id="aiRegenLes"') : "") +
-        '<div class="lesson">' + summary +
+        '<div class="lesson">' + rootCard + summary +
           (!ct ? genCardHtml(t("cur.aiLessonMaking"), t("cur.aiLessonHint")) :
           section("book", t("cur.lesson"), ct.anlatim ? rich(ct.anlatim) : soon, !!ct.anlatim, "lesson__section--reading")) +
           (textbook ? section("book", T2("Ders kitabından", "From the textbook", "Aus dem Schulbuch"), textbook, true) : "") +
           (visual ? '<section class="card lesson__section lesson-visual" data-lesson-visual="' + visual.kind +
             '"><h2>' + App.icon("image") + esc(visualTitles[visual.kind]) +
             '</h2>' + visual.html + '</section>' : "") +
-          labCards + rootCard + (prerequisiteCheck ? '<section class="card lesson__section prereq-check">' + prerequisiteCheck + '</section>' : '') +
+          labCards + (prerequisiteCheck ? '<section class="card lesson__section prereq-check">' + prerequisiteCheck + '</section>' : '') +
           practiceHub([
             ["kartlar", "layers", T2("Kartlar", "Cards"), T2("Önemli bilgileri tekrar et", "Review the key facts", "Wichtiges wiederholen"), cardsCard],
             ["test", "quiz", T2("Test", "Quiz"), T2("Konuyla ilgili sorular", "Questions on this topic", "Fragen zum Thema"), quizCard],
@@ -509,7 +509,7 @@
         (/^(?!EK)[A-ZÇĞİÖŞÜ]/.test(outcome.code || "") ? '<p class="hint lesson-code">' + esc(T2("Öğretim programındaki kodu", "Curriculum code", "Lehrplancode")) + ": " + esc(outcome.code) + (outcome.kazanim ? " · " + esc(L(outcome.kazanim)) : "") + "</p>" : "") +
         '<nav class="lesson-nav">' +
           (prev ? '<a class="btn" href="' + link(prev) + '">' + App.icon("chevronL") + esc(t("cur.prev")) + "</a>" : "<span></span>") +
-          (next ? '<a class="btn" href="' + link(next) + '">' + esc(t("cur.next")) + App.icon("chevron") + "</a>" : "") +
+          (next ? '<a class="btn btn--next" href="' + link(next) + '"><span><small>' + esc(t("cur.next")) + "</small>" + esc(L(next.outcome.title)) + "</span>" + App.icon("chevron") + "</a>" : "") +
         "</nav>" +
         // Telefonda alt çubuk: önceki/sonraki, test, anlat ve "tamamlandı" başparmağın altında
         (ct ? '<nav class="lesson-dock" aria-label="' + esc(t("cur.dock")) + '">' +

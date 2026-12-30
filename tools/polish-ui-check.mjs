@@ -158,11 +158,11 @@ try {
           const box = element.getBoundingClientRect();
           return { top: box.top, bottom: box.bottom };
         };
-        return { title: rect("h2"), dismiss: rect(".ai-capability__dismiss"), status: rect(".ai-capability__status") };
+        return { open: card?.open, strip: rect("summary"), input: document.querySelector("#composerInput").getBoundingClientRect().bottom };
       });
-      assert.ok(capability.title && capability.dismiss && capability.status, "AI capability card elements render on phone");
-      assert.ok(capability.dismiss.top >= capability.title.bottom, "mobile dismiss action sits below the title");
-      assert.ok(capability.status.top >= capability.dismiss.bottom, "mobile status does not wrap beside the dismiss action");
+      assert.ok(capability.strip && !capability.open, "AI capability is a closed one-line strip on phone");
+      assert.ok(capability.strip.bottom - capability.strip.top <= 60, "strip stays compact");
+      assert.ok(capability.input < 844 / 2, "message box stays above the fold");
     }
     await page.setViewportSize({ width: 390, height: 844 });
     await page.waitForTimeout(300);

@@ -1,8 +1,8 @@
 /* =========================================================
-   ai-settings.js — Yapay zeka ayarları penceresi
+   ai-settings.js — Yapay zekâ ayarları penceresi
 
    Bölümler:
-     Çalışma şekli : Otomatik / Bu cihaz (indirilen yapay zeka ya da Ollama) / İnternet
+     Çalışma şekli : Otomatik / Bu cihaz (indirilen yapay zekâ ya da Ollama) / İnternet
      İnternet      : Gemini (anahtar, model) ya da OpenAI-uyumlu servis
      Yerel         : Ollama adresi, telefon bağlantı kodu, üç model
      Telefon       : (yalnızca Windows uygulamasında) telefonların bu
@@ -450,7 +450,7 @@
       });
     }
 
-    /* ---- Yapay zekayı bu bilgisayara indir ---- */
+    /* ---- Yapay zekâyı bu bilgisayara indir ---- */
     const dev = App.engine.device && App.engine.device.bridge;
     if (dev && $("#devGo")) {
       const gb = (b) => (b / 1e9).toLocaleString(App.i18n.locale, { maximumFractionDigits: 1 }) + " GB";
@@ -600,72 +600,11 @@
     }
   }
 
-  // Uyarı kutularındaki "Yapay zeka ayarları" düğmeleri
+  // Uyarı kutularındaki "Yapay zekâ ayarları" düğmeleri
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-ai-settings]");
     if (b) { e.preventDefault(); open(b.dataset.aiSettings || undefined); }
   });
 
-  /* ---- İlk açılış: otomatik modda öncelik sorusu (Windows ve Android; yalnızca bir kez) ---- */
-  function askPriority() {
-    if (App.tour?.isActive?.()) return;
-    if (document.querySelector(".modal-backdrop")) { setTimeout(askPriority, 4000); return; }
-    if (!App.prefs.get("trainingAutoIntroSeen", false)) { explainContributions(); return; }
-    if (App.prefs.get("aiOncelikSoruldu", false) || !(App.platform.desktop || App.platform.native)) return;
-    const opt = (id, icon) => '<button type="button" class="card prio-opt" data-prio="' + id + '">' +
-      '<span class="prio-opt__title">' + App.icon(icon) + esc(t("prio." + id)) + "</span>" +
-      '<span class="hint">' + esc(t("prio.hint." + id)) + "</span></button>";
-    const m = App.ui.modal({
-      title: t("prio.title"),
-      body: '<p class="hint">' + esc(t("prio.intro")) + '</p><div class="prio-opts">' + opt("cihaz", "lock") + opt("internet", "sparkle") + "</div>" +
-        '<p class="hint">' + esc(t("prio.later")) + "</p>",
-      actions: "",
-      onClose: () => App.prefs.set("aiOncelikSoruldu", true)
-    });
-    m.el.querySelectorAll("[data-prio]").forEach((b) => b.addEventListener("click", () => {
-      App.prefs.set("aiOncelik", b.dataset.prio);
-      App.prefs.set("aiOncelikSoruldu", true);
-      m.close();
-      App.engine.invalidate();
-      App.modules.assistant.refreshStatus();
-      App.ui.toast(t("prio.saved", { name: t("prio." + b.dataset.prio) }));
-    }));
-  }
-
-  const contributionTitle = () => T("KampüsAI ile öğren", "Learn with KampüsAI");
-  const contributionBody = () => '<p>' + esc(T("Soru yaz, fotoğraf ekle ya da bir konuyu örnekle açıklamasını iste. Qwen’i desteklenen cihazlarda indirip çevrimdışı kullanabilirsin.", "Type a question, attach a photo or ask for a lesson. Download Qwen on supported devices for offline use.")) +
-    '</p>' + (App.trainingContributions?.permissionHtml() || "");
-  const contributionActions = () => '<button class="btn" type="button" data-close>' + esc(T("Geç", "Skip")) + '</button>' +
-    '<button class="btn btn--primary" type="button" data-save-contribution-permission>' + esc(T("Devam et", "Continue")) + '</button>';
-
-  function explainContributions() {
-    if (App.prefs.get("trainingAutoIntroSeen", false)) return;
-    App.ui.modal({
-      title: contributionTitle(),
-      body: contributionBody(),
-      actions: contributionActions(),
-      onMount(api) { App.trainingContributions?.bindPermission(api.el, api.close); },
-      onClose: () => { App.prefs.set("trainingAutoIntroSeen", true); askPriority(); }
-    });
-  }
-
-  /* İlk açılış karşılaması: görünüm seçiminden sonra aynı pencerede ikinci adım olarak gösterilir,
-     böylece ilk açılışta art arda iki ayrı pencere açılmaz. Gösterildiyse true döner. */
-  function contributionStep(api) {
-    if (App.prefs.get("trainingAutoIntroSeen", false) || !api?.el) return false;
-    const title = contributionTitle();
-    api.el.setAttribute("aria-label", title);
-    const head = api.el.querySelector(".modal__head h2");
-    if (head) head.textContent = title;
-    api.el.querySelector(".modal__body").innerHTML = contributionBody();
-    let actions = api.el.querySelector(".form-actions");
-    if (!actions) { actions = document.createElement("div"); actions.className = "form-actions"; api.el.appendChild(actions); }
-    actions.innerHTML = contributionActions();
-    actions.querySelector("[data-close]").addEventListener("click", api.close);
-    App.trainingContributions?.bindPermission(api.el, api.close);
-    App.prefs.set("trainingAutoIntroSeen", true);
-    api.el.querySelector("input, button")?.focus({ preventScroll: true });
-    return true;
-  }
-  App.modules.aiSettings = { open, askPriority, explainContributions, contributionStep };
+  App.modules.aiSettings = { open };
 })();

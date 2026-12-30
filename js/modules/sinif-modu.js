@@ -419,7 +419,7 @@
       if (last?.signature !== signature) {
         const minutes = Number(duration.value);
         const deadline = minutes ? { minutes } : { due:new Date(date.value).getTime() };
-        if (!minutes && !Number.isSafeInteger(deadline.due)) throw new Error(T("Bir teslim tarihi ve saati seçin.","Choose a deadline date and time."));
+        if (!minutes && !Number.isSafeInteger(deadline.due)) throw new Error(T("Bir teslim tarihi ve saati seç.","Choose a deadline date and time."));
         last = { signature, deadline, id:packet.id };
       }
       await App.classConnections.request(ref.id,"publish",{id:last.id,...last.deadline,packet},ref);

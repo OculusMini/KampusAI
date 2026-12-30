@@ -2,19 +2,22 @@
    guided-session.js — Bugün ekranındaki "Başla" akışı
 
    Öğrenci seçim yapmaz: zamanı gelen tekrarlar → en zayıf konu → aynı konudan kısa test.
-   Yaklaşık 20 dakikadır; süre öneridir, akış öğrencinin yerine hiçbir çalışmayı tamamlanmış saymaz.
+   Süre günlük çalışma planındaki seçimdir (20/40/60 dk, varsayılan 20); öneridir, akış öğrencinin yerine hiçbir çalışmayı tamamlanmış saymaz.
    Adımlar var olan sayfaları açar (#/tekrar, #/konular/…, #/test/…); üstteki çubuk sıradaki adıma götürür,
    sonuç Bugün ekranında gösterilir. Durum cihazda "guided20" tercihinde durur, yapay zekâ çağrısı yapılmaz.
    ========================================================= */
 (function () {
   const { esc } = App.utils;
   const T = (tr, en, de) => App.i18n.pick(tr, en, de);
-  const PREF = "guided20", LIMIT = 20 * 60000, TICK = 5000;
+  const PREF = "guided20", TICK = 5000;
   const NAMES = {
     review: () => T("Zamanı gelen tekrarların", "Reviews that are due", "Fällige Wiederholungen"),
     lesson: () => T("Zayıf konunu oku", "Read your weak topic", "Lies dein schwaches Thema"),
     test: () => T("Kısa test", "Short quiz", "Kurzer Test")
   };
+  /** Günlük plan ile ortak süre */
+  const planMinutes = () => [20, 40, 60].includes(+App.prefs.get("dailyMinutes", 20)) ? +App.prefs.get("dailyMinutes", 20) : 20;
+  const limit = (s) => (s.limit || 20) * 60000;
   const day = (d) => App.learnmap.dayKey(d || new Date());
 
   /** Saf plan: tekrar sayısı ve önerilen konu → en çok üç adım (tools/guided-session-check.mjs) */
@@ -43,7 +46,7 @@
     const [due, pick] = await Promise.all([dueCount(), App.study.recommend().catch(() => ({ complete: true }))]);
     const key = pick.complete ? null : pick.key, steps = plan(due, key);
     if (!steps.length) { App.ui.toast(T("Bugünlük bekleyen çalışma yok. İstersen yeni bir konu aç.", "Nothing is waiting today. Open a new topic if you like.", "Heute wartet nichts. Öffne gern ein neues Thema.")); App.router.go("konular"); return; }
-    save({ day: day(), startedAt: new Date().toISOString(), ms: 0, step: 0, steps, key, due, quiz: null, endedAt: null });
+    save({ day: day(), startedAt: new Date().toISOString(), ms: 0, limit: planMinutes(), step: 0, steps, key, due, quiz: null, endedAt: null });
     App.router.go(steps[0].href);
   }
   async function next() {
@@ -75,14 +78,40 @@
     const last = s.step === s.steps.length - 1, done = last && !!s.quiz;
     const upcoming = last ? T("Bitir ve sonucu gör", "Finish and see result", "Beenden und Ergebnis ansehen") : T("Sıradaki: ", "Next: ", "Weiter: ") + NAMES[s.steps[s.step + 1].id]();
     bar.innerHTML = '<div class="guided-bar__text"><b>' + (s.step + 1) + "/" + s.steps.length + " · " + esc(NAMES[s.steps[s.step].id]()) + "</b><span>" +
-      esc((s.ms || 0) >= LIMIT ? T("20 dakika doldu, istediğin an bitirebilirsin", "20 minutes are up; finish whenever you like", "20 Minuten sind um; du kannst jederzeit aufhören")
-        : T("Yaklaşık {n} dk kaldı", "About {n} min left", "Noch etwa {n} Min.").replace("{n}", Math.max(1, Math.ceil((LIMIT - (s.ms || 0)) / 60000)))) + "</span></div>" +
+      esc((s.ms || 0) >= limit(s) ? T("{n} dakika doldu, istediğin an bitirebilirsin", "{n} minutes are up; finish whenever you like", "{n} Minuten sind um; du kannst jederzeit aufhören").replace("{n}", s.limit || 20)
+        : T("Yaklaşık {n} dk kaldı", "About {n} min left", "Noch etwa {n} Min.").replace("{n}", Math.max(1, Math.ceil((limit(s) - (s.ms || 0)) / 60000)))) + "</span></div>" +
       '<div class="guided-bar__acts"><button type="button" class="btn ' + (!last || done ? "btn--primary" : "") + '" data-guided="next">' + esc(upcoming) + "</button>" +
       (last ? "" : '<button type="button" class="btn btn--ghost" data-guided="finish">' + esc(T("Bitir", "Finish", "Beenden")) + "</button>") + "</div>";
     if (!old) view.before(bar);
   }
 
   /* ---------------- Bugün kartı ---------------- */
+  /** Başlamadan önce görünen adımlar; hiç kaydı olmayan öğrenci yalnız sınıfını seçer. */
+  async function stepsHtml() {
+    const [due, pick, quizzes, progress] = await Promise.all([dueCount(), App.study.recommend().catch(() => ({ complete: true })), App.db.getAll("quizzes"), App.db.getAll("progress")]);
+    const steps = plan(due, pick.complete ? null : pick.key), name = topic(pick.key), fresh = !quizzes.length && !progress.length;
+    const names = { review: T("{n} tekrar", "{n} reviews", "{n} Wiederholungen").replace("{n}", due), lesson: name || NAMES.lesson(), test: T("Bu konudan kısa test", "Short quiz on this topic", "Kurzer Test zu diesem Thema") };
+    const grade = String(App.prefs.get("curGrade", "") || "");
+    return (steps.length ? '<ol class="guided-steps">' + steps.map((x) => "<li>" + esc(names[x.id]) + "</li>").join("") + "</ol>"
+      : "<p>" + esc(T("Bekleyen çalışman yok. Başla dersen yeni bir konu seçersin.", "Nothing is waiting. Start to pick a new topic.", "Es wartet nichts. Mit Starten wählst du ein neues Thema.")) + "</p>") +
+      (fresh ? '<div class="guided-grade" role="group" aria-label="' + esc(T("Sınıfın", "Your grade", "Deine Klasse")) + '"><span>' + esc(T("Kaçıncı sınıfsın?", "Which grade are you in?", "In welcher Klasse bist du?")) + "</span>" +
+        App.data.curriculum.grades.map((g) => '<button type="button" class="btn btn--sm" data-guided-grade="' + esc(g.id) + '" aria-pressed="' + (String(g.id) === grade) + '">' + esc(g.id) + "</button>").join("") + "</div>" : "");
+  }
+  /** Çalışma bitince sonuca göre tek sonraki adım */
+  async function nextHtml(s) {
+    const to = (href, label) => '<a class="btn btn--primary" href="#/' + esc(href) + '">' + App.icon("play") + esc(label) + "</a>";
+    const how = advice(s);
+    if (how === "again") return to("tekrar", T("Yanlışlarını tekrar et", "Review your mistakes", "Fehler wiederholen"));
+    if (how === "notest" && s.key) return to("test/" + s.key, T("Kısa testi çöz", "Take the short quiz", "Kurzen Test machen"));
+    const pick = await App.study.recommend().catch(() => ({ complete: true })), name = !pick.complete && pick.key !== s.key ? topic(pick.key) : "";
+    return name ? to("konular/" + pick.key, T("Sıradaki konu: ", "Next topic: ", "Nächstes Thema: ") + name) : to("konular", T("Yeni konu seç", "Choose a new topic", "Neues Thema wählen"));
+  }
+  /** Günlük plandaki süre değişince üstteki kart aynı süreyi gösterir. */
+  async function repaint() {
+    const html = await cardHtml(), old = document.getElementById("guided20");
+    if (!old) return;
+    old.outerHTML = html; App.hydrateIcons(document.getElementById("guided20"));
+  }
   async function cardHtml() {
     const s = load();
     const wrap = (inner) => '<section class="card guided-card" id="guided20" aria-labelledby="guidedTitle">' + inner + "</section>";
@@ -105,16 +134,15 @@
       }[advice(s)];
       return wrap('<div><h2 id="guidedTitle">' + App.icon("checkCircle") + esc(T("Bugünkü çalışmanın sonucu", "Today's session result", "Ergebnis deiner heutigen Einheit")) + '</h2><dl class="guided-result">' +
         rows.map(([k, v]) => "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>").join("") + "</dl><p>" + esc(text) + "</p></div>" +
-        '<div class="guided-card__acts"><button type="button" class="btn guided-start" data-guided="start">' + App.icon("refresh") + esc(T("Bir tur daha", "Another round", "Noch eine Runde")) + "</button></div>");
+        '<div class="guided-card__acts">' + await nextHtml(s) + '<button type="button" class="btn guided-start" data-guided="start">' + App.icon("refresh") + esc(T("Bir tur daha", "Another round", "Noch eine Runde")) + "</button></div>");
     }
-    return wrap('<div><h2 id="guidedTitle">' + esc(T("Bugün 20 dakika çalış", "Study for 20 minutes today", "Lerne heute 20 Minuten")) + "</h2><p>" +
-      esc(T("Sen yalnızca başla. Sırayla tekrarların, zayıf bir konun ve kısa bir test açılır; sonunda sonucunu görürsün.",
-        "Just start. Your due reviews, one weak topic and a short quiz open in order; you see your result at the end.",
-        "Fang einfach an. Fällige Wiederholungen, ein schwaches Thema und ein kurzer Test öffnen sich nacheinander; am Ende siehst du dein Ergebnis.")) + "</p></div>" +
+    return wrap('<div><h2 id="guidedTitle">' + esc(T("Bugün {n} dakika çalış", "Study for {n} minutes today", "Lerne heute {n} Minuten").replace("{n}", planMinutes())) + "</h2>" + await stepsHtml() + "</div>" +
       '<div class="guided-card__acts"><button type="button" class="btn btn--primary guided-start" data-guided="start">' + App.icon("play") + esc(T("Başla", "Start", "Starten")) + "</button></div>");
   }
 
   document.addEventListener("click", (e) => {
+    const grade = e.target.closest?.("[data-guided-grade]");
+    if (grade) { App.prefs.set("curGrade", grade.dataset.guidedGrade); App.router.refresh(); return; }
     const b = e.target.closest?.("[data-guided]"); if (!b || b.disabled) return;
     const s = active();
     if (b.dataset.guided === "resume") { if (s) App.router.go(s.steps[s.step].href); return; }
@@ -135,10 +163,10 @@
   setInterval(() => {
     const s = active();
     if (!s || document.hidden || !document.getElementById("guidedBar")) return;
-    const before = Math.ceil((LIMIT - (s.ms || 0)) / 60000);
+    const before = Math.ceil((limit(s) - (s.ms || 0)) / 60000);
     s.ms = (s.ms || 0) + TICK; save(s);
-    if (Math.ceil((LIMIT - s.ms) / 60000) !== before) paintBar(App.router.current());
+    if (Math.ceil((limit(s) - s.ms) / 60000) !== before) paintBar(App.router.current());
   }, TICK);
 
-  App.guided = { plan, advice, cardHtml, start, load };
+  App.guided = { plan, advice, cardHtml, start, load, repaint, minutes: planMinutes };
 })();

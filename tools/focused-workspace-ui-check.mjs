@@ -55,14 +55,14 @@ try {
   assert.equal(await earlier.count(), 0);
 
   const opener = page.locator(".context-chat-entry__button");
-  for (const route of ["bugun","program","denemeler","bilim-lab","konular/9/edebiyat/u1/k1"]) {
+  for (const route of ["program","denemeler","bilim-lab","konular/9/edebiyat/u1/k1"]) {
     await navigate(page, route);
     await opener.waitFor();
   }
   await page.evaluate(() => App.prefs.set("userName", "TEST-HITAP"));
-  await navigate(page, "bugun");
+  await navigate(page, "program");
   await opener.click();
-  assert.equal(await page.locator(".context-chat__scope").innerText(), "Bugün");
+  assert.equal(await page.locator(".context-chat__scope").innerText(), "Ders Programı");
   await page.keyboard.press("Escape");
   await navigate(page, "konular/9/edebiyat/u1/k1");
   await opener.click();

@@ -1,7 +1,7 @@
 {
   "name": "kampusai-web",
   "private": true,
-  "version": "1.99.6",
+  "version": "1.99.8",
   "scripts": {
     "build": "node tools/build-web.mjs dist/web",
     "test:build-config": "node tools/build-config-check.mjs",
@@ -34,6 +34,7 @@
     "test:study": "node tools/study-check.mjs",
     "test:study-ui": "node tools/study-ui-check.mjs",
     "test:generation-ui": "node tools/generation-ui-check.mjs",
+    "test:student-experience-ui": "node tools/student-experience-ui-check.mjs",
     "test:all-features-ui": "node tools/all-features-ui-check.mjs",
     "test:v142": "node tools/v142-check.mjs",
     "test:v149": "node tools/v149-check.mjs",

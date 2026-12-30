@@ -75,6 +75,18 @@
     return all.filter(item => item.error).map(item => note((item.ref.title || classesTitle()) + " · " + item.error)).join("");
   }
   function refList() { return C.list().filter(ref => !ref.pending); }
+  /** Davet bağlantısı yapıştırma alanı; hiç sınıfı olmayan öğrenciye özelliği de kısaca anlatır. */
+  function inviteHtml(first) {
+    const steps = [
+      T("Öğretmenin sana bir davet bağlantısı ya da QR kod gönderir.", "Your teacher sends you an invitation link or a QR code.", "Deine Lehrkraft schickt dir einen Einladungslink oder QR-Code."),
+      T("Bağlantıyı buraya yapıştır. QR kodu telefonunun kamerasıyla okutman yeterli.", "Paste the link here. For a QR code, scan it with your phone camera.", "Füge den Link hier ein. Einen QR-Code scannst du mit der Handykamera."),
+      T("Ödevlerin, son tarihleri ve sonuçların Ödevlerim sayfasında görünür.", "Your homework, due dates and results appear in My Homework.", "Hausaufgaben, Fristen und Ergebnisse stehen unter Meine Hausaufgaben."),
+    ];
+    return '<section class="card cl-invite"><h2>' + esc(first ? T("Sınıfına katıl", "Join your class", "Klasse beitreten") : T("Başka bir sınıfa katıl", "Join another class", "Weiterer Klasse beitreten")) + '</h2>' +
+      (first ? '<p>' + esc(T("Sınıf özelliği, öğretmeninin verdiği ödevleri ve testleri uygulamada çözmeni sağlar. Kullanman zorunlu değil.", "Classes let you solve homework and tests from your teacher in the app. It is optional.", "Mit Klassen löst du Hausaufgaben und Tests deiner Lehrkraft in der App. Das ist freiwillig.")) + '</p><ol class="cl-steps">' + steps.map(s => '<li>' + esc(s) + '</li>').join("") + '</ol>' : "") +
+      '<form id="clInvite" novalidate>' + field(T("Davet bağlantısı", "Invitation link", "Einladungslink"), '<input class="input" name="link" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="600" placeholder="https://…" aria-describedby="clInviteStatus" required>') +
+      submit(T("Sınıfa katıl", "Join class", "Klasse beitreten")) + '<p class="hint" id="clInviteStatus" role="status"></p></form></section>';
+  }
   async function classes(view) {
     const all = await overviews(refList());
     if (!view.isConnected) return;
@@ -84,11 +96,22 @@
       '</strong><small>' + esc(ref.teacher || "") + '</small></span><span>' + esc(info ? info.count + " " + T("öğrenci","students","Lernende") : "—") + '</span></a></li>').join("");
     const reports = all.flatMap(({ ref, info }) => ref.role === "teacher" ? (info?.assignments || []).filter(w => w.closed && !w.seen).map(w => homeworkItem(ref, w, true)) : []);
     shell(view, classesTitle(), (reports.length ? '<section><h2>' + esc(T("Yeni bitiş raporları","New final reports","Neue Abschlussberichte")) + '</h2><ul class="cl-list">' + reports.join("") + '</ul></section>' : "") +
-      (cards ? '<ul class="cl-list">' + cards + '</ul>' : note(T("Öğretmeninin davet bağlantısını açarak bir sınıfa katılabilirsin.","Open your teacher’s invitation to join a class.","Öffne die Einladung deiner Lehrkraft."))) + linkFailures(all) +
+      (cards ? '<ul class="cl-list">' + cards + '</ul>' : "") + linkFailures(all) +
+      (educator ? '<p><a class="btn" href="#/sinif-modu">' + esc(T("QR ile Sınıf Modu", "Classroom Mode with QR", "Klassenmodus mit QR")) + '</a></p>' : inviteHtml(!cards)) +
       (educator ? '<section class="card"><h2>' + esc(T("Sınıf oluştur","Create class","Klasse erstellen")) + '</h2><form id="clCreate">' +
         field(T("Sınıf adı","Class name","Klassenname"), '<input class="input" name="title" maxlength="80" required>') +
         field(T("Öğretmen adı","Teacher name","Name der Lehrkraft"), '<input class="input" name="teacher" maxlength="80" required>') +
         submit(T("Sınıf oluştur","Create class","Klasse erstellen")) + '</form></section>' : ""));
+    view.querySelector("#clInvite")?.addEventListener("submit", e => {
+      e.preventDefault();
+      const input = e.currentTarget.elements.link;
+      if (C.openInvite(input.value)) return;
+      input.setAttribute("aria-invalid", "true");
+      view.querySelector("#clInviteStatus").textContent = input.value.trim()
+        ? T("Bu bir davet bağlantısına benzemiyor. Öğretmeninin gönderdiği bağlantının tamamını kopyala.", "This does not look like an invitation link. Copy the whole link from your teacher.", "Das sieht nicht nach einem Einladungslink aus. Kopiere den ganzen Link deiner Lehrkraft.")
+        : T("Önce davet bağlantısını yapıştır.", "Paste the invitation link first.", "Füge zuerst den Einladungslink ein.");
+      input.focus();
+    });
     handle(view, "#clCreate", "submit", async (_, form) => {
       const title = form.elements.title.value.trim(), teacher = form.elements.teacher.value.trim();
       const pending = C.list("teacher").find(ref => ref.pending && ref.title === title && ref.teacher === teacher);

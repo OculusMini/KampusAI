@@ -71,9 +71,9 @@
   function paintStatus() {
     document.querySelectorAll("[data-ai-dot]").forEach((el) => { el.className = "dot dot--" + dotClass(); });
     document.querySelectorAll("[data-ai-pill]").forEach((el) => { el.title = statusText(); });
-    document.querySelectorAll("[data-ai-model]").forEach((el) => { el.textContent = shortModel(curCfg().chatModel); });
+    document.querySelectorAll("[data-ai-model]").forEach((el) => { el.textContent = modelText(); });
     document.querySelectorAll("[data-ai-cap-status]").forEach((el) => { el.textContent = capabilityStatus(); });
-    document.querySelectorAll("[data-ai-cap-model]").forEach((el) => { el.textContent = engineName() + " · " + shortModel(curCfg().chatModel); });
+    document.querySelectorAll("[data-ai-cap-model]").forEach((el) => { el.textContent = capabilityModel(); });
     document.querySelectorAll("[data-ai-capability]").forEach((el) => { el.title = statusText(); });
     document.querySelectorAll(".composer__model").forEach(el => el.setAttribute("aria-label", modelLabel()));
     const note = document.getElementById("aiNotice");
@@ -84,6 +84,18 @@
     }
   }
 
+  // İlk kontrol bitmeden varsayılan modelin adı gösterilmez; gerçek bağlantı belli olunca yazılır.
+  const connecting = () => status.state === "unknown" || !status.engine;
+  const waitingText = () => status.state === "unknown" ? App.i18n.pick("Bağlanıyor…", "Connecting…", "Verbindet…") : App.i18n.pick("Model seç", "Choose model", "Modell wählen");
+  const modelText = () => connecting() ? waitingText() : shortModel(curCfg().chatModel);
+  const connectionText = () => connecting() ? "" : engineName() + " · " + shortModel(curCfg().chatModel);
+  /** Yazmadan önce görünen satır: soruyla birlikte ne gönderilir, cevap nasıl verilir */
+  const contextText = () => (useData ? App.i18n.pick("Soruna ek olarak ilgili notların, programın ve denemelerin kullanılır", "Uses your question plus related notes, schedule and exams", "Nutzt deine Frage und passende Notizen, Plan und Prüfungen")
+    : App.i18n.pick("Yalnız yazdığın soru gönderilir", "Only your question is sent", "Nur deine Frage wird gesendet")) + " · " +
+    (socratic ? App.i18n.pick("İpucu modu: cevap yerine yönlendirir", "Hint mode: guides instead of answering", "Tippmodus: führt statt zu antworten") : App.i18n.pick("Tam çözüm verir", "Gives the full solution", "Gibt die ganze Lösung"));
+  const contextHtml = () => '<p class="ai-context" data-ai-context>' + esc(contextText()) + "</p>";
+  const paintContext = () => document.querySelectorAll("[data-ai-context]").forEach((el) => { el.textContent = contextText(); });
+
   const dotClass = () => ({ ok: "ok", partial: "partial", missing: "missing", unknown: "unknown" })[status.state] || (status.state === "file" ? "file" : "offline");
 
   function capabilityStatus() {
@@ -93,18 +105,19 @@
     return t("ai.cap.unavailable");
   }
 
+  // Bağlantı yokken model adı yazmaz; durum bildirimi nedeni zaten söyler.
+  const capabilityModel = () => (["ok", "partial", "unknown"].includes(status.state) ? connectionText() : "");
+
   function capabilityHtml() {
-    if (App.prefs.get("aiCapabilityDismissed", false)) return "";
-    return '<section class="ai-capability card" data-ai-capability title="' + esc(statusText()) + '"><h2>' + App.icon("info") + esc(t("ai.cap.title")) + '</h2>' +
-      '<button type="button" class="btn btn--sm ai-capability__dismiss" data-dismiss-ai-capability>' + esc(App.i18n.pick("Anladım · bir daha gösterme", "Got it · do not show again", "Verstanden · nicht mehr anzeigen")) + '</button>' +
-      '<p class="ai-capability__status"><span class="dot dot--' + dotClass() + '"></span><strong data-ai-cap-status>' + esc(capabilityStatus()) + '</strong><small data-ai-cap-model>' + esc(engineName() + " · " + shortModel(curCfg().chatModel)) + '</small></p>' +
+    return '<details class="ai-capability" data-ai-capability title="' + esc(statusText()) + '"><summary><span class="dot dot--' + dotClass() + '" data-ai-dot></span><strong data-ai-cap-status>' + esc(capabilityStatus()) +
+      '</strong><small data-ai-cap-model>' + esc(capabilityModel()) + '</small>' + App.icon("chevronD") + '</summary>' +
       '<div class="ai-capability__grid"><section><h3>' + esc(t("ai.cap.offlineTitle")) + '</h3><ul><li>' + esc(t("ai.cap.calculators")) + '</li><li>' + esc(t("ai.cap.curriculum")) + '</li><li>' + esc(t("ai.cap.mistakes")) + '</li></ul></section>' +
-      '<section><h3>' + esc(t("ai.cap.connectedTitle")) + '</h3><ul><li>' + esc(t("ai.cap.chat")) + '</li><li>' + esc(t("ai.cap.questions")) + '</li><li>' + esc(t("ai.cap.explanations")) + '</li></ul></section></div></section>';
+      '<section><h3>' + esc(t("ai.cap.connectedTitle")) + '</h3><ul><li>' + esc(t("ai.cap.chat")) + '</li><li>' + esc(t("ai.cap.questions")) + '</li><li>' + esc(t("ai.cap.explanations")) + '</li></ul></section></div></details>';
   }
 
   const settingsBtn = (tab) => ' <button class="btn btn--sm" type="button" data-ai-settings="' + (tab || "") + '">' + App.icon("settings") + esc(t("set.aiSettings")) + "</button>";
 
-  /** Cihazdaki yapay zeka açılamadı: gerçek nedeni ve ne yapılacağını göster */
+  /** Cihazdaki yapay zekâ açılamadı: gerçek nedeni ve ne yapılacağını göster */
   function deviceBody(err) {
     const msg = String((err && err.message) || (App.engine.device && App.engine.device.error()) || "").trim();
     const mem = /bellek|memory|kapandı|killed|signal/i.test(msg);
@@ -134,7 +147,7 @@
   }
 
   const shortModel = (m) => String(m || "").replace(/:latest$/, "");
-  const modelLabel = () => App.i18n.pick("Model seç", "Choose model", "Modell wählen") + ": " + shortModel(curCfg().chatModel);
+  const modelLabel = () => App.i18n.pick("Model seç", "Choose model", "Modell wählen") + ": " + modelText();
 
   // Çapraz kontrol cevaptan sonra biter; aynı sohbetin başka kopyası kaydedilse de sonuç kaybolmasın
   const crossDone = new Map(), crossBusy = new Set();
@@ -216,7 +229,7 @@
           '<button class="icon-btn icon-btn--sm composer__toggle composer__soc" type="button" data-act="socratic" aria-pressed="' + socratic + '" title="' + esc(socratic ? t("soc.on") : t("soc.off")) + '">' + App.icon("compass") + label("İpucu", "Hints", "Tipps") + "</button>" +
           '</div>' +
           '<button class="composer__model" type="button" data-act="model" data-ai-pill aria-label="' + esc(modelLabel()) + '" title="' + esc(statusText()) + '">' +
-            '<span class="dot dot--' + dotClass() + '" data-ai-dot></span><span class="composer__model-name" data-ai-model>' + esc(shortModel(curCfg().chatModel)) + "</span>" + App.icon("chevronD") + label("Model", "Model", "Modell") + "</button>" +
+            '<span class="dot dot--' + dotClass() + '" data-ai-dot></span><span class="composer__model-name" data-ai-model>' + esc(modelText()) + "</span>" + App.icon("chevronD") + label("Model", "Model", "Modell") + "</button>" +
           (busyHere
             ? '<button class="icon-btn icon-btn--sm composer__send composer__stop" type="button" data-act="stop" title="' + esc(t("ai.stop")) + '">' + App.icon("stop") + "</button>"
             : '<button class="icon-btn icon-btn--sm composer__send" type="submit" title="' + esc(t("ai.send")) + '"' + (draft.text.trim() || draft.image ? "" : " disabled") + ">" + App.icon("send") + "</button>") +
@@ -242,11 +255,13 @@
       '<div class="home">' +
         '<div class="home__brand" aria-hidden="true">' + App.icon("logo") + "</div>" +
         '<h1 class="home__title">' + (first ? "<b>" + esc(t("ai.hello", { name: first })) + "</b><br>" : "") + esc(t("ai.headline")) + "</h1>" +
-        capabilityHtml() +
+        (App.goalHome && !App.goalHome.current() ? '<p class="home__lead">' + esc(App.i18n.pick("Soru sor, konu çalış, test çöz. YKS ve okul derslerin tek yerde.", "Ask, study, take quizzes. YKS and school lessons in one place.", "Fragen, lernen, Tests machen. YKS und Schulfächer an einem Ort.")) + "</p>" : "") +
         composerHtml(t("ai.placeholder")) +
+        contextHtml() +
         '<p class="ai-notice" id="aiNotice" hidden></p>' +
-        (countdown || dailyNote ? '<div class="home__study-context">' + countdown + dailyNote + "</div>" : "") +
+        capabilityHtml() +
         (App.smartHome ? App.smartHome.html() : "") +
+        (countdown || dailyNote ? '<div class="home__study-context">' + countdown + dailyNote + "</div>" : "") +
       "</div>"
     );
   }
@@ -467,7 +482,7 @@
         '<div class="chat__log" id="chatLog">' +
           (first ? '<button type="button" class="btn chat__earlier" data-act="earlier">' + esc(earlier) + '</button>' : '') +
           chat.messages.slice(first).map(messageHtml).join("") + "</div>" +
-        '<div class="chat__bottom">' + composerHtml(t("ai.placeholderChat")) +
+        '<div class="chat__bottom">' + composerHtml(t("ai.placeholderChat")) + contextHtml() +
           '<p class="ai-notice" id="aiNotice" hidden></p>' +
         "</div>" +
       "</div>"
@@ -480,8 +495,6 @@
     mounted = { view, chatId: null };
     document.getElementById("main").classList.add("is-home");
     view.innerHTML = heroHtml();
-    const dismissCapability=view.querySelector('[data-dismiss-ai-capability]');
-    dismissCapability?.addEventListener('click',()=>{App.prefs.set('aiCapabilityDismissed',true);dismissCapability.closest('[data-ai-capability]')?.remove();});
     if (App.aiFavorites) App.aiFavorites.mount(view.querySelector('[data-ai-favs]'));
     App.hydrateIcons(view);
     bind(view, null);
@@ -710,7 +723,7 @@
 
   async function retry(chat, alternateProvider) {
     if (live.controller) { App.ui.toast(t("ai.busy")); return; }
-    // "Tekrar dene": cihazdaki yapay zeka az önce açılamadıysa beklemeden yeniden başlatılsın
+    // "Tekrar dene": cihazdaki yapay zekâ az önce açılamadıysa beklemeden yeniden başlatılsın
     if (App.engine.device && App.engine.device.allowRetry) App.engine.device.allowRetry();
     // Son kullanıcı mesajını ve başarısız yanıtı bul
     let i = chat.messages.length - 1;
@@ -823,11 +836,13 @@
         App.prefs.set("aiUseData", useData);
         act.setAttribute("aria-pressed", useData);
         act.title = useData ? t("ai.dataOn") : t("ai.dataOff");
+        paintContext();
         App.ui.toast(useData ? t("ai.dataOn") : t("ai.dataOff"));
       } else if (a === "socratic") {
         socratic = !socratic;
         App.prefs.set("aiSocratic", socratic);
         view.querySelectorAll('[data-act="socratic"]').forEach((b) => { b.setAttribute("aria-pressed", socratic); b.title = socratic ? t("soc.on") : t("soc.off"); });
+        paintContext();
         App.ui.toast(socratic ? t("soc.toastOn") : t("soc.toastOff"));
       } else if (a === "model") { setOptions(false); App.modules.aiSettings.open(); }
       else if (a === "stop") { if (live.controller) live.controller.abort(); }

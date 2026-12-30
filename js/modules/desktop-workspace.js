@@ -6,9 +6,9 @@
   const pill = /** @type {HTMLElement} */ (nav.querySelector('.desktop-nav__indicator'));
   const desktop = matchMedia('(min-width: 1100px)');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let frame = 0, animation = null, preview = null;
+  let frame = 0, animation = null;
   const text = [
-    ['Konu Anlatımları', 'Lessons'], ['Deney Laboratuvarı', 'Science Lab'],
+    ['Konu Anlatımı', 'Lessons'], ['Deney Laboratuvarı', 'Science Lab'],
     ['Yapay Zekâ', 'AI Assistant'], ['Bugün', 'Today'], ['Ders Programı', 'Study Schedule'],
   ];
   function active() {
@@ -18,10 +18,8 @@
   function reduced() { return reduce.matches || document.documentElement.hasAttribute('data-a11y-motion') || document.documentElement.dataset.uiMotionLevel !== 'full'; }
   function align() {
     frame = 0;
-    // A hover preview must not outlive the pointer or keyboard focus (for example when
-    // the pointer leaves the window or the sidebar collapses under a stationary pointer).
-    if (preview && !preview.matches(':hover') && preview !== document.activeElement) preview = null;
-    const current = active(), target = preview || current;
+    // Yalnız açık sayfanın sekmesi vurgulanır; üzerine gelinen ya da odakta kalan sekme iz bırakmaz.
+    const target = active(), current = target;
     links.forEach(a => {
       const on = a === current;
       a.classList.toggle('is-current', on);
@@ -41,14 +39,6 @@
     }
   }
   function schedule() { cancelAnimationFrame(frame); frame = requestAnimationFrame(align); }
-  function reset() { preview = null; schedule(); }
-  links.forEach(a => {
-    a.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') { preview = a; schedule(); } });
-    a.addEventListener('focus', () => { preview = a; schedule(); });
-    a.addEventListener('click', reset);
-  });
-  nav.addEventListener('pointerleave', reset);
-  nav.addEventListener('focusout', e => { if (!(e.relatedTarget instanceof Node && nav.contains(e.relatedTarget))) reset(); });
   nav.addEventListener('keydown', e => {
     if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
     const index = links.findIndex(a=>a===document.activeElement); if (index < 0) return;
@@ -59,23 +49,18 @@
     const en = App.i18n.lang === 'en';
     links.forEach((a,i) => { a.querySelector('.desktop-nav__label').textContent = (App.i18n && App.i18n.pick ? App.i18n.pick((text[i])[0],(text[i])[1]) : (text[i][en ? 1 : 0])); a.title = (App.i18n && App.i18n.pick ? App.i18n.pick((text[i])[0],(text[i])[1]) : (text[i][en ? 1 : 0])); });
     nav.setAttribute('aria-label', (App.i18n && App.i18n.pick ? App.i18n.pick("Ana çalışma alanları","Main workspaces") : (en ? 'Main workspaces' : 'Ana çalışma alanları')));
-    const customize = document.getElementById('desktopAppearance');
-    customize.title = (App.i18n && App.i18n.pick ? App.i18n.pick("Renkleri ve animasyonları özelleştir","Personalise colours and motion") : (en ? 'Personalise colours and motion' : 'Renkleri ve animasyonları özelleştir'));
-    customize.setAttribute('aria-label', customize.title); schedule();
+    schedule();
   }
-  document.getElementById('desktopAppearance').addEventListener('click', () => App.appearance.open('colours'));
-  window.addEventListener('da:route', reset);
-  window.addEventListener('hashchange', reset);
+  window.addEventListener('da:route', schedule);
+  window.addEventListener('hashchange', schedule);
   window.addEventListener('da:appearance', schedule);
-  document.addEventListener('visibilitychange', () => { animation?.cancel(); reset(); });
-  desktop.addEventListener('change', reset); reduce.addEventListener('change', reset);
+  document.addEventListener('visibilitychange', () => { animation?.cancel(); schedule(); });
+  desktop.addEventListener('change', schedule); reduce.addEventListener('change', schedule);
   const preferences = new MutationObserver(() => { animation?.cancel(); schedule(); });
   preferences.observe(document.documentElement, {attributes:true,attributeFilter:['data-a11y-motion','data-ui-motion-level']});
   window.addEventListener('pagehide', () => { cancelAnimationFrame(frame); animation?.cancel(); });
   window.addEventListener('pageshow', schedule);
   const observer = new ResizeObserver(schedule); observer.observe(nav); links.forEach(a => observer.observe(a));
-  window.addEventListener('blur', reset);
-  document.documentElement.addEventListener('pointerleave', reset);
   document.fonts?.ready.then(schedule).catch(() => {});
   // Sidebar collapse changes the available width without a window resize.
   App.i18n.onChange(language); language();

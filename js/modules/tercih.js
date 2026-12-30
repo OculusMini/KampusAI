@@ -1,7 +1,7 @@
 /* =========================================================
    tercih.js — Tercih Robotu   (#/tercih, #/tercih/<tum|liste>)
 
-   • Netler Deneme Takibi'nden (son N deneme) → App.score ile tahmini
+   • Netler Denemeler'den (son N deneme) → App.score ile tahmini
      yerleştirme puanı (OBP dahil) → 2025 taban puan–başarı sırası
      eğrisinden tahmini sıralama.
    • "Bana uygun": tahmini sıralamaya göre Güvenli / Uygun / Hayal bölümler;
@@ -240,7 +240,7 @@
       const m = myRank();
       if (!m) {
         body.innerHTML = '<div class="card">' + App.ui.empty("chart", T("Önce puanın gerekiyor", "We need your score first"),
-          T("Deneme Takibi'ne TYT (ve alanın için AYT) denemesi ekle ya da yukarıdaki ayarlardan puanını elle gir.", "Add TYT (and AYT) exams or enter your score manually above."),
+          T("Denemeler'e TYT (ve alanın için AYT) denemesi ekle ya da yukarıdaki ayarlardan puanını elle gir.", "Add TYT (and AYT) exams or enter your score manually above."),
           '<a class="btn btn--primary" href="#/denemeler/yeni">' + App.icon("plus") + esc(T("Deneme ekle", "Add exam")) + "</a>") + "</div>";
         App.hydrateIcons(body); return;
       }

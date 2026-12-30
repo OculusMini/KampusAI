@@ -21,7 +21,7 @@
 @media (min-width:900px) {
   :root[data-ui-style="glass"][data-ui-blur="normal"]:not(.lite):not(.nogpu):not([data-a11y-contrast]) .home .composer { -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
 }
-.nav__item, .desktop-nav__link, .hub-tile, .subj-card { transition:border-color .2s,background-color .2s,box-shadow .2s; }
+.hub-tile, .subj-card { transition:border-color .2s,background-color .2s,box-shadow .2s; }
 @media (hover:hover) {
   :root[data-ui-style="glass"]:not([data-a11y-contrast]) :is(.hub-tile,.subj-card,.study-card):hover { border-color:var(--accent-text); box-shadow:var(--glass-shadow),0 0 24px -12px var(--accent); }
 }

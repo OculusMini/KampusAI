@@ -10,13 +10,13 @@
     explore: ["Bu bölümde gördüklerimi nasıl yorumlayabilirim?", "How can I interpret what I see in this section?", "Wie kann ich interpretieren, was ich hier sehe?"],
   };
   const groups = {
-    test: "quiz", yazili: "quiz", kontrol: "quiz", "tani-ogretmen": "quiz",
+    test: "quiz", yazili: "quiz", kontrol: "quiz",
     lab: "lab", "bilim-lab": "lab",
     anlat: "practice", "bana-ogret": "practice",
     formuller: "practice", yanlislar: "practice", tekrar: "practice",
     "mol-cozelti": "practice", "fonksiyon-cizici": "practice", "olcum-analizi": "practice",
     denemeler: "progress", gelisimim: "progress", rapor: "progress", kok: "progress", harita: "progress",
-    program: "plan", bugun: "plan", atlas: "explore", zaman: "explore", kure: "explore", modeller: "explore",
+    program: "plan", atlas: "explore", zaman: "explore", kure: "explore", modeller: "explore",
   };
   const threads = new Map();
   let currentDialog;
@@ -131,9 +131,7 @@
     const kind = lesson ? "lesson" : groups[route.name];
     const heading = view.querySelector("h1");
     if (!kind || !heading) return;
-    // Today's heading can contain the student's profile name.
-    const sectionHeading = route.name === "bugun" ? App.t("today.title") : heading.textContent;
-    const title = sectionHeading.trim().slice(0, 180);
+    const title = heading.textContent.trim().slice(0, 180);
     if (!title) return;
     const action = document.createElement("div");
     action.className = "context-chat-entry no-print";
@@ -149,9 +147,15 @@
     });
     action.append(button);
     const header = heading.closest(".page-head");
-    if (route.name === "bugun" && matchMedia("(max-width: 860px)").matches) (view.querySelector(".tday-side") || view).append(action);
-    else if (route.name === "bugun" && header) header.querySelector(".page-head__actions").append(action);
-    else (header || heading).after(action);
+    // Düğme her sayfada aynı yerde durur: başlığın yanındaki eylemlerin sonunda.
+    if (!header) { heading.after(action); return; }
+    let actions = header.querySelector(".page-head__actions");
+    if (!actions) {
+      actions = document.createElement("div");
+      actions.className = "page-head__actions";
+      header.append(actions);
+    }
+    actions.append(action);
   }
 
   App.contextChat = { mount };

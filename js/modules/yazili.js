@@ -85,7 +85,7 @@
     "- **Bağlam temelli:** Sorular gerçek yaşamdan bir durumla başlar; ezber yerine yorumlama, gerekçelendirme ve problem çözme ölçülür.\n" +
     "- **Puanlama ölçütü:** Her sorunun tam, kısmi ve sıfır puan ölçütleri vardır (dereceli puanlama). Gerekçe yazmadan verilen doğru sonuç tam puan almayabilir.\n" +
     "- **Beceriler:** Her soru bir alan becerisine (ör. matematiksel muhakeme, bilimsel sorgulama, tarihsel empati, mekânsal düşünme) dayanır.\n" +
-    "- Buradaki sınavlar Maarif Modeli öğretim programlarının temalarına ve öğrenme çıktılarına göre **örnek** olarak hazırlanmıştır; okulunuzdaki sınavın kapsamını öğretmeninizin duyurduğu sınav senaryosundan kontrol edin. 12. sınıf, 2026–2027'de hâlâ 2018 programıyla okutulduğu için onun soruları o programa göredir.";
+    "- Buradaki sınavlar Maarif Modeli öğretim programlarının temalarına ve öğrenme çıktılarına göre **örnek** olarak hazırlanmıştır; okulundaki sınavın kapsamını öğretmeninin duyurduğu sınav senaryosundan kontrol edin. 12. sınıf, 2026–2027'de hâlâ 2018 programıyla okutulduğu için onun soruları o programa göredir.";
   const ABOUT_EN = "- **Open-ended:** you write the answer. A common exam usually has **7 questions**, open-ended or short-answer.\n- **Context-based:** questions start from a real situation and measure reasoning, not memorization.\n- **Rubric:** each question has full, partial and zero-credit criteria.\n- These are **sample** exams aligned with the Maarif Model themes and learning outcomes.";
 
   /* ---------- 2) Ders sayfası: sınav listesi ---------- */

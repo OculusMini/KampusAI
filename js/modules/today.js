@@ -156,7 +156,7 @@
     const assignmentHtml = assignmentsCard(assignmentRows);
     view.innerHTML =
       '<div class="page today">' +
-        '<div class="page-head"><div><h1>' + esc(greeting() + (name ? ", " + name : "")) + "</h1><p>" + esc(dateText) + "</p>" +
+        '<div class="page-head"><div><h1>' + esc(t("today.title")) + "</h1><p>" + esc(greeting() + (name ? ", " + name : "") + " · " + dateText) + "</p>" +
           (App.motivation ? '<p class="home-note home-note--left">' + App.icon("quote") + "<span>" + esc(App.motivation.today().text) + "</span></p>" : "") + "</div>" +
           '<div class="page-head__actions"><button class="btn btn--ai" type="button" id="todayAsk">' + App.icon("sparkle") + esc(t("today.ask")) + "</button></div></div>" +
         guided +

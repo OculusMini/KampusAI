@@ -160,7 +160,7 @@
 
   // Hangi sayfa hangi içeriği ister: anahtarlı sayfalar (konular/9/matematik/…, test/…, anlat/…, podcast/…) yalnızca
   // o dersi; tüm kazanımları tarayan sayfalar (kartlar, oyunlar, harita…) hepsini — ve yalnızca açıldıklarında.
-  const ALL = ["kartlar", "oyunlar", "harita", "kok", "simulasyon", "rapor", "demo", "denemeler", "kontrol",
+  const ALL = ["kartlar", "oyunlar", "harita", "kok", "rapor", "demo", "denemeler", "kontrol",
     "sinif", "formuller", "podcast", "modeller", "lab", "video"];
   const KEYED = ["konular", "test", "anlat", "podcast"];
   if (App.router && App.router.need) App.router.need((r) => {

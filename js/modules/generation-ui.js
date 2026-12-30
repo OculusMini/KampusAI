@@ -17,12 +17,14 @@
       update(info) {
         if (!el.isConnected) return;
         provisional = info.provisional === true && info.ready > 0;
-        el.querySelector("progress").max = info.total;
-        el.querySelector("progress").value = info.ready;
-        el.querySelector(".generation-count").textContent = info.ready + "/" + info.total;
+        // Hedef sayı sabittir: yedek sorular ilerlemeyi hedefin üstüne taşımaz.
+        const ready = Math.min(info.ready, total);
+        el.querySelector("progress").max = total;
+        el.querySelector("progress").value = ready;
+        el.querySelector(".generation-count").textContent = ready + "/" + total;
         el.querySelector(".generation-status").textContent = provisional ? ((App.i18n && App.i18n.pick ? App.i18n.pick("Soru önizlemesi · parti tamamlanınca doğrulanacak…","Question preview · checking the complete batch…") : (App.i18n.lang === "en" ? "Question preview · checking the complete batch…" : "Soru önizlemesi · parti tamamlanınca doğrulanacak…"))) : t("gen.preparing");
         const list = el.querySelector("ol"); list.textContent = "";
-        (info.questions || []).slice(0, 3).forEach((q) => { const li = document.createElement("li"); li.textContent = q.q || q.metin; list.appendChild(li); });
+        (info.questions || []).slice(0, 3).forEach((q) => { const li = document.createElement("li"); li.className = "md"; li.innerHTML = App.markdown.render(q.q || q.metin || ""); list.appendChild(li); });
       }
     };
   }

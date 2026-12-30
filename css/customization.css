@@ -22,7 +22,7 @@
 :root[data-ui-corners="round"]:not([data-a11y-contrast]) { --radius: 18px; --radius-lg: 24px; }
 :root[data-ui-corners="soft"]:not([data-a11y-contrast]) { --radius: 26px; --radius-lg: 30px; }
 :root[data-ui-corners="sharp"]:not([data-a11y-contrast]) { --radius: 8px; --radius-lg: 12px; }
-:root[data-ui-density] :is(.hub-tile, .ai-fav, .discovery-tile) { padding: var(--ui-card-padding, 18px); }
+:root[data-ui-density] :is(.ai-fav, .discovery-tile) { padding: var(--ui-card-padding, 18px); }
 
 :root[data-ui-style="clean"]:not([data-a11y-contrast]),
 :root[data-ui-style="outline"]:not([data-a11y-contrast]),
@@ -98,22 +98,11 @@
 .appearance-toggle { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 0; }
 .appearance-toggle input { width: 20px; height: 20px; flex: none; accent-color: var(--accent); }
 .appearance-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--border-strong); }
-.modal--appearance-onboarding { width: min(640px,100%); }
-.appearance-onboarding { display: grid; gap: 14px; }
-.appearance-onboarding__palettes { min-width: 0; border: 0; padding: 0; margin: 0; }
-.appearance-swatch-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(44px,1fr)); gap: 8px; }
-.appearance-swatch { display: grid; place-items: center; min-width: 32px; min-height: 40px; padding: 4px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface-2); }
-.appearance-swatch span { width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg,var(--swatch-a),var(--swatch-b)); }
-.appearance-swatch[aria-pressed="true"] { outline: 2px solid var(--accent-text); outline-offset: 2px; }
-.appearance-onboarding__preview { border-color: var(--accent); }
-.appearance-onboarding__preview p { color: var(--text-2); }
-html[dir="rtl"] .appearance-onboarding { text-align: right; }
 @media(max-width:600px) {
   .modal--appearance { padding: 16px; }
   .appearance-palette-grid,.appearance-section .atmosphere-options { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .appearance-fields { grid-template-columns: minmax(0,1fr); }
   .appearance-tabs button { flex: 1 1 40%; }
-  .appearance-swatch-grid { grid-template-columns: repeat(4,minmax(36px,1fr)); }
 }
 /* A personal style must never reactivate effects disabled by the OS/device. */
 :root.lite, :root.nogpu { --glass-frame-blur: none !important; }

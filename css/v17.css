@@ -161,11 +161,22 @@ input.switch:checked::after { transform: translateX(18px); background: #fff; }
 .root-path li.is-target { border-style: dashed; }
 .root-path a { color: var(--text); font-size: 13.5px; display: grid; }
 .root-path__subj { font-size: 11px; color: var(--accent-text); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
-.root-checklist, .root-list { list-style: none; margin: 6px 0 10px; padding: 0; display: grid; gap: 6px; }
-.root-checklist li, .root-list li { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); }
-.root-checklist li a:first-child, .root-list li a { flex: 1; min-width: 0; color: var(--text); font-size: 14px; }
-.root-list--next li { background: transparent; border: 1px dashed var(--border-strong); }
-.root-lesson .hint { margin: 4px 0; }
+.root-checklist { list-style: none; margin: 6px 0 10px; padding: 0; display: grid; gap: 6px; }
+.root-checklist li { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); }
+.root-checklist li a:first-child { flex: 1; min-width: 0; color: var(--text); font-size: 14px; }
+/* Konu sayfasının başındaki küçük ön koşul kutusu */
+#view .card.root-lesson { padding: 10px 14px; font-size: 13.5px; }
+.root-lesson__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+#view .root-lesson__head h2 { display: flex; align-items: center; gap: 7px; margin: 0; padding: 0; border: 0; font-size: 14.5px; }
+#view .root-lesson__head h2 .ico { width: 16px; height: 16px; }
+.root-lesson__head a { flex: none; padding: 6px 0; color: var(--accent-text); font-size: 12.5px; }
+.root-lesson__line { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.root-lesson__line > span { color: var(--muted); font-size: 12.5px; }
+.root-lesson ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 18px; }
+.root-lesson li { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.root-lesson li a { padding: 5px 0; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.root-lesson .hint { margin: 2px 0; font-size: 12.5px; }
+@media (max-width: 600px) { .root-lesson__line { grid-template-columns: 1fr; gap: 0; margin-top: 4px; } .root-lesson li a, .root-lesson__head a { padding-block: 9px; } }
 .root-map { margin-top: 18px; }
 .root-map__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
 .root-map__head h2 { font-size: 16px; display: flex; align-items: center; gap: 8px; margin: 0; }

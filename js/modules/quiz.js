@@ -1,7 +1,7 @@
 /* =========================================================
    quiz.js — Konu sonu testi   (#/test/<sınıf>/<ders>/<ünite>/<kazanım>)
 
-   Yapay zeka, kazanımın anlatımından 30 soruluk etiketli havuz üretir.
+   Yapay zekâ, kazanımın anlatımından 30 soruluk etiketli havuz üretir.
    Geçmiş sonuçlar ve her cevap, sıradaki 10 test sorusunun zorluğunu belirler. Test bitince doğru/yanlış/boş sayılır,
    açıklamalar gösterilir; yanlış ve boş sorular yanlış defterine eklenir.
    Sonuç IndexedDB "quizzes" deposuna kaydedilir.
@@ -277,23 +277,23 @@
     const availability=new Set();
     const wake=()=>{for(const resolve of availability)resolve();availability.clear();};
     const merge=items=>{const seen=new Set(pool.map(q=>q.q.trim().toLocaleLowerCase().replace(/\s+/g,' ')));for(const q of items||[]){const sig=q.q.trim().toLocaleLowerCase().replace(/\s+/g,' ');if(!seen.has(sig)){seen.add(sig);pool.push(q);}}wake();};
-    const backgroundStatus=()=>{if(gone()||!startedTest)return;const el=view.querySelector('#qBackground');if(!el)return;const label=el.querySelector('[role=status]');if(backgroundDone){testSize=Math.min(N,pool.length);label.textContent=pool.length<N?(App.i18n.lang==='tr'?'Üretim durdu; '+pool.length+' geçerli soruyla devam ediliyor.':'Generation stopped; continuing with '+pool.length+' valid questions.'):(App.i18n.lang==='tr'?'Sorular hazır.':'Questions ready.');el.querySelector('button').hidden=true;}else label.textContent=App.i18n.lang==='tr'?pool.length+' soru hazır; kalanlar arka planda hazırlanıyor.':pool.length+' questions ready; the rest are being prepared.';};
+    const backgroundStatus=()=>{if(gone()||!startedTest)return;const el=view.querySelector('#qBackground');if(!el)return;const label=el.querySelector('[role=status]');if(backgroundDone){testSize=Math.min(N,pool.length);const size=view.querySelector('[data-quiz-size]');if(size&&!research)size.textContent=t('quiz.sub',{n:testSize});label.textContent=pool.length<N?(App.i18n.lang==='tr'?'Üretim durdu; '+pool.length+' geçerli soruyla devam ediliyor.':'Generation stopped; continuing with '+pool.length+' valid questions.'):(App.i18n.lang==='tr'?'Sorular hazır.':'Questions ready.');el.querySelector('button').hidden=true;}else label.textContent=App.i18n.lang==='tr'?pool.length+' soru hazır; kalanlar arka planda hazırlanıyor.':pool.length+' questions ready; the rest are being prepared.';};
     const stopBackground=()=>{backgroundDone=true;backgroundCtrl.abort();backgroundStatus();wake();};
 
-    const head =
+    const head = () =>
       '<div class="page-head"><div>' +
         '<nav class="crumbs"><a href="' + back + '">' + App.icon("chevronL") + esc(L(outcome.title)) + "</a></nav>" +
-        '<h1 style="margin-top:8px">' + esc(t("quiz.title")) + "</h1><p>" + esc(t(research ? "research.offlineBank" : "quiz.sub", { n: testSize })) + "</p></div></div>";
+        '<h1 style="margin-top:8px">' + esc(t("quiz.title")) + "</h1><p data-quiz-size>" + esc(t(research ? "research.offlineBank" : "quiz.sub", { n: testSize })) + "</p></div></div>";
 
     const loading = (model) => {
-      view.innerHTML = '<div class="page page--narrow">' + head +
+      view.innerHTML = '<div class="page page--narrow">' + head() +
         '<div class="card quiz-loading"><div class="stage"><span class="spinner"></span>' + App.icon("sparkle") +
         "<span>" + esc(t("quiz.generating")) + "</span>" + (model ? "<code>" + esc(model) + "</code>" : "") + '<span class="stage__time" id="qTime"></span></div>' +
         '<p class="hint">' + esc(t("quiz.generatingHint")) + '</p><div id="qGeneration"></div></div></div>';
       App.hydrateIcons(view);
     };
     loading("");
-    const generation = App.generation.mount(view.querySelector("#qGeneration"), 12, () => ctrl.abort());
+    const generation = App.generation.mount(view.querySelector("#qGeneration"), N, () => ctrl.abort());
     const stopGenerationGuard = App.generation.guard(ctrl);
     const started = Date.now();
     const tick = setInterval(() => { const el = view.querySelector("#qTime"); if (el) el.textContent = t("ai.seconds", { n: Math.round((Date.now() - started) / 1000) }); }, 1000);
@@ -332,13 +332,21 @@
       stopGenerationGuard();
       clearInterval(tick);
       if (gone()) return;
-      if (!research && !ctrl.signal.aborted) {
+      if (ctrl.signal.aborted) {
+        // Öğrenci kendisi vazgeçti: hata değil, sakin bir durum ve tek dokunuşla yeniden başlatma.
+        view.innerHTML = '<div class="page page--narrow">' + head() + '<section class="card quiz-cancelled" role="status"><h2>' + esc(t("gen.cancelledTitle")) + "</h2><p>" + esc(t("gen.cancelled")) + '</p><div class="page-head__actions">' +
+          '<button class="btn btn--primary" type="button" id="qRetry">' + App.icon("refresh") + esc(t("gen.restart")) + '</button><a class="btn" href="' + back + '">' + esc(t("quiz.backToLesson")) + "</a></div></section></div>";
+        App.hydrateIcons(view);
+        view.querySelector("#qRetry").addEventListener("click", () => App.router.refresh());
+        return () => ctrl.abort();
+      }
+      if (!research) {
         const ct=outcome.content || {};
-        view.innerHTML='<div class="page page--narrow">'+head+'<section class="card"><h2>'+esc(App.i18n.lang==='tr'?'Konu çalışmasına devam et':'Continue studying')+'</h2><p>'+esc(App.i18n.lang==='tr'?'Yapay zekâ şu anda test hazırlayamadı. Bu konunun örnekleriyle çalışabilir veya yeniden deneyebilirsin.':'The AI could not prepare a test right now. Use the lesson examples or try again.')+'</p>'+(ct.ornekler||[]).slice(0,5).map(x=>'<details><summary>'+esc(plain(L(x.soru)))+'</summary><div class="md">'+App.markdown.render(L(x.cozum)||'')+'</div></details>').join('')+'<div class="mis__actions"><a class="btn btn--primary" href="'+back+'">'+esc(t('quiz.backToLesson'))+'</a><button class="btn" id="qRetry">'+esc(t('ai.retry'))+'</button></div></section></div>';
+        view.innerHTML='<div class="page page--narrow">'+head()+'<section class="card"><h2>'+esc(App.i18n.lang==='tr'?'Konu çalışmasına devam et':'Continue studying')+'</h2><p>'+esc(App.i18n.lang==='tr'?'Yapay zekâ şu anda test hazırlayamadı. Bu konunun örnekleriyle çalışabilir veya yeniden deneyebilirsin.':'The AI could not prepare a test right now. Use the lesson examples or try again.')+'</p>'+(ct.ornekler||[]).slice(0,5).map(x=>'<details><summary>'+esc(plain(L(x.soru)))+'</summary><div class="md">'+App.markdown.render(L(x.cozum)||'')+'</div></details>').join('')+'<div class="mis__actions"><a class="btn btn--primary" href="'+back+'">'+esc(t('quiz.backToLesson'))+'</a><button class="btn" id="qRetry">'+esc(t('ai.retry'))+'</button></div></section></div>';
         view.querySelector('#qRetry').onclick=()=>App.router.refresh();
         return ()=>ctrl.abort();
       }
-      view.innerHTML = '<div class="page page--narrow">' + head +
+      view.innerHTML = '<div class="page page--narrow">' + head() +
         '<div class="msg__error"><b>' + esc(t("quiz.failed")) + "</b><p>" + esc(errorText(e)) + '</p><div class="msg__error-actions">' +
         '<button class="btn btn--sm" type="button" id="qRetry">' + App.icon("refresh") + esc(t("ai.retry")) + '</button><a class="btn btn--sm btn--ghost" href="' + back + '">' + esc(t("quiz.backToLesson")) + "</a></div></div></div>";
       App.hydrateIcons(view);
@@ -381,7 +389,7 @@
         '<div class="quiz-q__explain" hidden></div></section>';
     }
 
-    view.innerHTML = '<div class="page page--narrow">' + head +
+    view.innerHTML = '<div class="page page--narrow">' + head() +
       '<div class="quiz-meta hint">' + esc(t("quiz.madeBy", { model })) + "</div>" +
       (!research ? '<p class="hint" id="support182">'+esc(App.i18n.pick("Destek önerisi: ","Suggested support: ","Empfohlene Hilfe: "))+esc(supportPhase==='guided'?App.i18n.pick("rehberli; ipuçları açıkça sunulur.","guided; hints are prominent.","geführt; Hinweise sind sichtbar."):supportPhase==='light'?App.i18n.pick("hafif; önce kendi çözüm adımını dene, gerekirse ipucu iste.","light; try your own step before requesting hints.","leicht; versuche einen eigenen Schritt, Hinweise bei Bedarf."):App.i18n.pick("bağımsız; önce kendin dene. Tüm ipuçlarını yine açabilirsin.","independent; try first. All hints remain available.","selbstständig; versuche es zuerst. Alle Hinweise bleiben verfügbar."))+'</p>' : '') +
       (research ? '<p class="research-banner">' + esc(t("research.active", { group: research.policy.group })) + '</p>' : '') +
@@ -438,13 +446,6 @@
         return;
       }
       const sb = e.target.closest("[data-sim-i]");
-      const diagnostic = e.target.closest("[data-diagnostic-i]");
-      if (diagnostic && App.diagnosticTeacher) {
-        diagnostic.disabled = true;
-        try { const i=Number(diagnostic.dataset.diagnosticI); await App.diagnosticTeacher.start(questions[i],{sourceId:key+":"+i}); }
-        catch (err) { diagnostic.disabled=false; App.ui.toast(err.message,"error"); }
-        return;
-      }
       if (sb) {
         const q = questions[Number(sb.dataset.simI)];
         App.similar.open({ q: q.q, options: q.options, answer: q.answer, explain: q.explain, label: outcomeLabel(grade, subject, unit, outcome), key });
@@ -552,9 +553,7 @@
           if (j === q.answer && (ok || research)) x.classList.add("is-correct");
           else if (j === a) x.classList.add("is-wrong");
         });
-        if (q.explain) { const ex = sec.querySelector(".quiz-q__explain"); ex.hidden = false; ex.innerHTML = !ok && !research && App.diagnosticTeacher ?
-          '<p>'+esc((App.i18n && App.i18n.pick ? App.i18n.pick("Tam çözümden önce hangi adımda takıldığını kontrol et.","Before the full solution, check which step needs support.") : (App.i18n.lang==='en'?'Before the full solution, check which step needs support.':'Tam çözümden önce hangi adımda takıldığını kontrol et.')))+'</p><button class="btn btn--primary" type="button" data-diagnostic-i="'+i+'">'+esc((App.i18n && App.i18n.pick ? App.i18n.pick("Takıldığım adımı bul","Find the difficult step") : (App.i18n.lang==='en'?'Find the difficult step':'Takıldığım adımı bul')))+'</button><details><summary>'+esc((App.i18n && App.i18n.pick ? App.i18n.pick("Doğrudan çözümü göster","Show the solution directly") : (App.i18n.lang==='en'?'Show the solution directly':'Doğrudan çözümü göster')))+'</summary><div class="md">'+App.markdown.render(q.explain)+'</div></details>' :
-          "<b>" + esc(t("cur.solution")) + '</b><div class="md">' + App.markdown.render(q.explain) + "</div>"; }
+        if (q.explain) { const ex = sec.querySelector(".quiz-q__explain"); ex.hidden = false; ex.innerHTML = "<b>" + esc(t("cur.solution")) + '</b><div class="md">' + App.markdown.render(q.explain) + "</div>"; }
         const evaluation = App.metacognition.evaluate(q, a, observations[i]);
         sec.insertAdjacentHTML("beforeend", '<p class="meta-question-result">' + esc(t("meta.category." + evaluation.category)) + ' · ' + esc(t("meta.hintUse", { n: evaluation.hintLevel })) + '</p>' +
           (App.metacognition.reasonSchema(q) && (ok || research) ? '<p class="hint">' + esc(t("meta.expectedReason")) + ' ' + esc(q.reasonOptions[q.reasonAnswer]) + '</p>' : ''));
@@ -571,6 +570,11 @@
       if (!research && missed.some((x) => x.a >= 0)) App.mistakes.classifyPending().catch(() => {});
       const pct = Math.round((correct / questions.length) * 100);
       const res = view.querySelector("#qResult");
+      // Sonuçtan sonra tek belirgin adım: yanlış varsa tekrar, yoksa sıradaki konu.
+      const flat = subject.units.flatMap((u) => u.outcomes.map((o) => [u.id, o.id]));
+      const after = flat[flat.findIndex(([u, o]) => u === unit.id && o === outcome.id) + 1];
+      const nextStep = missed.length ? '<a class="btn btn--primary" href="#/yanlislar">' + App.icon("refresh") + esc(App.i18n.pick("Yanlışlarını tekrar et", "Review your mistakes", "Fehler wiederholen")) + "</a>"
+        : after ? '<a class="btn btn--primary" href="#/konular/' + grade.id + "/" + subject.id + "/" + after.join("/") + '">' + App.icon("chevron") + esc(t("cur.next")) + "</a>" : "";
       res.innerHTML =
         '<section class="card quiz-result"><div class="quiz-score"><span class="quiz-score__big">' + correct + "<small>/" + questions.length + "</small></span>" +
           '<span class="hint">' + esc(t("quiz.summary", { c: correct, w: wrong, e: empty, pct })) + "</span></div>" +
@@ -578,9 +582,8 @@
           '<p class="quiz-verdict">' + esc(pct >= 80 ? t("quiz.great") : pct >= 50 ? t("quiz.good") : t("quiz.review")) + "</p>" +
           (!research && missed.length ? '<p class="hint">' + App.icon("bookmark") + esc(t("quiz.addedToMistakes", { n: missed.length })) + "</p>" : "") +
           App.metacognition.summaryHtml(metacognition) +
-          '<div class="mis__actions">' + (research ? '<button class="btn btn--primary" type="button" id="qResearchShare">' + esc(t("research.shareResult")) + '</button><a class="btn" href="#/arastirma">' + esc(t("research.title")) + '</a>' : '<button class="btn btn--primary" type="button" id="qAgain">' + App.icon("refresh") + esc(t("quiz.again")) + '</button>') +
-          '<a class="btn" href="' + back + '">' + esc(t("quiz.backToLesson")) + "</a>" +
-          (!research && missed.length ? '<a class="btn btn--ghost" href="#/yanlislar">' + App.icon("bookmark") + esc(t("mis.title")) + "</a>" : "") + "</div></section>";
+          '<div class="mis__actions">' + (research ? '<button class="btn btn--primary" type="button" id="qResearchShare">' + esc(t("research.shareResult")) + '</button><a class="btn" href="#/arastirma">' + esc(t("research.title")) + '</a>' : nextStep + '<button class="btn" type="button" id="qAgain">' + App.icon("refresh") + esc(t("quiz.again")) + '</button>') +
+          '<a class="btn" href="' + back + '">' + esc(t("quiz.backToLesson")) + "</a>" + "</div></section>";
       App.hydrateIcons(res);
       const again = res.querySelector("#qAgain");
       if (again) again.addEventListener("click", () => App.router.refresh());

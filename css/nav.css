@@ -202,29 +202,31 @@ kbd { display: inline-block; min-width: 22px; padding: 1px 6px; border-radius: 6
 .nav__item[aria-current="page"] { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .hub-tile, .home-pins a { transition: none; } }
 
-/* Alt sekmeler: ana sekmenin altında açılan küçük liste (yan menü) */
-.nav-sub { display: flex; flex-direction: column; gap: 2px; margin: 0 5px 6px 22px; padding-left: 8px; border-left: 2px solid var(--border); }
+/* Menüde arama: sonuçlar başlıksız ve girintisiz düz listedir */
+.nav-sub { display: flex; flex-direction: column; gap: 2px; }
 .nav-sub[hidden] { display: none; }
-.nav-sub__arrow { display: inline-flex; margin-left: auto; }
-.nav__item .nav-sub__arrow .ico { width: 15px; height: 15px; transition: transform .18s var(--ease); }
-.nav__item[aria-expanded="false"] .nav-sub__arrow .ico { transform: rotate(-90deg); }
-#sidebar .nav-sub .nav__item--sub { height: auto; min-height: 36px; margin: 0; padding: 7px 10px; font-size: 12.5px; font-weight: 500; white-space: normal; }
-#sidebar .nav-sub .nav__item--sub.is-active { background: var(--accent-soft); color: var(--accent-text); font-weight: 700; }
-.nav-group:not(.is-more) .nav__item[data-more]:not(.is-active):not([aria-current="page"]) + .nav-sub { display: none; }
-.nav.is-filtering .nav__item[data-more]:not([hidden]) + .nav-sub:not([hidden]) { display: flex !important; }
-.app.is-collapsed .nav-sub, .app.is-collapsed .nav-sub__arrow { display: none !important; }
-@media (max-width: 900px) { #sidebar .nav-sub .nav__item--sub { min-height: 44px; font-size: 13px; } }
+
+/* Bölümün diğer sayfaları: sayfanın üstünde tek sıra sekme */
+.section-tabs { position: relative; z-index: 1; flex: none; }
+.section-tabs[hidden] { display: none; }
+.section-tabs__row { display: flex; gap: 4px; max-width: 1120px; margin: 0 auto; padding: 10px 32px 0; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--border); }
+.section-tabs__row::-webkit-scrollbar { display: none; }
+.section-tabs a { flex: none; display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-bottom: 3px solid transparent; color: var(--text-2); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.section-tabs a:hover { color: var(--text); }
+.section-tabs a[aria-current] { color: var(--text); border-bottom-color: var(--accent); }
+.section-tabs a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px; }
+@media (max-width: 860px) { .section-tabs__row { padding-inline: 16px; padding-top: 0; } }
 /* Aynı düzen "Tüm araçlar" kartlarında */
 .hub-tile--nested { flex-direction: column; }
 .hub-tile--nested .hub-tile__link { flex: 0 0 auto; }
 .hub-tile--nested .mobile-link-arrow { display: inline-flex; margin-left: auto; align-self: center; color: var(--text-2); }
 .hub-tile--nested .mobile-link-arrow .ico { width: 16px; height: 16px; transition: transform .18s var(--ease); }
 .hub-tile__link[aria-expanded="true"] .mobile-link-arrow .ico { transform: rotate(180deg); }
-.hub-tile__subs { display: flex; flex-direction: column; gap: 6px; padding: 0 14px 14px 62px; }
+.hub-tile__subs { display: flex; flex-direction: column; gap: 2px; padding: 0 8px 8px; }
 .hub-tile__subs[hidden], .hub-tile__subs a[hidden] { display: none; }
 .hub-tile__subs a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface); color: var(--text); font-size: .88rem; font-weight: 600; text-decoration: none; }
 .hub-tile__subs a:hover { border-color: var(--accent-text); background: var(--accent-soft); }
 .hub-tile__subs a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
 .hub-tile__subs .ico { width: 14px; height: 14px; flex: none; }
 @media (max-width: 860px) { .hub-tile__subs { padding: 0 12px 12px; } .hub-tile__subs a { min-height: 44px; } }
-@media (prefers-reduced-motion: reduce) { .nav-sub__arrow .ico, .hub-tile--nested .mobile-link-arrow .ico { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .hub-tile--nested .mobile-link-arrow .ico { transition: none; } }

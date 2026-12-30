@@ -144,11 +144,11 @@
 
   /* ---------------- Sayfa ---------------- */
   async function render(view) {
-    App.setTitle(T("Soru Asistanı", "Question Assistant"));
+    App.setTitle(T("Fotoğraftan Soru Çöz", "Solve from a Photo"));
     const st = { img: null, src: null, crop: null, result: null, scanId: null, busy: false };
     view.innerHTML =
       '<div class="page sa-page">' +
-        '<div class="page-head"><div><h1>' + esc(T("Soru Asistanı", "Question Assistant")) + "</h1><p>" +
+        '<div class="page-head"><div><h1>' + esc(T("Fotoğraftan Soru Çöz", "Solve from a Photo")) + "</h1><p>" +
           esc(T("Sorunun fotoğrafını çek ya da seç. Metni cihazında okur, büyük olasılıkla hangi konudan olduğunu söyler; istersen ipucu ya da çözüm ister, yanlış defterine eklersin.",
             "Take or pick a photo of a question. It reads the text on your device, suggests the likely topic, and lets you ask for a hint or solution, or save it to your mistake log.")) + "</p></div></div>" +
         '<section class="card sa-drop" id="saDrop" tabindex="0" aria-label="' + esc(T("Fotoğraf seç", "Choose a photo")) + '">' +

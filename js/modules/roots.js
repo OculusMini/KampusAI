@@ -477,11 +477,11 @@
     const alert = d && d.type === "root" && d.items[0]
       ? '<div class="root-verdict root-verdict--root">' + App.icon("roots") + "<div><b>" + esc(t("root.vRoot", { topic: titleOf(d.items[0].key) })) + "</b><p>" + esc(t("root.cardWhy", { score: me.score })) + "</p>" +
         '<a class="btn btn--sm btn--primary" href="' + lessonHref(d.items[0].key) + '">' + esc(t("root.studyRoot")) + "</a></div></div>" : "";
-    const row = (k) => '<li><a href="' + lessonHref(k) + '">' + (subjKey(k) !== sk ? '<small class="root-path__subj">' + esc(subjOf(k)) + "</small> " : "") + esc(shortTitle(k, 90)) + "</a>" + chip(stat(M, k)) + "</li>";
-    return '<section class="card lesson__section root-lesson"><h2>' + App.icon("roots") + esc(t("root.cardTitle")) + "</h2>" + alert +
-      (pre.length ? '<p class="hint">' + esc(t("root.needs")) + '</p><ul class="root-list">' + pre.map(row).join("") + "</ul>" : '<p class="hint">' + esc(t("root.isBase")) + "</p>") +
-      (unl.length ? '<p class="hint">' + esc(t("root.unlocks")) + '</p><ul class="root-list root-list--next">' + unl.map(row).join("") + "</ul>" : "") +
-      '<a class="btn btn--sm btn--ghost" href="#/kok/' + sk + '">' + App.icon("layers") + esc(t("root.seeMap")) + "</a></section>";
+    const link = (k) => '<li><a href="' + lessonHref(k) + '">' + (subjKey(k) !== sk ? '<small class="root-path__subj">' + esc(subjOf(k)) + "</small> " : "") + esc(shortTitle(k, 90)) + "</a>" + chip(stat(M, k)) + "</li>";
+    const line = (label, keys) => '<div class="root-lesson__line"><span>' + esc(label) + "</span><ul>" + keys.map(link).join("") + "</ul></div>";
+    return '<section class="card lesson__section root-lesson"><div class="root-lesson__head"><h2>' + App.icon("roots") + esc(t("root.cardTitle")) + '</h2><a href="#/kok/' + sk + '">' + esc(t("root.seeMap")) + "</a></div>" + alert +
+      (pre.length ? line(t("root.needs"), pre) : '<p class="hint">' + esc(t("root.isBase")) + "</p>") +
+      (unl.length ? line(t("root.unlocks"), unl) : "") + "</section>";
   }
 
   /** Test sonucunda: düşük puan alındıysa kök eksik ipucu */

@@ -167,7 +167,7 @@
     App.i18n.apply(document);
     renderLangSwitch();
     renderThemeSwitch();
-    const appearanceOnboarding = await App.appearance.startOnboarding();
+    await App.appearance.startOnboarding();
     // v1.73: birbirinden bağımsız yerel kayıtlar sırayla değil aynı anda okunur (daha kısa açılış)
     await Promise.all([
       App.lessons.load().catch(() => {}),          // yapay zekâyla hazırlanmış konu listeleri ve anlatımlar
@@ -234,13 +234,9 @@
       if (!typing && !App.modules.assistant.isBusy() && !document.querySelector(".modal-backdrop")) App.router.refresh();
     });
 
-    // Ders hatırlatıcıları (Programım'daki bloklar) ve ilk açılış tanıtım turu
+    // Ders hatırlatıcıları (Programım'daki bloklar). Tanıtım yalnız Kullanım Rehberi'nden açılır.
     App.reminders.init();
     if (App.smartNotify) App.smartNotify.init();
-    if (!appearanceOnboarding && App.router.current().name !== "sinifa-katil") {
-      App.tour.maybeStart();
-      App.tour.shouldShow().then((tour) => { if (!tour) setTimeout(() => App.modules.aiSettings.askPriority(), 1500); }).catch(() => {});
-    }
 
     // Yapay zekayı arka planda yokla (Ollama açık mı, internet servisi ayarlı mı)
     App.modules.assistant.refreshStatus();

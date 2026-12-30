@@ -1,5 +1,5 @@
 /* Shared tokens keep every existing palette, contrast and motion preference effective. */
-.desktop-nav, #desktopAppearance { display: none; }
+.desktop-nav { display: none; }
 @media (min-width:1100px) {
   .app { gap: 12px; padding: max(12px,var(--ui-safe-top,0px)) max(12px,var(--ui-safe-right,0px)) max(12px,var(--ui-safe-bottom,0px)) max(12px,var(--ui-safe-left,0px)); }
   .sidebar { border:1px solid var(--border); border-radius:var(--radius-lg,24px); }
@@ -11,7 +11,8 @@
   .topbar__actions #newChatBtn { display:none; }
   .topbar__actions .search-trigger { width:36px; min-width:36px; height:38px; padding:8px; justify-content:center; border-color:transparent; background:transparent; }
   .topbar__actions .search-trigger__text, .topbar__actions .search-trigger__kbd { display:none; }
-  #desktopAppearance { display:inline-grid; }
+  /* Arama soldaki menüde, ayarlar profil düğmesindedir; menü daraltılınca üst çubuktaki arama görünür. */
+  .app:not(.is-collapsed) .topbar__actions .search-trigger, #quickPanel #quickSettings { display:none; }
   .desktop-nav { isolation:isolate; display:flex; align-items:stretch; gap:4px; padding:5px; position:relative; flex:1; min-width:0; border:1px solid var(--border); border-radius:var(--radius-pill,32px); background:var(--surface-2); }
   .desktop-nav__link { position:relative; z-index:1; display:flex; justify-content:center; align-items:center; gap:7px; flex:1; min-width:0; min-height:48px; padding:8px 10px; border-radius:var(--radius-pill,32px); color:var(--text-2); font-size:12px; line-height:1.25; text-align:center; font-weight:600; text-decoration:none; transition:color .18s; }
   .desktop-nav__link .ico { width:17px; height:17px; flex:none; }
@@ -20,7 +21,7 @@
   .desktop-nav__label { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
   .desktop-nav__link:hover, .desktop-nav__link:focus-visible, .desktop-nav__link.is-current { color:var(--text); }
   .desktop-nav__link:focus-visible { outline:2px solid var(--accent-text); outline-offset:2px; }
-  .desktop-nav__link--ai { flex:1.08 1 auto; color:var(--accent-text); border:1px solid var(--accent-text); background:var(--accent-soft); font-weight:750; box-shadow:0 0 8px var(--accent-soft); }
+  .desktop-nav__link--ai { flex:1.08 1 auto; color:var(--accent-text); border:1px solid var(--accent-text); background:var(--accent-soft); font-weight:700; box-shadow:0 0 8px var(--accent-soft); }
   .desktop-nav__link--ai .ico { width:22px;height:22px; }
   .desktop-nav__indicator { position:absolute; left:0;top:0;pointer-events:none;z-index:0;border-radius:var(--radius-pill,32px); background:var(--surface-elevated,var(--surface-solid));border:1px solid var(--border-strong);box-shadow:var(--glass-inset,inset 0 1px rgba(255,255,255,.1)); }
   .view { scrollbar-gutter:stable; }

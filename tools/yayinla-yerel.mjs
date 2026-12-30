@@ -102,16 +102,23 @@ async function verifySite() {
 try {
   if (process.platform !== "win32") throw new Error("Bu başlatıcı Windows geliştirme ortamı içindir.");
   if (args.includes("--help")) {
-    console.log('Yayinla-KampusAI.cmd [--wsl "Debian 12 test dağıtımı"] [--publish-only | --build-only] [--downloads-only]');
+    console.log('Yayinla-KampusAI.cmd [--wsl "Debian 12 test dağıtımı"] [--publish-only | --build-only [--no-linux]] [--downloads-only]');
     process.exit(0);
   }
   const resume = args.includes("--publish-only");
   const buildOnly = args.includes("--build-only");
   if (resume && buildOnly) throw new Error("--build-only and --publish-only cannot be combined.");
   if (!resume) {
-    const distro = selectDistro();
-    console.log(distro + " içinde Linux ve Pardus paketlerinin kurulum testi çalışacak.");
-    run(process.execPath, [gate, "--version", version, "--build", "--wsl", distro],
+    const linux = [];
+    if (args.includes("--no-linux")) {
+      if (!buildOnly) throw new Error("--no-linux yalnız --build-only ile kullanılır.");
+      linux.push("--no-linux");
+    } else {
+      const distro = selectDistro();
+      console.log(distro + " içinde Linux ve Pardus paketlerinin kurulum testi çalışacak.");
+      linux.push("--wsl", distro);
+    }
+    run(process.execPath, [gate, "--version", version, "--build", ...linux],
       "Paket derleme ve doğrulama tamamlanamadı", signingEnvironment());
   }
   if (buildOnly) process.exit(0);

@@ -18,8 +18,8 @@
   const routeList=()=>App.hub.TOOLS.filter(x=>x[0]).map(x=>x[0]);
   const widgets=[
     ["bugun","sun",["Bugün","Today"],["Bugünün planı ve çalışma özeti","Today's plan and study summary"]],
-    ["konular","book",["Dersler","Lessons"],["Konu anlatımlarına devam et","Continue lesson topics"]],
-    ["tekrar","refresh",["Tekrarlar","Reviews"],["Bilgilerini pekiştir","Strengthen what you learned"]],
+    ["konular","book",["Konu Anlatımı","Lessons"],["Konu anlatımlarına devam et","Continue lesson topics"]],
+    ["tekrar","refresh",["Tekrar ve Kartlar","Review & Flashcards"],["Bilgilerini pekiştir","Strengthen what you learned"]],
     ["program","calendar",["Ders Programı","Schedule"],["Haftalık hedef ve dersler","Weekly goals and lessons"]],
   ];
   // v1.81: hedefe göre ana ekran (goal-home.js) araç listesindeki her ekranı kart yapabilir
@@ -41,7 +41,7 @@
   function homeHtml(){
     const current=order(),list=current.map(widgetFor).filter(Boolean);
     return (G()?G().cardHtml():"")+'<section class="v159-home"><div class="v159-home__head"><span>'+esc(T("Benim Alanım","My Workspace"))+
-      (G()?G().headHtml():"")+'</span><a href="#/panel">'+App.icon("settings")+esc(T("Düzenle","Customize"))+'</a></div>'+
+      '</span><a href="#/panel">'+App.icon("settings")+esc(T("Düzenle","Customize"))+'</a></div>'+
       '<div class="v159-home__grid">'+list.map(widgetHtml).join("")+'</div></section>';
   }
   function panel(view){

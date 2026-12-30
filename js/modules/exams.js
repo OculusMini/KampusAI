@@ -540,7 +540,7 @@
         (r.notes ? '<p class="hint">' + esc(r.notes) + "</p>" : "") +
         (r.topics.length ? '<div class="ex-imp__topics"><b>' + esc(T("Konu konu yanlış ve boşlar", "Mistakes by topic")) + "</b><ul>" + r.topics.slice(0, 30).map((x) =>
           "<li>" + (x.key ? '<a href="#/konular/' + esc(x.key) + '">' + esc(x.topic) + "</a>" : esc(x.topic)) + ' <span class="hint">' + esc(subjLabel(x.subject)) + "</span> <b>" + x.wrong + T(" Y", " W") + "</b>" + (x.blank ? " · " + x.blank + T(" B", " B") : "") + "</li>").join("") +
-          '</ul><p class="hint">' + esc(T("Konu yanlışları denemeyle birlikte kaydedilir; Deneme Takibi'nde ve önerilerde kullanılır.", "Topic mistakes are saved with the exam and used in tracking and suggestions.")) + "</p></div>" : "") +
+          '</ul><p class="hint">' + esc(T("Konu yanlışları denemeyle birlikte kaydedilir; Denemeler'de ve önerilerde kullanılır.", "Topic mistakes are saved with the exam and used in tracking and suggestions.")) + "</p></div>" : "") +
         '<p class="hint">' + esc(T("Yeşil çerçeveli kutular fotoğraftan dolduruldu; yanlış okunan varsa düzeltip kaydet.", "Green-outlined boxes were filled from the photo; fix anything misread, then save.")) + "</p>";
       App.hydrateIcons(out);
     }

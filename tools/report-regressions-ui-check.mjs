@@ -120,7 +120,8 @@ try {
     await page.reload();
     assert.equal(await page.locator("#sName").inputValue(), "Puan hedefi " + width);
 
-    await page.locator("#searchBtn").click();
+    if (await page.locator("#searchBtn").isVisible()) await page.locator("#searchBtn").click();
+    else await page.keyboard.press("Control+k");
     await page.locator(".palette__input").fill(width === 390 ? "kavanoz" : "Ekosistem Kavanozu");
     const result = page.getByRole("option").filter({ hasText: "Ekosistem Kavanozu" }).first();
     await result.waitFor();
@@ -148,47 +149,10 @@ try {
     assert.equal(await page.locator("#view .rq").count(), 0);
   }
 
-  await navigate(page, "simulasyon");
-  await page.evaluate(() => {
-    window.qaRequests = [];
-    App.ai.generate = opts => new Promise(resolve => window.qaRequests.push({ resolve, signal: opts.signal }));
-    window.qaExamResponse = { data: { questions: Array.from({ length: 5 }, (_, i) => ({ q: "Test " + i, options: ["Bir", "İki", "Üç", "Dört"], answer: 0, explain: "Açıklama" })) } };
-  });
-  await page.locator("#simN").selectOption("10");
-  await page.locator("#simStart").click();
-  await page.waitForFunction(() => window.qaRequests.length === 2);
-  await navigate(page, "bugun");
-  await page.evaluate(() => window.qaRequests.forEach(request => {
-    if (!request.signal.aborted) throw new Error("The old simulation request was not cancelled.");
-    request.resolve(window.qaExamResponse);
-  }));
-  assert.equal(await page.locator("#simTimer").count(), 0);
-  await navigate(page, "simulasyon");
-  await page.evaluate(() => { App.ai.generate = async () => window.qaExamResponse; });
-  await page.locator("#simStart").click();
-  await page.locator(".sim-q [data-opt='0']").click();
-  await page.locator("#simFlag").click();
-  await page.locator("[data-go='1']").click();
-  const draft = await page.evaluate(() => App.prefs.get("simDraft"));
-  assert.equal(draft.idx, 1);
-  assert.equal(draft.answers[0], 0);
-  assert.equal(draft.flags[0], true);
-  await page.reload();
-  await page.locator('[data-jump="1"].is-cur').waitFor();
-  await page.locator('[data-jump="0"].is-ans.is-flag').waitFor();
-  assert.equal(await page.evaluate(() => App.prefs.get("simDraft").endAt), draft.endAt);
-  await page.clock.setFixedTime(new Date(draft.endAt + 100));
-  await page.reload();
-  await page.getByRole("heading", { name: "Deneme sonucu" }).waitFor();
-  await page.reload();
-  await page.locator("#simStart").waitFor();
-  assert.equal(await page.evaluate(async id => (await App.db.get("meta", "simHistory")).list.filter(x => x.id === id).length, draft.id), 1);
-  assert.equal(await page.evaluate(() => App.prefs.get("simDraft", null)), null);
-
   // 1.98.8: Belgeler (sunum taslağı ve PPTX dışa aktarma) kaldırıldı.
 
   assert.deepEqual(h.errors, []);
-  console.log("Report regressions: safe restore, exams, goals, schedules, score, search, review, timed simulations passed.");
+  console.log("Report regressions: safe restore, exams, goals, schedules, score, search, review passed.");
 } finally {
   await h.close();
 }

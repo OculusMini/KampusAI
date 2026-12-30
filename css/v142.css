@@ -164,7 +164,7 @@
 .k-sheet h3 { font-size: 1.08em; margin: 0 0 2mm; color: var(--k-ink); padding-bottom: 1.2mm; border-bottom: 1.5px solid var(--k-ink); }
 .k-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 6mm; border-bottom: 3px solid var(--k-a); padding-bottom: 3mm; }
 .k-head p { color: var(--k-mute); margin: 0; }
-.k-brand { font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: .85em; color: var(--k-a); }
+.k-brand { font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: .85em; color: var(--k-a); }
 .k-badge { display: inline-block; padding: 1.4mm 3mm; border-radius: 99px; font-weight: 700; border: 1.5px solid currentColor; white-space: nowrap; }
 .k-badge--ok { color: var(--k-good); }
 .k-badge--over { color: var(--k-bad); border-style: dashed; }

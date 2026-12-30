@@ -25,11 +25,13 @@
 .zc-band { position: absolute; height: 22px; border-radius: 6px; border: 0; background: color-mix(in srgb, var(--c) 28%, transparent); border-left: 3px solid var(--c); color: var(--text); font: inherit; font-size: 11.5px; text-align: left; padding: 0 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; cursor: pointer; }
 .zc-band span { position: sticky; left: 8px; }
 .zc-cardwrap { margin-top: 12px; }
-.zc-card { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+.zc-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+/* Konum kutusu yalnız harita çizilince yer kaplar */
+.zc-card:has(.zc-map:not([hidden])) { grid-template-columns: minmax(0, 1fr) 300px; }
 .zc-card h2 { margin: 6px 0 6px; font-size: 1.2rem; }
 .zc-card p { margin: 0 0 10px; color: var(--text-2); line-height: 1.6; }
 .zc-card__meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.zc-year { font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.zc-year { font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .zc-tag { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--c) 20%, transparent); color: var(--text); font-size: 11.5px; font-weight: 600; }
 .zc-card__act { display: flex; flex-wrap: wrap; gap: 6px; }
 .zc-map { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
@@ -41,7 +43,7 @@
 .zc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .zc-li { width: 100%; display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; border-left: 4px solid var(--c); }
 .zc-li:hover, .zc-li.is-sel { border-color: var(--c); background: color-mix(in srgb, var(--c) 10%, var(--surface)); }
-.zc-li__y { flex: none; width: 74px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.zc-li__y { flex: none; width: 74px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .zc-li__t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .zc-li__t small { color: var(--text-2); font-size: .84rem; line-height: 1.45; }
 .zc-quiz { max-width: 720px; }
@@ -52,10 +54,10 @@
 .zc-opt:hover:not(:disabled) { border-color: var(--accent); }
 .zc-opt.is-right { border-color: var(--good); background: color-mix(in srgb, var(--good) 14%, var(--surface-solid)); }
 .zc-opt.is-wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--surface-solid)); }
-.zc-opt__y { font-weight: 800; font-size: 1.1rem; }
+.zc-opt__y { font-weight: 700; font-size: 1.1rem; }
 .zc-src { margin-top: 14px; }
 @media (max-width: 900px) {
-  .zc-card { grid-template-columns: 1fr; }
+  .zc-card, .zc-card:has(.zc-map:not([hidden])) { grid-template-columns: 1fr; }
   .zc-quiz__opts { grid-template-columns: 1fr; }
   .zc-eras { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--mobile-page-gutter, 16px)); margin-block: 0 8px; padding-inline: var(--mobile-page-gutter, 16px); scrollbar-width: none; }
   .zc-era { flex: none; }

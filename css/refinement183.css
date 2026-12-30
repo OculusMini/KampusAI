@@ -19,7 +19,7 @@ summary { cursor:pointer; }
 .evidence-kpis { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:24px 0; }
 .evidence-kpi { display:flex; flex-direction:column; gap:12px; padding:24px; }
 .evidence-kpi h2 { font-size:16px; line-height:1.5; font-weight:600; margin:0; }
-.evidence-kpi__value { font-size:34px; font-weight:750; letter-spacing:normal; line-height:1.2; font-variant-numeric:tabular-nums; }
+.evidence-kpi__value { font-size:34px; font-weight:700; letter-spacing:normal; line-height:1.2; font-variant-numeric:tabular-nums; }
 .evidence-kpi__value.is-empty { font-size:20px; letter-spacing:0; color:var(--text-2); }
 .evidence-kpi p { margin:0; font-size:14px; color:var(--text-2); line-height:1.7; }
 .evidence-columns { display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; }

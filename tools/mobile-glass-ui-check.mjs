@@ -18,7 +18,7 @@ try {
   }), "Horizontal overflow at " + page.url());
 
   assert.equal(await page.locator("#tabbar a").count(), 5);
-  assert.match(await page.locator("#tabbar a").nth(2).innerText(), /Yapay zekâ/);
+  assert.match(await page.locator("#tabbar a").nth(2).innerText(), /Yapay Zekâ/);
   assert.equal(await page.locator("#a11yBtn").isVisible(), false);
   for (const selector of ["#menuBtn", "#searchBtn", "#quickBtn", '.composer [data-act="model"]',
     ".composer__options-toggle", ".composer__send"]) await tapTarget(selector);

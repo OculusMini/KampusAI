@@ -133,7 +133,7 @@
     if (name === "denemeler" || name === "program" || name === "bugun") App.router.refresh();
   }
 
-  /* ---------------- Kart (Deneme Takibi ve Programım) ---------------- */
+  /* ---------------- Kart (Denemeler ve Programım) ---------------- */
   function cardHtml() {
     const s = state || { enabled: true };
     const toggle = '<label class="check-row autoplan__toggle"><input type="checkbox" data-autoplan-toggle' + (s.enabled ? " checked" : "") + "> <span>" +

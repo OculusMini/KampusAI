@@ -60,7 +60,6 @@ nav.crumbs > a .ico { margin-top: 0; }
 /* Araç kartları, özellik durumu ve günlük plan: satırlar arası pay */
 .hub-tile__txt b { line-height: 1.35; }
 .hub-tile__txt small { margin-top: 4px; line-height: 1.5; }
-.ai-capability__status { margin-block: 6px 10px; }
 .ai-capability__grid h3 { margin-bottom: 4px; }
 .ai-capability__grid li + li { margin-top: 3px; }
 #view .card ol > li > a > small { white-space: nowrap; }

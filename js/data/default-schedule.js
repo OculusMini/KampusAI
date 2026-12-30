@@ -34,7 +34,7 @@ App.data.scheduleKinds = {
   App.data.defaultSchedule = {
     name: { tr: "Dengeli YKS Haftası", en: "Balanced YKS Week" },
     description: {
-      tr: "Okul günlerinde akşam 3 blok, hafta sonu deneme ve analiz. Kendi programınıza kopyalayıp düzenleyebilirsiniz.",
+      tr: "Okul günlerinde akşam 3 blok, hafta sonu deneme ve analiz. Kendi programına kopyalayıp düzenleyebilirsin.",
       en: "Three evening blocks on school days, a practice exam and review at the weekend. Copy it to your own schedule to edit it."
     },
     blocks: [

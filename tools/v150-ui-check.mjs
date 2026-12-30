@@ -41,22 +41,22 @@ try {
   await page.evaluate(id=>App.favorites.open("ai:"+id),id);
   assert.match(await page.inputValue("#composer textarea"), /Notumu koru/);
   assert.match(await page.inputValue("#composer textarea"), /Benim için/);
-  await page.evaluate(() => App.router.go("araclar/study"));
-  await page.waitForSelector("[data-hub-category=study]");
+  await page.evaluate(() => App.router.go("araclar/explore"));
+  await page.waitForSelector("[data-hub-category=explore]");
   assert.equal(
     await page
-      .locator("[data-hub-category=study]")
+      .locator("[data-hub-category=explore]")
       .getAttribute("aria-pressed"),
     "true",
   );
   assert.equal(await page.locator(".hub-tile[data-r=bilim-lab]").isVisible(), true);
   assert.equal(
-    await page.locator(".hub-tile[data-r=oyunlar]").isVisible(),
+    await page.locator(".hub-tile[data-r=tekrar]").isVisible(),
     false,
   );
   await page.click("[data-hub-category=practice]");
   assert.equal(
-    await page.locator(".hub-tile[data-r=oyunlar]").isVisible(),
+    await page.locator(".hub-tile[data-r=tekrar]").isVisible(),
     true,
   );
   await page.fill("#hubQ", "zz-no-match");

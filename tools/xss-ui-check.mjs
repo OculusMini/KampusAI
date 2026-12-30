@@ -57,8 +57,8 @@ try {
   const { ids, n } = workers[0].seeded;
   assert.ok(n > 150, "saldırı metni yeterince alana yazıldı: " + n);
   const e = encodeURIComponent, extra = [
-    ...ids.chats.map((id) => "sohbet/" + e(id)), ...ids.exams.map((id) => "denemeler/duzenle/" + e(id)), "deneme-kocu/analiz/demo_coach", "denemeler/hedef-yol-haritasi",
-    "konular/9/matematik/u1/k1", "konular/12/biyoloji/u2/k1", "anlat/12/biyoloji/u2/k1", "kontrol/12/biyoloji/u2/k1", "kartlar/incele", "program/benim", "duello/oyna/demo_duel", "tani-ogretmen/demo_diagnostic", "yazili/12/matematik"];
+    ...ids.chats.map((id) => "sohbet/" + e(id)), ...ids.exams.map((id) => "denemeler/duzenle/" + e(id)), "denemeler/hedef-yol-haritasi",
+    "konular/9/matematik/u1/k1", "konular/12/biyoloji/u2/k1", "anlat/12/biyoloji/u2/k1", "kontrol/12/biyoloji/u2/k1", "kartlar/incele", "program/benim", "duello/oyna/demo_duel", "yazili/12/matematik"];
   const queue = [...new Set([...names].filter((x) => x !== "test").concat(extra))];
   const total = queue.length;
   await Promise.all(workers.map(async ({ page }) => {

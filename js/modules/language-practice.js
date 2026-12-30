@@ -33,12 +33,17 @@
     ["role", "Rol oyunu", "Role-play"],
     ["dict", "Dinle-yaz", "Dictation"],
   ];
+  // Açık olan dil ve mod dolu düğmeyle ve aria-current ile belirtilir.
+  const choice = (path, label) => {
+    const now = App.router.current().path, on = now === path || (path !== "konusma" && now.startsWith(path + "/"));
+    return '<a class="btn' + (on ? " btn--primary is-on" : "") + '"' + (on ? ' aria-current="page"' : "") + ' href="#/' + path + '">' + esc(label) + "</a>";
+  };
   const choices = () =>
     '<nav class="lang-choice" aria-label="' +
     T("Çalışma dili", "Study language") +
-    '"><a class="btn" href="#/konusma">' + esc(T("English · konuşma", "English · speaking")) +
-    '</a><a class="btn" href="#/konusma/pratik">' + esc(T("English · pratik", "English · practice")) +
-    '</a><a class="btn" href="#/konusma/de">Deutsch</a></nav>';
+    '">' + choice("konusma", T("İngilizce · konuşma", "English · speaking")) +
+    choice("konusma/pratik", T("İngilizce · alıştırma", "English · practice")) +
+    choice("konusma/de", T("Almanca", "German")) + "</nav>";
   const progKey = (lang) => "language:" + (lang || "de") + ":progress";
   function progress(lang) {
     const v = App.prefs.get(progKey(lang), {});

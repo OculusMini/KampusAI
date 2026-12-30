@@ -1,7 +1,7 @@
 /* =========================================================
    score.js — Puan Hesaplama ve Hedef Bölüm   (#/puan)
 
-   • Netler Deneme Takibi'nden gelir (son N denemenin ortalaması); öğrenci isterse
+   • Netler Denemeler'den gelir (son N denemenin ortalaması); öğrenci isterse
      her neti değiştirip "ya şöyle olsaydı" diye deneyebilir (kaydedilmez).
    • Tahmini puanlar: TYT, SAY, EA, SÖZ (ham) ve OBP katkısıyla yerleştirme puanı.
    • Hedef bölüm: adı, puan türü ve taban puanı (YÖK Atlas'tan) → fark ve öneriler:
@@ -11,7 +11,7 @@
    v1.98.6: hedef bölüm resmî veriden (YÖK Atlas / ÖSYM taban puanı, js/data/tercih-2025.js) seçilebilir;
    resmî veri yoksa öğrenci hedef puanı kendisi girer. Kaynak ve yıl ekranda her zaman yazar; veri uydurulmaz.
    "Gereken netler" tablosu farkı derslere dağıtır (App.goalCalc.requiredNets) ve kazanım, odak, hedef
-   netler (Deneme Takibi / Bugün) ve haftalık plan ile bağlantı kurar.
+   netler (Denemeler / Bugün) ve haftalık plan ile bağlantı kurar.
 
    Katsayılar YAKLAŞIKTIR: ÖSYM puanı standart puanla (sınava girenlerin ortalaması ve
    sapmasıyla) hesaplar; aşağıdaki ham katsayılar son yıllarda yaygın kullanılan ortalama
@@ -189,8 +189,8 @@
 
         '<section class="card">' +
           '<div class="card__title">' + App.icon("chart") + esc(T("Netler", "Nets")) + "</div>" +
-          '<p class="hint">' + esc(noExams ? T("Henüz deneme yok: netleri buraya elle yazabilir ya da Deneme Takibi'nden deneme ekleyebilirsin.", "No exams yet: type nets here or add exams in Exam Tracker.")
-            : T("Deneme Takibi'ndeki ortalamalarınla dolduruldu. Değiştirip \"ya şöyle olsaydı\" diye deneyebilirsin; denemelerin değişmez.", "Filled with your Exam Tracker averages. Change them to try \"what if\"; your exams aren't changed.")) +
+          '<p class="hint">' + esc(noExams ? T("Henüz deneme yok: netleri buraya elle yazabilir ya da Denemeler'den deneme ekleyebilirsin.", "No exams yet: type nets here or add exams in Exam Tracker.")
+            : T("Denemeler'deki ortalamalarınla dolduruldu. Değiştirip \"ya şöyle olsaydı\" diye deneyebilirsin; denemelerin değişmez.", "Filled with your Exam Tracker averages. Change them to try \"what if\"; your exams aren't changed.")) +
             ' <button class="btn btn--sm btn--ghost" type="button" id="sReset">' + App.icon("refresh") + esc(T("Ortalamalara dön", "Reset to averages")) + "</button></p>" +
           '<h3 class="score-h">TYT</h3>' + netInputs("TYT") +
           '<h3 class="score-h">AYT</h3>' + netInputs("AYT") +
@@ -266,14 +266,14 @@
           : App.i18n.pick("Fark derslere dengeli dağıtıldı: her derste kalan soruların %" + Math.round(req.f * 100) + " kadarını nete çevirmen gerekir. Ortalama, son " + s.last + " denemenden; katsayılar yaklaşıktır.",
               "The gap is spread evenly: turn " + Math.round(req.f * 100) + "% of the remaining questions in each subject into nets. Averages from your last " + s.last + " exams; coefficients are approximate.",
               "Die Differenz ist gleichmäßig verteilt: Du musst in jedem Fach rund " + Math.round(req.f * 100) + " % der übrigen Fragen in Nettopunkte umwandeln. Durchschnitt aus deinen letzten " + s.last + " Prüfungen; die Koeffizienten sind Näherungen.")) + "</p>" +
-        (noData ? '<p class="hint">' + esc(T("Henüz kayıtlı deneme yok: ortalamalar 0 kabul edildi. Deneme Takibi'nden deneme ekleyince fark gerçek ortalamanla hesaplanır.", "No saved exams yet: averages are counted as 0. Add exams in Exam Tracker for a real gap.")) + ' <a href="#/denemeler">' + esc(T("Deneme Takibi", "Exam Tracker")) + "</a></p>" : "") +
+        (noData ? '<p class="hint">' + esc(T("Henüz kayıtlı deneme yok: ortalamalar 0 kabul edildi. Denemeler'den deneme ekleyince fark gerçek ortalamanla hesaplanır.", "No saved exams yet: averages are counted as 0. Add exams in Exam Tracker for a real gap.")) + ' <a href="#/denemeler">' + esc(T("Denemeler", "Exam Tracker")) + "</a></p>" : "") +
         (!req.reachable ? '<p class="hint">' + esc(T("Bu puan türünde tam net bile farkı kapatmıyor; diploma notu ya da başka bir hedef düşünebilirsin.", "Even full marks in this score type don't close the gap.")) + "</p>" : "") +
         group("TYT") + group("AYT") +
         '<div class="score-need__actions">' +
           '<button class="btn btn--primary" type="button" id="sSaveTargets">' + App.icon("flag") + esc(T("Bu netleri hedef netlerim yap", "Make these my target nets")) + "</button>" +
           (App.examPlan ? '<button class="btn" type="button" id="sPlan">' + App.icon("calendar") + esc(T("Haftalık plan yap", "Build weekly plan")) + "</button>" : "") +
           '<a class="btn btn--ghost" href="#/bugun">' + App.icon("sun") + esc(T("Bugün", "Today")) + "</a></div>" +
-        '<p class="hint">' + esc(T("Hedef netler Deneme Takibi'ndeki hedef kartında, Hedef Yol Haritası'nda ve Bugün ekranında kullanılır; haftalık plan hedef net açığına göre ağırlıklandırılabilir.",
+        '<p class="hint">' + esc(T("Hedef netler Denemeler'deki hedef kartında, Hedef Yol Haritası'nda ve Bugün ekranında kullanılır; haftalık plan hedef net açığına göre ağırlıklandırılabilir.",
           "Target nets are used by the Exam Tracker goal card, the Target Roadmap and the Today screen; the weekly plan can be weighted by the target gap.")) + "</p>";
     }
     let lastReq = null;
@@ -416,7 +416,7 @@
       if (f && App.focus) { App.focus.setSubject(f.dataset.needFocus); location.hash = "#/odak"; return; }
       if (e.target.closest("#sPlan") && App.examPlan) { App.examPlan.open(); return; }
       if (!e.target.closest("#sSaveTargets") || !lastReq) return;
-      const ok = await App.ui.confirm(T("Deneme Takibi'ndeki TYT/AYT ders hedeflerin ve Hedef Yol Haritan bu netlerle değiştirilsin mi?", "Replace your TYT/AYT subject targets and Target Roadmap with these nets?"), T("Kaydet", "Save"));
+      const ok = await App.ui.confirm(T("Denemeler'deki TYT/AYT ders hedeflerin ve Hedef Yol Haritan bu netlerle değiştirilsin mi?", "Replace your TYT/AYT subject targets and Target Roadmap with these nets?"), T("Kaydet", "Save"));
       if (!ok) return;
       try {
         const g = JSON.parse(JSON.stringify(App.goals.get()));
@@ -434,7 +434,7 @@
           await App.db.put("meta", Object.assign({ id: App.targetRoadmap.META_ID }, App.targetRoadmap.normalize({
             university: parts[1] || cur.university || "", program: parts[0] || cur.program || "", track: lastReq.type, targets })));
         }
-        App.ui.toast(T("Hedef netler kaydedildi: Deneme Takibi, Yol Haritası ve Bugün ekranı güncellendi.", "Target nets saved: Exam Tracker, Roadmap and Today updated."));
+        App.ui.toast(T("Hedef netler kaydedildi: Denemeler, Yol Haritası ve Bugün ekranı güncellendi.", "Target nets saved: Exam Tracker, Roadmap and Today updated."));
       } catch (err) {
         App.ui.toast(T("Hedef netler kaydedilemedi.", "Could not save target nets."), "error");
       }

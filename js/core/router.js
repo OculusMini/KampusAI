@@ -11,6 +11,7 @@
   const joins = Object.create(null);   // birleşik sayfalar: adresin kendi modülünü başka bir modülle aynı sayfada çizer
   const needs = [];    // sayfa çizilmeden önce beklenecek yüklemeler (v1.42: isteğe bağlı ders içeriği)
   const guards = [];   // geçiş koruyucuları: fn(route) bir yol döndürürse geçiş engellenir (ör. odak kilidi)
+  const SKELETON = '<div class="page"><div class="generation-skeleton route-skeleton" aria-busy="true"><i class="rs-title"></i><i></i><i></i><div class="rs-cards"><i></i><i></i><i></i></div></div></div>';
   let current = null, seq = 0, lastHash = "";
   // Çizimi süren sayfalar: hızlı geçişte önceki sayfa geç bitip yenisinin üstüne yazmasın
   const drawing = new Set();
@@ -82,11 +83,14 @@
       await Promise.race([Promise.allSettled([...drawing]), new Promise((done) => setTimeout(done, 700))]);
       if (my !== seq) return;
     }
+    // Yeni sayfa hazırlanırken eski sayfa ekranda kalmaz: üst çubuk, menü ve içerik hep aynı sayfayı gösterir.
+    const stale = shown && shown.path !== r.path ? shown.node : null;
+    const swap = stale && setTimeout(() => { if (my === seq && stale.isConnected) view.innerHTML = SKELETON; }, 180);
     try {
       const waits = needs.map((fn) => { try { return fn(r); } catch (e) { return null; } }).filter((p) => p && p.then);
       if (waits.length) {
         // Yükleme kısa sürmezse boş sayfa yerine yükleniyor göstergesi
-        const tm = setTimeout(() => { if (my === seq) view.innerHTML = '<div class="page"><div class="generation-skeleton route-skeleton" aria-busy="true"><i class="rs-title"></i><i></i><i></i><div class="rs-cards"><i></i><i></i><i></i></div></div></div>'; }, 120);
+        const tm = setTimeout(() => { if (my === seq) view.innerHTML = SKELETON; }, 120);
         await Promise.all(waits).catch(() => {});
         clearTimeout(tm);
         if (my !== seq) return;           // bu arada başka sayfaya geçildi
@@ -105,14 +109,16 @@
       }
       if (typeof cleanup === "function") entry.cleanup = cleanup;
     } catch (e) {
+      clearTimeout(swap);
       if (my !== seq) return;
       console.error(e);
       const msg = String(e && e.message || e);
       view.innerHTML = '<div class="page">' + App.ui.empty("close", App.t("errorTitle"), msg, App.contact ? App.contact.button(msg) : "") + "</div>";
     }
+    clearTimeout(swap);
     App.contextChat?.mount(view, r);
     App.hydrateIcons(view);
-    shown = { seq: my, node: view.querySelector?.(":scope > .page") };
+    shown = { seq: my, path: r.path, node: view.querySelector?.(":scope > .page") };
     try { window.dispatchEvent(new CustomEvent("da:route", { detail: r })); } catch (e) { /* eski tarayıcı */ }
     document.getElementById("app").classList.remove("is-menu-open");
     document.getElementById("scrim").hidden = true;

@@ -19,13 +19,14 @@
 .science-virtual { margin: 1.2rem 0 1.5rem; padding: clamp(1rem,2vw,1.5rem); border: 1px solid var(--accent); border-radius: 22px; background: var(--surface); }
 .science-virtual header h2 { font-size: clamp(1.4rem,3vw,1.9rem); margin: .4rem 0; }
 .science-virtual header p { color: var(--muted); margin-bottom: 1rem; }
-.science-virtual-kicker,.science-virtual-tag { font-size: .72rem; font-weight: 800; letter-spacing: .06em; color: var(--text); }
+.science-virtual-kicker { display: inline-block; padding: 4px 10px; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface-2); line-height: 1.4; text-decoration: none; }
+.science-virtual-kicker,.science-virtual-tag { font-size: .72rem; font-weight: 700; letter-spacing: .06em; color: var(--text); }
 .science-lab-featured .science-virtual-card { display: grid; grid-template-columns: 120px minmax(0,1fr); align-items: center; gap: 1rem; padding: 1.2rem; border: 2px solid var(--border); color: var(--text); transition: transform .18s ease,border-color .18s ease; }
 .science-virtual-card h3 { font-size: 1.3rem; margin: .45rem 0; }
 .science-virtual-card p { margin: .4rem 0 1rem; line-height: 1.55; }
 .science-virtual-art { color: var(--accent-text); border-radius: 20px; background: var(--surface); }
 .science-virtual-art svg { width: 100%; height: auto; display: block; }
-.science-virtual-cta { display: inline-flex; gap: 1rem; align-items: center; font-weight: 800; padding: .65rem .9rem; border: 1px solid currentColor; border-radius: 10px; }
+.science-virtual-cta { display: inline-flex; gap: 1rem; align-items: center; font-weight: 700; padding: .65rem .9rem; border: 1px solid currentColor; border-radius: 10px; }
 .science-virtual-card:hover { transform: translateY(-3px); border-color: var(--accent); }
 .science-virtual-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 @media(max-width:600px) { .science-lab-featured .science-virtual-card { grid-template-columns: 70px minmax(0,1fr); gap: .6rem; padding: .85rem; } .science-virtual-card h3 { font-size: 1.12rem; } }

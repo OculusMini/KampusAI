@@ -5,7 +5,6 @@
 .mobile-controls-icon,
 .mobile-quick-a11y,
 .mobile-link-arrow,
-.goal-card__open,
 #quickSystemConsole:empty {
   display: none;
 }
@@ -42,7 +41,7 @@
 
   .topbar__title {
     font-size: 1rem;
-    font-weight: 750;
+    font-weight: 700;
     letter-spacing: normal;
     visibility: visible;
   }
@@ -134,7 +133,7 @@
     border-color: var(--phone-edge);
     color: var(--accent-text);
     background: var(--accent-soft);
-    font-weight: 750;
+    font-weight: 700;
   }
   #tabbar .tabbar__item:not(.tabbar__fab) .ico { width: 20px; height: 20px; }
   #tabbar .motion-liquid { display: none; }
@@ -148,7 +147,7 @@
     background: var(--fab-grad, var(--accent));
     color: var(--on-accent, #fff);
   }
-  #tabbar .tabbar__fab { color: var(--accent-text); font-weight: 750; gap: 3px; }
+  #tabbar .tabbar__fab { color: var(--accent-text); font-weight: 700; gap: 3px; }
   #tabbar .tabbar__fab-btn .ico { width: 20px; height: 20px; color: inherit; }
 
   #sidebar {
@@ -166,9 +165,6 @@
   #sidebar .sidebar__scroll { padding-inline: 12px; }
   #sidebar .side-section { margin: 0 0 4px; }
 
-  #sidebar .nav:not(.is-filtering) > :is([data-route="bugun"], [data-route="konular"], [data-route="gelisimim"], [data-route="araclar"]) {
-    display: none;
-  }
   #sidebar .nav-category { margin: 0 0 2px; }
   #sidebar :is(.nav-group__head, .side-section__toggle) {
     min-height: 44px;
@@ -187,7 +183,6 @@
     overflow-wrap: anywhere;
   }
   #sidebar .nav > .nav__item { margin-top: 5px; border: 1px solid var(--phone-edge); }
-  #sidebar .nav > .nav__item[data-route=""] { color: var(--accent-text); background: var(--accent-soft); }
   #sidebar :is(.nav__item, .nav-group__head, .side-section__toggle) .ico { flex: none; }
   #sidebar .nav-group.is-closed .nav-category__icon .ico { transform: none; }
   #sidebar .side-chat__del { opacity: 1; min-width: 44px; min-height: 44px; }
@@ -223,16 +218,12 @@
   #view .home__title {
     margin-bottom: 18px;
     font-size: clamp(25px, 7vw, 36px);
-    font-weight: 750;
+    font-weight: 700;
     line-height: 1.15;
   }
   #view .home__study-context { padding-block: 12px 5px; }
   #view .home .home-note { display: none; }
-  #view .home .goal-card__head { display: flex; flex-direction: row; align-items: flex-start; gap: 10px; }
-  #view .home .goal-card__head h2 { margin-top: 1px; }
-  #view .home .goal-card__open { display: inline-flex; min-height: 44px; }
-  #view .home .goal-card__open[aria-expanded="false"] + .goal-card__grid { display: none; }
-  #view .home .goal-card__open[aria-expanded="true"] .ico:last-child { transform: rotate(180deg); }
+  #view .home .goal-card__open { min-height: 44px; }
 
   #view #composer {
     max-width: min(100%, 630px);
@@ -318,7 +309,7 @@
   #view #composer .composer__options-toggle[aria-expanded="false"] + .composer__options { display: none; }
   #view #composer .composer__model { grid-area: 2 / 2; justify-content: flex-end; padding-inline: 10px; white-space: nowrap; }
   #view #composer .composer__model .composer__mobile-label { display: none; }
-  #view #composer .composer__model-name { display: block; min-width: 0; max-width: 16ch; overflow: hidden; text-overflow: ellipsis; color: var(--text-2); }
+  #view #composer .composer__model-name { display: block; white-space: nowrap; min-width: 0; max-width: 16ch; overflow: hidden; text-overflow: ellipsis; color: var(--text-2); }
   #view #composer .composer__model > .ico, #view #composer .composer__model > .dot { flex-shrink: 0; }
   #view .composer-follow-up { min-height: 44px; }
 
@@ -346,7 +337,7 @@
 
   #view .v159-widget :is(strong, small) { grid-column: 2; }
 
-  #view :is(.lesson-dock, .sim-nav) {
+  #view .lesson-dock {
     position: static;
     margin-inline: 0;
     box-shadow: none;
@@ -369,7 +360,6 @@
   #view .lesson-dock__btn .ico { flex: none; width: 17px; height: 17px; }
   #view .lesson-dock__btn span { white-space: normal; overflow-wrap: anywhere; }
   #view .lesson-dock__btn.is-off { display: none; }
-  #view .sim-nav .btn { white-space: normal; text-align: center; }
 
   .hub .hub-search {
     display: grid;
@@ -562,15 +552,6 @@
   .topbar { min-height: 56px; gap: 6px; padding-inline: 8px; }
   .topbar__title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .topbar__actions { min-width: 0; gap: 4px; flex: 0 0 auto; }
-  #view .ai-capability__dismiss {
-    float: none;
-    display: flex;
-    width: 100%;
-    min-height: 44px;
-    justify-content: center;
-    margin: 8px 0 12px;
-    text-align: center;
-  }
   .topbar__actions > * { flex: 0 0 auto; }
   .qs__panel { width: min( calc(100vw - 20px), 360px ); max-width: calc(100vw - 20px); inset-inline-end: 10px; }
   @media (max-width: 420px) {

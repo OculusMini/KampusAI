@@ -74,7 +74,6 @@
 :root[data-ui-style]:not([data-a11y-contrast]) .eko-acts .btn.is-on { background: color-mix(in srgb, var(--warn) 24%, var(--surface-solid, var(--surface))); border-color: var(--warn); box-shadow: none; }
 :root[data-ui-style]:not([data-a11y-contrast]) .mp-q .btn.is-right { background: var(--good); border-color: var(--good); color: #fff; }
 :root[data-ui-style]:not([data-a11y-contrast]) .mp-q .btn.is-wrong { background: var(--bad); border-color: var(--bad); color: #fff; }
-:root[data-ui-style]:not([data-a11y-contrast]) .dk-skip { border-color: var(--warn); }
 
 /* ---------- Sekmeler ve bölüm sekmeleri ---------- */
 
@@ -177,7 +176,6 @@
 #view .science-lab-head > .context-chat-entry { margin-top: 14px; }
 /* Başlık ile hemen ardından gelen düğme grubu arasında boşluk (ör. Favorilerim › Sayfa ekle) */
 #view :is(h2, h3) + :is(.workspace-tool-picker, .btn-row, .form-actions) { margin-top: 12px; }
-#view .ai-capability > h2 { margin-bottom: 10px; }
 /* Podcast bölüm başlıkları liste ile bitişmesin */
 .pod-unit > .section-title { margin-bottom: 10px; }
 

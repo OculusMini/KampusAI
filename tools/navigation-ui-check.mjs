@@ -19,8 +19,7 @@ try {
  const missing=await page.evaluate(()=>App.hub.TOOLS.filter(x=>x[0]!=="favorilerim" && App.workspaceNavigation.visible(x[0])).filter(x=>!document.querySelector('#sidebar a[data-route="'+x[0]+'"]')).map(x=>x[0]));
  assert.deepEqual(missing,[], 'Every other standalone tool must retain a sidebar entry');
  await page.fill('#navFilter','duello');
- assert.equal(await page.locator('#sidebar a.nav__item[data-route]:visible').count(),1);
- assert.equal(await page.locator('#sidebar .nav-sub a:visible').count(),1,'the matching sub tab is listed under its parent');
+ assert.equal(await page.locator('#sidebar .nav-sub a:visible').count(),1,'a page without its own menu row is still found by search');
  await page.click('#navSub-oyunlar a[href="#/duello"]');
  await page.waitForSelector('#duJoin');
  assert.equal(await page.inputValue('#navFilter'),'');

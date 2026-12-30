@@ -20,17 +20,21 @@ try {
     await route.fulfill({ json: request.method() === "GET" ? { items } : { ok: true } });
   });
 
-  const intro = page.getByRole("dialog", { name: "KampüsAI ile öğren" });
   const optIn = page.getByLabel("Sorularımla katkıda bulun");
   const photos = page.getByLabel("Soru fotoğraflarımı da paylaş");
-  await intro.waitFor();
+  // Ayar kendiliğinden sorulmaz; Yapay Zekâ ayarlarında ve kapalı durur.
+  const openSettings = async () => {
+    await page.evaluate(() => App.modules.aiSettings.open());
+    await page.locator(".ais-dialog summary").filter({ hasText: "Geri bildirim ve eğitim katkıları" }).click();
+  };
+  await openSettings();
   assert.equal(await optIn.isChecked(), false);
   assert.equal(await photos.isDisabled(), true);
   await page.evaluate(() => App.trainingContributions.capture({ text: "İzin verilmeden yazılan soru" }));
   assert.equal(posts.length, 0);
   await optIn.check();
-  await intro.getByRole("button", { name: "Devam et" }).click();
-  await intro.waitFor({ state: "hidden" });
+  await page.keyboard.press("Escape");
+  await page.locator(".ais-dialog").waitFor({ state: "detached" });
 
   await navigate(page, "sohbet");
   const received = page.waitForResponse(r => r.url().includes("/egitim-katkilari") && r.request().method() === "POST");
@@ -79,8 +83,7 @@ try {
   assert.equal((await maskedText).request().postDataJSON().text,
     "Adı Soyadı: *****\nOkul Adı: *****\nT.C. No: *****\nSoru: 12 - 4 kaçtır?");
 
-  await page.evaluate(() => App.modules.aiSettings.open());
-  await page.locator(".ais-dialog summary").filter({ hasText: "Geri bildirim ve eğitim katkıları" }).click();
+  await openSettings();
   assert.equal(await optIn.isChecked(), true);
   assert.equal(await photos.isChecked(), false);
   await photos.check();
@@ -144,7 +147,7 @@ try {
   await page.waitForFunction(() => document.querySelectorAll("[data-delete-contribution]").length === 5);
   await page.reload();
   await page.waitForFunction(() => document.querySelectorAll("[data-delete-contribution]").length === 5);
-  assert.equal(await intro.count(), 0);
+  assert.equal(await page.locator(".modal").count(), 0);
   assert.equal(posts.length, 6);
   assert.deepEqual(h.errors, []);
   console.log("Consent, text redaction, OCR redaction before photo upload, unreadable-image fallback, offline queue migration, and deletion passed.");

@@ -34,8 +34,6 @@
 .classroom-page :is(h2,h3,h4){line-height:1.4}.classroom-page h2{font-size:19px;margin:0 0 14px}.classroom-page h4{font-size:14px}
 .classroom-page .field{margin-block:16px}.classroom-page .check-row{align-items:flex-start;gap:10px;line-height:1.6;margin:16px 0}
 .classroom-page :is(input,select,textarea){max-width:100%;font-size:16px}.classroom-page textarea{width:100%;resize:vertical}.classroom-page .btn{min-height:44px;white-space:normal;text-align:center}
-.diagnostic-context{border-inline-start:3px solid var(--accent-text);padding-inline-start:15px;color:var(--text-2)}
-.diagnostic-history{padding-inline-start:22px;color:var(--muted);font-size:13px}.diagnostic-history li{padding:8px 0}.diagnostic-history span{display:block;color:var(--text-2)}
 .audit-draft{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.8 var(--font);background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;max-height:440px;overflow:auto}
 .classroom-page details{margin-block:16px}.classroom-page summary{padding:10px 0;cursor:pointer;color:var(--accent-text)}
 .classroom-page :is(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--accent-text);outline-offset:3px}

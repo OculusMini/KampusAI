@@ -1,1 +1,1 @@
-App.version = "1.99.6";
+App.version = "1.99.8";

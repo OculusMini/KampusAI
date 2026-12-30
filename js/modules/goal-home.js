@@ -1,17 +1,17 @@
 /* =========================================================
    goal-home.js — hedefe göre ana ekran (v1.81)
 
-   Yeni kullanıcı 140'tan fazla araçla karşılaşıyordu. Ana ekrandaki "Hedefin ne?" kartı tek dokunuşla
-   "Benim Alanım" kartlarını o hedefe uyan altı araçla doldurur; diğer araçlar menüde ve Tüm özellikler'de
+   Ana ekrandaki başlangıç kartı tek bir eylem öne çıkarır; hedef seçilirse eylem ona göre değişir ve tek dokunuşla
+   "Benim Alanım" kartlarını o hedefe uyan altı araçla doldurur; diğer araçlar menüde ve Tüm Araçlar'da
    kalır. Seçim yalnız bu cihazda saklanır (homeGoal); Ana Panelim'den değiştirilir ya da kartlar elle düzenlenir.
    Açılış animasyonuna dokunmaz: kart ana ekranın içinde, açılış bittikten sonra görünür.
 
-   App.goalHome = { GOALS, current(), apply(id), cardHtml(), headHtml(), panelHtml() }
+   App.goalHome = { GOALS, current(), apply(id), cardHtml(), panelHtml() }
    ========================================================= */
 (function () {
   const esc = App.utils.esc;
   const T = (tr, en, de) => (App.i18n && App.i18n.pick ? App.i18n.pick(tr, en, de) : (App.i18n.lang === "en" ? en : tr));
-  // widgets: ana ekran kartları (araç adresleri, sırayla); exam: Deneme Takibi'nde ilk açılacak tür
+  // widgets: ana ekran kartları (araç adresleri, sırayla); exam: Denemeler'de ilk açılacak tür
   const GOALS = [
     { id: "tyt", icon: "target", title: ["TYT'ye hazırlanıyorum", "Preparing for TYT"], desc: ["Deneme, tekrar ve soru çözümü", "Mock exams, reading and practice"],
       widgets: ["bugun", "denemeler", "konular", "tekrar", "soru-asistani", "cikmis-sorular"], exam: "TYT" },
@@ -45,23 +45,35 @@
   const chip = (g, on) => '<button type="button" class="goal-chip" data-goal-pick="' + g.id + '" aria-pressed="' + !!on + '">' +
     '<span class="goal-chip__icon" aria-hidden="true">' + App.icon(g.icon) + "</span><b>" + esc(T(...g.title)) + "</b><small>" + esc(T(...g.desc)) + "</small></button>";
 
-  /** Ana ekranda, hedef seçilmemişse ve kart kapatılmamışsa görünür */
-  function cardHtml() {
-    if (current() || App.prefs.get("homeGoalSkip", false)) return "";
-    return '<section class="goal-card" data-goal-card aria-labelledby="goalCardTitle">' +
-      '<div class="goal-card__head"><span class="goal-card__icon" aria-hidden="true">' + App.icon("compass") + "</span><div>" +
-      '<h2 id="goalCardTitle">' + esc(T("Hedefin ne?", "What's your goal?")) + "</h2><p>" +
-      esc(T("Seçimine göre ana ekranına altı araç yerleştirelim. Diğer araçlar menüde kalır; istediğin zaman Ana Panelim'den değiştirirsin.",
-        "We'll put six tools on your home screen for it. Everything else stays in the menu; change it any time in My Dashboard.")) + "</p></div></div>" +
-      '<button class="btn btn--primary goal-card__open" data-goal-open type="button" aria-expanded="false" aria-controls="goalHomeChoices">' +
-        App.icon("compass") + esc(T("Hedef seç", "Choose a goal")) + App.icon("chevronD") + '</button>' +
-      '<div class="goal-card__grid" id="goalHomeChoices">' + GOALS.map((g) => chip(g, false)).join("") + "</div>" +
-      '<button type="button" class="btn btn--ghost btn--sm goal-card__skip" data-goal-skip>' + esc(T("Şimdilik geç", "Skip for now")) + "</button></section>";
+  /* Hedefe göre tek başlangıç eylemi: [adres, simge, metin]. Sınav hedefleri ve hedefsiz öğrenci günlük çalışmayla başlar. */
+  const START = {
+    dil: () => ["konusma", "mic", T("Konuşma pratiğine başla", "Start speaking practice", "Sprechübung starten")],
+    okul: () => ["konular", "book", T("Ders anlatımı aç", "Open a lesson", "Lektion öffnen")],
+    kesif: () => ["bilim-lab", "lightbulb", T("İlk deneyini yap", "Run your first experiment", "Mach dein erstes Experiment")]
+  };
+  function startHtml(g) {
+    const other = g && START[g.id] ? START[g.id]() : null;
+    if (other) return '<a class="btn btn--primary goal-card__start" href="#/' + other[0] + '">' + App.icon(other[1]) + esc(other[2]) + "</a>";
+    const running = App.guided && App.guided.load(), open = running && !running.endedAt;
+    return '<button class="btn btn--primary goal-card__start" type="button" data-guided="' + (open ? "resume" : "start") + '">' + App.icon("play") +
+      esc(open ? T("Çalışmana devam et", "Continue your session", "Einheit fortsetzen")
+        : T("Bugün {n} dakika çalış", "Study {n} minutes today", "Heute {n} Minuten lernen").replace("{n}", App.guided ? App.guided.minutes() : 20)) + "</button>";
   }
-  /** "Benim Alanım" başlığındaki kısa hedef satırı */
-  function headHtml() {
-    const g = current();
-    return g ? '<a class="goal-tag" href="#/panel" title="' + esc(T("Hedefi değiştir", "Change goal")) + '">' + App.icon(g.icon) + esc(T(...g.title)) + "</a>" : "";
+
+  /** Ana ekranda yazı kutusunun altındaki başlangıç kartı: tek öne çıkan eylem ve istenince değişen hedef */
+  function cardHtml() {
+    const g = current(), asking = !g && !App.prefs.get("homeGoalSkip", false);
+    const chips = '<div class="goal-card__grid goal-card__grid--compact" id="goalHomeChoices"' + (asking ? "" : " hidden") + ">" + GOALS.map((x) => chip(x, g && x.id === g.id)).join("") + "</div>";
+    const themes = ["dark", "light"].map((id) => '<button type="button" class="btn btn--sm" data-start-theme="' + id + '" aria-pressed="' + (App.theme.current === id) + '">' +
+      App.icon(App.theme.list[id].icon) + esc(App.t(App.theme.list[id].labelKey)) + "</button>").join("");
+    return '<section class="goal-card" data-goal-card aria-labelledby="goalCardTitle"><div class="goal-card__head"><div>' +
+      '<h2 id="goalCardTitle">' + esc(g ? T("Hedefin: ", "Your goal: ", "Dein Ziel: ") + T(...g.title) : asking ? T("Hedefin ne?", "What's your goal?", "Was ist dein Ziel?") : T("Bugün nereden başlayalım?", "Where shall we start today?", "Womit fangen wir heute an?")) + "</h2>" +
+      (asking ? "<p>" + esc(T("Seçersen kısayolların ona göre dizilir. Seçmeden de başlayabilirsin.", "Pick one and your shortcuts follow it. You can also start without choosing.", "Wähle eins, dann passen sich deine Kurzwege an. Du kannst auch ohne Auswahl anfangen.")) + "</p>"
+        : '<button class="goal-card__open" data-goal-open type="button" aria-expanded="false" aria-controls="goalHomeChoices">' +
+          esc(g ? T("Hedefi değiştir", "Change goal", "Ziel ändern") : T("Hedef seç", "Choose a goal", "Ziel wählen")) + App.icon("chevronD") + "</button>") +
+      "</div>" + startHtml(g) + "</div>" + chips +
+      (asking ? '<div class="goal-card__foot"><span class="goal-card__themes" role="group" aria-label="' + esc(T("Görünüm", "Appearance", "Design")) + '">' + themes + "</span>" +
+        '<button type="button" class="btn btn--ghost btn--sm goal-card__skip" data-goal-skip>' + esc(T("Şimdilik geç", "Skip for now", "Vorerst überspringen")) + "</button></div>" : "") + "</section>";
   }
   /** Ana Panelim sayfasındaki hedef seçimi */
   function panelHtml() {
@@ -85,7 +97,15 @@
   document.addEventListener("click", (e) => {
     const toggle = e.target.closest("[data-goal-open]");
     if (toggle) {
-      toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(open));
+      document.getElementById("goalHomeChoices").hidden = !open;
+      return;
+    }
+    const theme = e.target.closest("[data-start-theme]");
+    if (theme) {
+      App.theme.set(theme.dataset.startTheme);
+      document.querySelectorAll("[data-start-theme]").forEach((b) => b.setAttribute("aria-pressed", String(b === theme)));
       return;
     }
     const pick = e.target.closest("[data-goal-pick]"), skip = e.target.closest("[data-goal-skip]");
@@ -98,5 +118,5 @@
     else repaintHome(pick);
   });
 
-  App.goalHome = { GOALS, current, apply, cardHtml, headHtml, panelHtml };
+  App.goalHome = { GOALS, current, apply, cardHtml, panelHtml };
 })();

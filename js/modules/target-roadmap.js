@@ -108,7 +108,7 @@
     view.innerHTML = '<div class="page"><div class="page-head"><div><h1>' +
       text("Hedef Üniversite / Bölüm Yol Haritası", "Target University / Program Roadmap") +
       '</h1><p>' + text("Net hedeflerini belirle; TYT, AYT ve YDT açıklarını ayrı ayrı gör.", "Set personal net targets and see your TYT, AYT and YDT gaps separately.") +
-      '</p></div><a class="btn" href="#/denemeler">' + text("Deneme Takibi", "Exam Tracking") + '</a></div>' +
+      '</p></div><a class="btn" href="#/denemeler">' + text("Denemeler", "Exams") + '</a></div>' +
       '<form class="card" data-roadmap-form><h2 class="card__title">' + text("Üniversite ve bölüm hedefim", "My university and program") +
       '</h2><p class="card__sub">' + text("Net hedefleri senin planındır; taban puan, sıralama tahmini veya yerleşme garantisi değildir. Hedef eşitlenen meta kayıtlarında tutulur.", "Targets are your own plan, not an admission cutoff, rank prediction, or guarantee. Targets are stored in synced metadata.") + ' <a href="https://yokatlas.yok.gov.tr/netler.php" target="_blank" rel="noopener noreferrer">' + text("YÖK Atlas''ı aç", "Open YÖK Atlas") + '</a></p>' +
       '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))"><label class="field"><span class="field__label">' + text("Üniversite", "University") +

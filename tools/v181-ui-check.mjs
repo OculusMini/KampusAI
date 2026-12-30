@@ -13,19 +13,22 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
 
   // 1) Hedefe göre ana ekran
-  await page.locator("[data-goal-open]").click();
   await page.waitForSelector("[data-goal-card] [data-goal-pick]");
   assert.equal(await page.locator("[data-goal-card] .goal-chip").count(), 7);
   const before = await page.evaluate(() => App.smartHome.order());
   await page.click('[data-goal-card] [data-goal-pick="say"]');
-  await page.waitForFunction(() => !document.querySelector("[data-goal-card]"));
+  await page.waitForSelector("[data-goal-card] [data-goal-open]");
+  assert.equal(await page.locator("#goalHomeChoices").isVisible(), false, "choices fold away after picking");
+  await page.click("[data-goal-open]");
+  assert.equal(await page.locator("#goalHomeChoices").isVisible(), true, "goal can be changed later");
+  await page.click("[data-goal-open]");
   const say = await page.evaluate(() => ({ goal: App.prefs.get("homeGoal", ""), order: App.smartHome.order(), exam: App.prefs.get("examType", "") }));
   assert.equal(say.goal, "say");
   assert.deepEqual(say.order, ["bugun", "denemeler", "konular", "formuller", "bilim-lab", "tekrar"]);
   assert.notDeepEqual(say.order, before);
   assert.equal(say.exam, "AYT");
   assert.equal(await page.locator('.v159-home a[href="#/bilim-lab"]').count(), 1, "goal tool shown as a home card");
-  assert.match(await page.locator(".v159-home .goal-tag").innerText(), /AYT Sayısal/);
+  assert.match(await page.locator("#goalCardTitle").innerText(), /AYT Sayısal/);
   ok("hedef kartı: AYT Sayısal seçildi, ana ekran 6 karta göre düzenlendi, deneme türü AYT");
 
   await navigate(page, "panel");
@@ -45,10 +48,11 @@ try {
   await navigate(page, "");
   await page.waitForSelector("[data-goal-skip]");
   await page.click("[data-goal-skip]");
-  await page.waitForFunction(() => !document.querySelector("[data-goal-card]") && document.querySelector(".v159-home"));
+  await page.waitForFunction(() => !document.querySelector("[data-goal-skip]") && document.querySelector(".v159-home"));
   await page.reload();
   await page.waitForSelector(".v159-home");
-  assert.equal(await page.locator("[data-goal-card]").count(), 0);
+  assert.equal(await page.locator("[data-goal-skip]").count(), 0);
+  assert.equal(await page.locator("#goalHomeChoices").isVisible(), false);
   ok("geç: kart kapandı ve yeniden açılışta görünmüyor");
 
   const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);

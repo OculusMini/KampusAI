@@ -1,127 +1,59 @@
 /* One taxonomy shared by the sidebar, tool catalogue and page breadcrumbs.
-   routes: grubun bütün araçları (Tüm araçlar sayfası). menu: yan menüde görünen kısa liste;
-   geri kalanlar menüdeki aramadan ve Tüm araçlar sayfasından açılır. */
+   routes: grubun bütün araçları; yan menüde ve Tüm araçlar sayfasında bu sırayla görünür. */
 (function () {
   const groups = [
     {
       id: "ai",
       icon: "sparkle",
-      menu: ["soru-asistani", "bana-ogret", "video", "dinle-konus"],
-      title: ["Yapay zekâ", "AI assistant", "KI-Assistent"],
-      description: [
-        "Sor, anlat, çözümünü kontrol et",
-        "Ask, explain and check your work",
-      ],
-      routes: [
-        "",
-        "soru-asistani",
-        "video",
-        "sesli",
-        "dinle-konus",
-        "bana-ogret",
-        "kavram",
-      ],
+      title: ["Yapay zekâ", "AI", "KI"],
+      description: ["Sor, anlat, çözümünü kontrol et", "Ask, explain and check your work"],
+      routes: ["", "soru-asistani", "video", "bana-ogret", "kavram", "dinle-konus", "sesli"],
     },
     {
       id: "study",
       icon: "book",
-      menu: ["konular", "cikmis-sorular", "bilim-lab", "formuller", "yazili"],
-      title: ["Ders çalış", "Study & resources"],
-      description: [
-        "Konu, formül, yazılı ve dil çalış",
-        "Topics, formulas, exams and languages",
-      ],
-      routes: ["konular", "cikmis-sorular", "bilim-lab", "formuller", "yazili", "konusma", "podcast"],
+      title: ["Ders çalış", "Study", "Lernen"],
+      description: ["Konu, soru, yazılı, formül ve sınıf ödevleri", "Topics, questions, exams, formulas and class work"],
+      routes: ["konular", "cikmis-sorular", "yazili", "formuller", "siniflarim", "odevlerim", "konusma", "podcast"],
     },
     {
       id: "practice",
       icon: "refresh",
-      menu: ["tekrar", "denemeler", "oyunlar"],
-      title: ["Pratik yap", "Practise & review"],
-      description: [
-        "Pekiştir, hatanı bul, kendini sına",
-        "Practise, find errors and test yourself",
-      ],
-      routes: [
-        "tekrar",
-        "denemeler",
-        "sozlu-prova",
-        "yanlislar",
-        "simulasyon",
-        "deneme-kocu",
-        "oyunlar",
-        "duello",
-      ],
+      title: ["Pratik yap", "Practise", "Üben"],
+      description: ["Pekiştir, hatanı bul, kendini sına", "Practise, find errors and test yourself"],
+      routes: ["tekrar", "denemeler", "oyunlar", "duello", "sozlu-prova", "yanlislar"],
     },
     {
       id: "explore",
       icon: "globe",
-      menu: ["dunya-tarih", "modeller"],
-      title: ["Haritalar ve 3B", "Maps & 3D"],
-      description: [
-        "Dünyayı, tarihi ve modelleri keşfet",
-        "Explore the world, history and models",
-      ],
-      routes: [
-        "kure",
-        "atlas",
-        "modeller",
-        "zaman",
-        "dunya-tarih",
-      ],
+      title: ["Haritalar ve 3B", "Maps & 3D", "Karten & 3D"],
+      description: ["Deney yap, 3B modelleri, dünyayı ve tarihi keşfet", "Run experiments and explore 3D models, the world and history"],
+      routes: ["bilim-lab", "modeller", "dunya-tarih", "kure", "atlas", "zaman"],
     },
     {
       id: "track",
       icon: "chart",
-      menu: ["program", "gelisimim", "hedefim", "siniflarim", "odevlerim"],
-      title: ["Planla ve izle", "Plan & track"],
-      description: [
-        "Gününü planla, hedefini ve ilerlemeni izle",
-        "Plan your day and follow your goals",
-      ],
-      routes: [
-        "hedefim",
-        "gelisimim",
-        "dersler-arasi-hatalar",
-        "bugun",
-        "program",
-        "derse-hazirlik",
-        "siniflarim",
-        "odevlerim",
-        "optik-form",
-        "harita",
-        "kok",
-        "karne",
-        "puan",
-        "kariyer",
-        "meslek",
-        "tercih",
-      ],
+      title: ["Planla ve izle", "Plan & track", "Planen & verfolgen"],
+      description: ["Gününü planla, hedefini ve ilerlemeni izle", "Plan your day and follow your goals"],
+      routes: ["bugun", "program", "gelisimim", "hedefim", "panel", "dersler-arasi-hatalar", "derse-hazirlik", "optik-form", "harita", "kok", "karne", "puan", "kariyer", "meslek", "tercih"],
     },
     {
       id: "classroom",
       icon: "grad",
       title: ["Öğretmen alanı", "Teacher area"],
-      description: [
-        "Ödev, QR, değerlendirme ve araştırma",
-        "Assignments, QR, reviews and research",
-      ],
+      description: ["Ödev, QR, değerlendirme ve araştırma", "Assignments, QR, reviews and research"],
       routes: ["sinif-modu", "sinif", "bilimsel-denetim"],
     },
     {
       id: "tools",
       icon: "compass",
-      menu: ["ogretmen-basvuru", "rehber", "hesaplar", "hakkinda"],
       title: ["Yardım ve ayarlar", "Help & settings"],
-      description: [
-        "Hesap araçları, favoriler ve yardım",
-        "Calculation tools, favourites and help",
-      ],
-      routes: ["ogretmen-basvuru", "hesaplar", "odak", "favorilerim", "rehber", "hesap", "hakkinda"],
+      description: ["Hesap araçları, favoriler ve yardım", "Calculation tools, favourites and help"],
+      routes: ["araclar", "hesaplar", "rehber", "ogretmen-basvuru", "hakkinda", "odak", "favorilerim", "hesap"],
     },
   ];
   function groupFor(route) {
-    if (["ph","ekosistem"].includes(String(route).split("/")[0])) return groups.find(g=>g.id==="study");
+    if (["ph","ekosistem"].includes(String(route).split("/")[0])) return groups.find(g=>g.id==="explore");
     return (
       groups.find((g) => g.routes.includes(String(route).split("/")[0])) ||
       groups[groups.length - 1]

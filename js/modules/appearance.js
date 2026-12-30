@@ -95,61 +95,14 @@
     await App.db.put("meta", { id: FIRST_RUN_ID, configuredAt: Date.now() }).catch(() => {});
   }
 
-  function openFirstLaunch() {
-    const P = App.i18n.pick;
-    const themes = Object.entries(App.theme.list).map(([id, option]) => '<option value="' + id + '"' + (id === App.theme.current ? ' selected' : '') + '>' + esc(App.t(option.labelKey)) + '</option>').join("");
-    const paletteButtons = C.palettes.map((palette) => '<button type="button" class="appearance-swatch" data-onboarding-palette="' + palette.id + '" aria-pressed="' + (palette.id === settings.palette) + '" aria-label="' + esc(P(palette.tr, palette.en)) + '" title="' + esc(P(palette.tr, palette.en)) + '" style="--swatch-a:' + palette.swatch[0] + ';--swatch-b:' + palette.swatch[1] + '"><span></span></button>').join("");
-    const motion = settings.motion === "gentle" ? "reduced" : settings.motion;
-    const m = App.ui.modal({
-      title: P("İlk görünümünü ayarla", "Set up your appearance", "Richte dein Design ein"),
-      body: '<div class="appearance-onboarding"><p class="hint">' + esc(P("Tema, vurgu rengini ve hareket düzeyini seç. Önizleme seçimlerinle birlikte güncellenir; bu ayarları daha sonra Ayarlar’dan değiştirebilirsin.", "Choose a theme, accent color and animation level. The preview updates as you make changes, and you can edit these settings later in Settings.", "Wähle Design, Akzentfarbe und Animation. Die Vorschau wird sofort aktualisiert; später kannst du alles in den Einstellungen ändern.")) + '</p>' +
-        '<div class="form-row"><label class="field"><span class="field__label">' + esc(P("Tema", "Theme", "Design")) + '</span><select class="select" data-onboarding-theme>' + themes + '</select></label>' +
-        '<label class="field"><span class="field__label">' + esc(P("Animasyon", "Animation", "Animation")) + '</span><select class="select" data-onboarding-motion>' +
-        [['full',P('Tam','Full','Voll')],['reduced',P('Azaltılmış','Reduced','Reduziert')],['off',P('Kapalı','Off','Aus')]].map(([id,label]) => '<option value="' + id + '"' + (id === motion ? ' selected' : '') + '>' + esc(label) + '</option>').join("") + '</select></label></div>' +
-        '<fieldset class="appearance-onboarding__palettes"><legend class="field__label">' + esc(P("Vurgu rengi", "Accent color", "Akzentfarbe")) + '</legend><div class="appearance-swatch-grid">' + paletteButtons + '</div></fieldset>' +
-        '<div class="appearance-onboarding__preview card" data-onboarding-preview><strong>' + esc(P("Canlı önizleme", "Live preview", "Live-Vorschau")) + '</strong><p>' + esc(P("Konu çalışması ve günlük planın bu görünümde açılacak.", "Your lessons and daily plan will use this appearance.", "Deine Themen und dein Tagesplan verwenden dieses Design.")) + '</p><button type="button" class="btn btn--primary">' + esc(P("Örnek düğme", "Sample button", "Beispielschaltfläche")) + '</button></div></div>',
-      actions: '<button class="btn btn--primary" type="button" data-onboarding-apply>' + esc(P("Görünümü kullan", "Use this appearance", "Design verwenden")) + '</button>',
-      // İlk açılışta tanıtım turu, karşılama penceresi kapandıktan sonra başlar (app.js bu pencere açıkken turu başlatmaz).
-      onClose: () => { if (App.router?.current()?.name !== "sinifa-katil") App.tour?.maybeStart?.(); }
-    });
-    m.el.classList.add("modal--appearance-onboarding");
-    const refreshSwatches = () => m.el.querySelectorAll("[data-onboarding-palette]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.onboardingPalette === settings.palette)));
-    const preview = () => {
-      const mode = m.el.querySelector("[data-onboarding-motion]").value;
-      update({ motion: mode === "reduced" ? "gentle" : mode });
-      refreshSwatches();
-    };
-    m.el.querySelector("[data-onboarding-theme]").addEventListener("change", (event) => { App.theme.set(event.target.value); });
-    m.el.querySelector("[data-onboarding-motion]").addEventListener("change", preview);
-    m.el.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-onboarding-palette]");
-      if (button) update({ palette: button.dataset.onboardingPalette });
-      refreshSwatches();
-    });
-    m.el.querySelector("[data-onboarding-apply]").addEventListener("click", async () => {
-      await persistSynced();
-      await markInitialConfigured();
-      m.el.classList.remove("modal--appearance-onboarding");
-      if (!App.modules.aiSettings?.contributionStep?.(m)) m.close();
-    });
-    return m;
-  }
-
+  /* İlk açılışta pencere açılmaz: tema ve hedef ana ekrandaki kısa karttan seçilir (goal-home.js),
+     ayrıntılı görünüm ayarları Görünüm menüsündedir. */
   async function startOnboarding() {
     const [row, local] = await Promise.all([
       App.db.get("meta", FIRST_RUN_ID).catch(() => null),
       Promise.resolve((() => { try { return localStorage.getItem(FIRST_RUN_KEY); } catch (_) { return null; } })())
     ]);
-    if (row || local) {
-      if (!local) try { localStorage.setItem(FIRST_RUN_KEY, "1"); } catch (_) { /* ignore */ }
-      if (!row) await markInitialConfigured();
-      return null;
-    }
-    if (!App.firstRun) {
-      await markInitialConfigured();
-      return null;
-    }
-    return openFirstLaunch();
+    if (!row || !local) await markInitialConfigured();
   }
   function setReading(on) {
     if (on && !document.querySelector("#view .lesson")) return;

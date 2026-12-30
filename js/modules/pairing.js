@@ -1,7 +1,7 @@
 /* =========================================================
-   pairing.js — telefonu bilgisayardaki yapay zekaya QR kodla bağlama
+   pairing.js — telefonu bilgisayardaki yapay zekâya QR kodla bağlama
 
-   Bilgisayar (Windows uygulaması → Ayarlar → Yapay zeka → Telefon bağlantısı)
+   Bilgisayar (Windows uygulaması → Ayarlar → Yapay zekâ → Telefon bağlantısı)
    bir QR kod gösterir. İçinde bağlantı kodu ve bilgisayarın ağ adresleri vardır:
        DA1;t=K7M2QX;u=http://192.168.1.20:8770/ollama;u=http://10.0.0.5:8770/ollama
    Telefondaki uygulama kamerayla bu kodu okur, adreslerden ulaşılabilen ilkini
@@ -69,7 +69,7 @@
     finally { clearTimeout(timer); }
   }
 
-  /* Bağlantı kurulurken önceki yapay zeka ayarları saklanır; "Bağlantıyı kes" onları geri getirir */
+  /* Bağlantı kurulurken önceki yapay zekâ ayarları saklanır; "Bağlantıyı kes" onları geri getirir */
   const MODEL_KEYS = ["aiMode", "aiUrl", "aiToken", "aiChatModel", "aiVisionModel", "aiEmbedModel"];
   /** Şu an bilgisayardaki model mi kullanılıyor? */
   function connected() {
@@ -112,7 +112,7 @@
     App.engine.invalidate();
     return url;
   }
-  /** Bilgisayar bağlantısını kaldırır, önceki yapay zeka ayarlarını geri getirir */
+  /** Bilgisayar bağlantısını kaldırır, önceki yapay zekâ ayarlarını geri getirir */
   function disconnect() {
     if (!App.prefs.get("stationBase", "")) return;
     const old = App.prefs.get("stationPrevious", null) || {};

@@ -6,7 +6,7 @@
   <title>KampüsAI</title>
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#1b1e23">
-  <meta name="description" content="Ders programı, konu anlatımı, deneme takibi ve yapay zeka asistanı">
+  <meta name="description" content="Ders programı, konu anlatımı, deneme takibi ve yapay zekâ asistanı">
   <!-- Uygulama olarak kurulum (Android / iPhone ana ekran, masaüstü) -->
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -172,14 +172,15 @@
         <nav class="nav" data-i18n-aria="nav.modules">
           <label class="nav-filter sidebar__label-block"><span class="sr-only" id="navFilterLabel">Menüde ara</span><input type="search" id="navFilter" class="input" aria-labelledby="navFilterLabel" placeholder="Menüde ara…" autocomplete="off"></label>
           <p class="hint sidebar__label-block" id="navEmpty" role="status" hidden></p>
+          <button class="btn btn--sm sidebar__label-block nav-deep" id="navDeep" type="button" hidden>Konularda ve sohbetlerde ara</button>
           <a class="nav__item" href="#/" data-route="">
-            <span data-icon="sparkle"></span><span class="sidebar__label" data-i18n="nav.newChat">Yeni sohbet</span>
+            <span data-icon="sparkle"></span><span class="sidebar__label" data-i18n="nav.newChat">Yapay Zekâ</span>
           </a>
           <a class="nav__item" href="#/bugun" data-route="bugun">
             <span data-icon="sun"></span><span class="sidebar__label" data-i18n="nav.today">Bugün</span>
           </a>
           <a class="nav__item" href="#/araclar" data-route="araclar">
-            <span data-icon="widget"></span><span class="sidebar__label" data-i18n="nav.hub">Tüm araçlar</span>
+            <span data-icon="widget"></span><span class="sidebar__label" data-i18n="nav.hub">Tüm Araçlar</span>
           </a>
           <div class="nav-group" data-group="explore">
             <button class="nav-group__head" type="button" aria-expanded="true" aria-controls="ng-explore"><span class="sidebar__label" data-nav-label="explore">Keşfet ve yarış</span><span data-icon="chevronD"></span></button>
@@ -253,7 +254,7 @@
             <span data-icon="globe"></span><span class="sidebar__label" data-i18n="nav.globe">3B Dünya Küresi</span>
           </a>
           <a class="nav__item" href="#/atlas" data-route="atlas">
-            <span data-icon="globe"></span><span class="sidebar__label" data-i18n="nav.geomap">Etkileşimli Harita</span>
+            <span data-icon="globe"></span><span class="sidebar__label" data-i18n="nav.geomap">Coğrafya Atlası</span>
           </a>
           <a class="nav__item" href="#/zaman" data-route="zaman" data-more>
             <span data-icon="clock"></span><span class="sidebar__label" data-i18n="nav.timeline">Tarih Zaman Çizelgesi</span>
@@ -269,10 +270,7 @@
           <a class="nav__item" href="#/karne" data-route="karne"><span data-icon="chart"></span><span class="sidebar__label" data-nav-label="report">Üstbiliş Karnesi</span></a>
           <a class="nav__item" href="#/cikmis-sorular" data-route="cikmis-sorular"><span data-icon="book"></span><span class="sidebar__label" data-nav-label="pastYks">Çıkmış YKS Soruları</span></a>
           <a class="nav__item" href="#/denemeler" data-route="denemeler">
-            <span data-icon="chart"></span><span class="sidebar__label" data-i18n="nav.exams">Deneme Takibi</span>
-          </a>
-          <a class="nav__item" href="#/simulasyon" data-route="simulasyon" data-more>
-            <span data-icon="quiz"></span><span class="sidebar__label" data-i18n="nav.sim">Deneme Simülasyonu</span>
+            <span data-icon="chart"></span><span class="sidebar__label" data-i18n="nav.exams">Denemeler</span>
           </a>
           <a class="nav__item" href="#/harita" data-route="harita" data-more>
             <span data-icon="map"></span><span class="sidebar__label" data-i18n="nav.map">Öğrenme Haritası</span>
@@ -340,15 +338,14 @@
         <div class="topbar__title" id="topbarTitle"></div>
         <nav class="desktop-nav" id="desktopNav" aria-label="Ana çalışma alanları">
           <span class="desktop-nav__indicator" hidden aria-hidden="true"></span>
-          <a class="desktop-nav__link" href="#/konular" data-desktop-route="konular"><span data-icon="book"></span><span class="desktop-nav__label">Konu Anlatımları</span></a>
+          <a class="desktop-nav__link" href="#/konular" data-desktop-route="konular"><span data-icon="book"></span><span class="desktop-nav__label">Konu Anlatımı</span></a>
           <a class="desktop-nav__link" href="#/bilim-lab" data-desktop-route="bilim-lab"><span data-icon="lightbulb"></span><span class="desktop-nav__label">Deney Laboratuvarı</span></a>
-          <a class="desktop-nav__link desktop-nav__link--ai" href="#/" data-desktop-route="" data-desktop-also="sohbet,sesli,kavram,bana-ogret,kontrol"><span data-icon="sparkle"></span><span class="desktop-nav__label">Yapay Zekâ</span></a>
+          <a class="desktop-nav__link desktop-nav__link--ai" href="#/" data-desktop-route="" data-desktop-also="sohbet,sesli"><span data-icon="sparkle"></span><span class="desktop-nav__label">Yapay Zekâ</span></a>
           <a class="desktop-nav__link" href="#/bugun" data-desktop-route="bugun"><span data-icon="sun"></span><span class="desktop-nav__label">Bugün</span></a>
           <a class="desktop-nav__link" href="#/program" data-desktop-route="program"><span data-icon="calendar"></span><span class="desktop-nav__label">Ders Programı</span></a>
         </nav>
         <div class="topbar__actions">
           <div id="systemConsoleMount"></div>
-          <button class="icon-btn" id="desktopAppearance" type="button" aria-label="Renkleri ve animasyonları özelleştir" title="Renkleri ve animasyonları özelleştir" data-icon="settings"></button>
           <button class="search-trigger" id="searchBtn" type="button" data-i18n-title="search.title" data-i18n-aria="search.title" aria-keyshortcuts="Control+K">
             <span data-icon="search"></span><span class="search-trigger__text" data-i18n="search.placeholder">Konu, sayfa ya da sohbet ara</span><kbd class="search-trigger__kbd">Ctrl K</kbd>
           </button>
@@ -361,24 +358,27 @@
               <button class="qs__item" id="backupBtn" type="button" data-i18n-title="backup.title">
                 <span data-icon="download"></span><span class="qs__text"><span data-i18n="backup.title">Tüm verileri dosyaya yedekle</span><small id="backupWhen"></small></span>
               </button>
+              <button class="qs__item" id="quickAppearance" type="button"><span data-icon="palette"></span><span class="qs__text" data-i18n="quick.appearance">Renkler ve hareket</span></button>
               <button class="qs__item" id="quickSettings" type="button"><span data-icon="settings"></span><span class="qs__text" data-i18n="nav.settings">Ayarlar</span></button>
               <button class="qs__item mobile-quick-a11y" id="quickA11y" type="button"><span data-icon="a11y"></span><span class="qs__text" data-i18n="a11y.title">Erişilebilirlik</span></button>
               <div id="quickSystemConsole"></div>
             </div>
           </div>
-          <a class="icon-btn" href="#/" id="newChatBtn" data-i18n-title="nav.newChat" data-icon="edit"></a>
+          <a class="icon-btn" href="#/" id="newChatBtn" data-i18n-title="act.newChat" data-icon="edit"></a>
         </div>
       </header>
 
+      <!-- Bölümün diğer sayfaları (navigation-layout.js) -->
+      <nav class="section-tabs no-print" id="sectionTabs" hidden></nav>
       <div class="view" id="view" tabindex="-1"></div>
 
       <!-- Telefonda alt sekme çubuğu: en sık kullanılan bölümler başparmağın altında -->
       <nav class="tabbar" id="tabbar" data-i18n-aria="nav.tabbar">
         <a class="tabbar__item" href="#/bugun" data-route="bugun"><span data-icon="sun"></span><span data-i18n="nav.today">Bugün</span></a>
-        <a class="tabbar__item" href="#/konular" data-route="konular" data-route-also="yazili,formuller,kartlar,yanlislar,podcast,tekrar"><span data-icon="book"></span><span data-i18n="nav.tab.topics">Konular</span></a>
-        <a class="tabbar__item tabbar__fab" href="#/" data-route="" data-route-also="sohbet"><span class="tabbar__fab-btn" data-icon="sparkle" aria-hidden="true"></span><span data-i18n="nav.tab.assistant">Yapay zekâ</span></a>
-        <a class="tabbar__item" href="#/gelisimim" data-route="gelisimim" data-route-also="rapor,harita,kok,karne,ogrenme-kaniti,calisma-yontemim,dersler-arasi-hatalar,denemeler,cikmis-sorular,simulasyon"><span data-icon="chart"></span><span data-i18n="nav.tab.progress">Gelişim</span></a>
-        <a class="tabbar__item" href="#/araclar" data-route="araclar"><span data-icon="widget"></span><span data-i18n="nav.tab.tools">Araçlar</span></a>
+        <a class="tabbar__item" href="#/konular" data-route="konular" data-route-also="yazili,formuller"><span data-icon="book"></span><span data-i18n="nav.tab.topics">Konu Anlatımı</span></a>
+        <a class="tabbar__item tabbar__fab" href="#/" data-route="" data-route-also="sohbet"><span class="tabbar__fab-btn" data-icon="sparkle" aria-hidden="true"></span><span data-i18n="nav.tab.assistant">Yapay Zekâ</span></a>
+        <a class="tabbar__item" href="#/gelisimim" data-route="gelisimim" data-route-also="rapor,harita,kok,karne,ogrenme-kaniti,calisma-yontemim,dersler-arasi-hatalar"><span data-icon="chart"></span><span data-i18n="nav.tab.progress">Gelişim</span></a>
+        <a class="tabbar__item" href="#/araclar" data-route="araclar"><span data-icon="widget"></span><span data-i18n="nav.tab.tools">Tüm Araçlar</span></a>
       </nav>
     </main>
   </div>
@@ -421,7 +421,7 @@
   <script src="js/data/prereq-9.js"></script>
   <script src="js/data/learning-diagnostics.js"></script>
 
-  <!-- Yapay zeka: bilgisayardaki Ollama + internet servisleri (Gemini, OpenAI-uyumlu) -->
+  <!-- Yapay zekâ: bilgisayardaki Ollama + internet servisleri (Gemini, OpenAI-uyumlu) -->
   <script src="js/ai/request-scope.js"></script>
   <script src="js/ai/ollama.js"></script>
   <script src="js/ai/calc.js"></script>
@@ -443,8 +443,6 @@
   <script src="js/modules/generation-ui.js"></script>
   <script src="js/modules/ai-assistant.js"></script>
   <script src="js/modules/pairing.js"></script>
-  <script src="js/modules/diagnostic-model.js"></script>
-  <script src="js/modules/diagnostic-teacher.js"></script>
   <script src="js/modules/audit-workbench.js"></script>
   <script src="js/modules/ai-settings.js"></script>
   <script src="js/modules/sync-ui.js"></script>

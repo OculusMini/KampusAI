@@ -49,7 +49,9 @@
       const second=root.querySelectorAll('.joined-part')[1],level=()=>second.querySelectorAll('h1').forEach(h=>h.setAttribute('aria-level','2'));
       level();new MutationObserver(level).observe(second,{childList:true});
       if(!root.isConnected)return clean;
-      App.setTitle(W.text(section.title));
+      // Üst çubuk, menüdeki seçili alt sayfayla aynı adı taşır.
+      const sub=W.submenu(section.id).find(x=>x[0]===W.activeSub(r));
+      App.setTitle(W.text(sub?sub.slice(1):section.title));
       const spot=r.name==='kok'&&r.params.length?'#rootMap':'[data-part="'+parts[1]+'"]';
       if(r.name===parts[1]) window.addEventListener('da:route',()=>{if(root.isConnected)root.querySelector(spot)?.scrollIntoView({block:'start'});},{once:true});
       return clean;

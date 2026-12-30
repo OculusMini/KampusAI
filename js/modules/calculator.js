@@ -7,7 +7,7 @@
      • Denklem  : ax² + bx + c = 0 ve iki bilinmeyenli doğrusal denklem sistemi
      • Yüzde    : bir sayının %'si, yüzde değişim, % artış/indirim
      • Net      : doğru/yanlış → net (4 yanlış 1 doğruyu götürür)
-   Hesaplar App.calc.evaluate ile yapılır (eval yok; yapay zekanın hesap aracıyla aynı kurallar).
+   Hesaplar App.calc.evaluate ile yapılır (eval yok; yapay zekânın hesap aracıyla aynı kurallar).
    ========================================================= */
 (function () {
   const { esc } = App.utils;

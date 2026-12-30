@@ -16,9 +16,9 @@
     ["bilimsel-denetim", "checkCircle", ["Bilimsel denetim", "Scientific audit"], ["İşlemleri ve birimleri kontrol et; öğretmen karşılaştırma kümesini değerlendir", "Check calculations and units; rate a teacher-reviewed benchmark"], "tools", "doğruluk denetim bilim birim mol kaynak karşılaştırma"],
     ["hesaplar", "calc", ["Hesaplar ve Araçlar", "Calculations & Tools"], ["Hesap makinesi, birim, fonksiyon, mol, ölçüm analizi ve odak", "Calculator, units, functions, moles, measurement analysis and focus"], "tools", "hesap makinesi birim dönüştürücü fonksiyon grafik mol çözelti belirsizlik ölçüm"],
     ["dinle-konus", "volume", ["Dinle ve Konuş", "Listen & Speak"], ["Sesli öğretmen, konu podcast’i, dil pratiği ve sözlü prova tek yerde", "Voice teacher, podcasts, language practice and oral rehearsal together"], "study", "sesli öğretmen podcast konuşma dil prova dinle"],
-    ["hedefim", "compass", ["Hedefim ve Geleceğim", "My Goals & Future"], ["İlgilerin ve meslekler bir sekmede, puanın ve bölümler diğerinde", "Interests, careers, scores and programme goals together"], "track", "kariyer meslek tercih puan ilgi bölüm"],
+    ["hedefim", "compass", ["Hedefim", "My Goal", "Mein Ziel"], ["İlgilerin ve meslekler bir sekmede, puanın ve bölümler diğerinde", "Interests, careers, scores and programme goals together"], "track", "kariyer meslek tercih puan ilgi bölüm"],
     ["gelisimim", "chart", ["Gelişimim", "My Progress"], ["Haftalık özet ve karne, öğrenme haritan ve hataların üç sekmede.", "Your weekly progress overview, with links to the learning map and gap analysis."], "track", "rapor karne kök eksik öğrenme harita"],
-    ["calisma-yontemim", "compass", ["Çalışma yöntemim", "My study method"], ["Önce örnek ve önce soru sıralarını karşılaştır", "Compare example-first and problem-first study"], "track", "çalışma yöntemi karşılaştırma önce örnek önce soru bir hafta learning study methods lernmethode"],
+    ["calisma-yontemim", "compass", ["Çalışma Yöntemim", "My Study Method"], ["Önce örnek ve önce soru sıralarını karşılaştır", "Compare example-first and problem-first study"], "track", "çalışma yöntemi karşılaştırma önce örnek önce soru bir hafta learning study methods lernmethode"],
     ["dunya-tarih", "globe", ["Dünya ve Tarih", "World & History"], ["Dünya küresi, coğrafya atlası ve zaman çizelgesi", "Globe, geography atlas and timeline"], "explore", "küre atlas harita tarih zaman çizelgesi"],
     ["favorilerim", "star", ["Favorilerim", "My Favourites"], ["Sayfa ve AI şablonlarını tek listede yönet", "Manage pages and AI templates in one list"], "tools", "favori sabitle yıldız şablon"],
 
@@ -28,7 +28,7 @@
     ["sozlu-prova", "mic", ["Sözlü Sınav Provası", "Oral Exam Practice"], ["Kaynağından sorular, sesli/yazılı yanıt ve ölçüt bazlı geri bildirim", "Source-based questions, voice/text answers and rubric feedback"], "practice", "sözlü sınav prova ses mikrofon rubrik"],
     ["rehber", "compass", "nav.guide", ["Bölümlere ayrılmış ekran turu, ilk adımlar ve kullanım ipuçları", "Sectioned guided tour, first steps and usage tips"], "start", "yardım nasıl kullanılır tanıtım tur rehber help onboarding"],
     ["bugun", "sun", "nav.today", ["Bugünkü program, görevler ve öneriler", "Today's plan, tasks and suggestions"], "start", "gün plan görev"],
-    ["", "sparkle", "nav.newChat", ["Yapay zekâ asistanına soru sor, fotoğraftan çöz", "Ask the AI assistant, solve from a photo"], "start", "asistan sohbet soru yapay zeka"],
+    ["", "sparkle", "nav.newChat", ["Yapay zekâ asistanına soru sor, fotoğraftan çöz", "Ask the AI assistant, solve from a photo"], "start", "asistan sohbet soru yapay zekâ"],
     ["soru-asistani", "camera", ["Soru ve Çözüm Asistanı", "Question & Solution Assistant"], ["Fotoğraftan soru çöz, kendi çözüm adımlarını kontrol et veya takıldığın adımı bul.", "Solve a photographed question, check your work, or find the step where you got stuck."], "start", "soru fotoğraf kamera ocr ipucu çözüm kontrol el yazısı tanı takıldım"],
     ["sesli", "mic", "nav.voiceTeacher", ["Konuşarak sor, sesli cevap al; hologram öğretmen ekranda anlatır", "Ask by voice and hear the answer; the hologram teacher explains on screen"], "start", "sesli öğretmen hologram konuş ses mikrofon voice"],
     ["konular", "book", "nav.topics", ["9–12. sınıf konu anlatımları ve testler", "Grade 9–12 lessons and quizzes"], "study", "ders konu anlatım müfredat"],
@@ -41,7 +41,7 @@
     ["podcast", "volume", "nav.podcast", ["Her konu iki sesli sohbet podcast'i; arada sorular", "Every topic as a two-voice podcast with quiz breaks"], "study", "podcast dinle sesli sohbet kulaklık konu"],
     ["kavram", "sparkle", "nav.concepts", ["Kavramın kendisiyle sesli konuş: mitokondri, Mars, DNA; hologram ve piramit", "Talk aloud with the concept itself: mitochondrion, Mars, DNA; hologram and pyramid"], "practice", "kavram konuş sesli hologram piramit mitokondri mars dna atom foton karakter"],
     ["derse-hazirlik", "grad", ["Yarınki Derse Hazırlık", "Prepare for Tomorrow", "Vorbereitung auf morgen"], ["Okul programına göre yarınki derslerin için 10 dakikalık ön çalışma; bugün işlenen konuyu tekrar listene ekle", "A 10-minute warm-up for tomorrow's lessons from your school timetable; send today's topics to your review list", "10-Minuten-Vorbereitung für die Fächer von morgen"], "study", "okul ders programı yarın hazırlık ön çalışma işlendi sınıf"],
-    ["program", "calendar", ["Program ve Derse Hazırlık", "Plan & Class Prep", "Plan & Unterrichtsvorbereitung"], ["Haftalık ders programı, hatırlatıcılar ve yarınki derslere 10 dakikalık hazırlık", "Weekly plan, reminders and a 10-minute prep for tomorrow's classes", "Wochenplan, Erinnerungen und 10 Minuten Vorbereitung auf morgen"], "study", "program takvim hatırlatma"],
+    ["program", "calendar", ["Ders Programı", "Study Schedule", "Stundenplan"], ["Haftalık ders programı, hatırlatıcılar ve yarınki derslere 10 dakikalık hazırlık", "Weekly plan, reminders and a 10-minute prep for tomorrow's classes", "Wochenplan, Erinnerungen und 10 Minuten Vorbereitung auf morgen"], "study", "program takvim hatırlatma"],
     ["atlas", "globe", "nav.geomap", ["Türkiye ve dünya haritası; keşfet ve sına", "Turkey and world map; explore and quiz"], "practice", "harita coğrafya il ülke başkent"],
     ["zaman", "clock", "nav.timeline", ["İlk Çağ'dan günümüze olaylar; konum, önem ve sınav", "Events from antiquity to today with map and quiz"], "practice", "tarih zaman çizelgesi olay savaş antlaşma inkılap"],
     ["duello", "star", ["Arkadaş Düellosu", "Friend Duel"], ["İnternetsiz QR ile eşleş, aynı soruları aynı anda çöz", "Pair by QR offline and race on the same questions"], "practice", "düello yarışma arkadaş oyun qr internetsiz rozet"],
@@ -50,8 +50,6 @@
     ["ekosistem", "sBio", ["Ekosistem Kavanozu", "Ecosystem Jar"], ["Ot, tavşan ve tilki: Lotka–Volterra popülasyon simülasyonu; kuraklık ve avcılık", "Grass, rabbits and foxes: Lotka–Volterra population simulation"], "practice", "ekosistem popülasyon av avcı lotka volterra besin zinciri biyoloji ekoloji simülasyon tilki tavşan kuraklık"],
     ["oyunlar", "game", ["Oyunlar ve Düello", "Games & Duel", "Spiele & Duell"], ["Derslere göre kısa oyunlar; arkadaşınla internetsiz QR düellosu", "Short subject games plus an offline QR duel with a friend", "Kurze Lernspiele und ein Offline-QR-Duell mit Freunden"], "practice", "oyun eğlence"],
     ["denemeler", "chart", "nav.exams", ["TYT–AYT netleri; sonuç belgesini fotoğraftan oku", "TYT–AYT scores; read result sheets from a photo"], "track", "deneme sonuç sonuçları net tyt ayt"],
-    ["deneme-kocu", "timer", ["Deneme Turlama Koçu", "Exam Round Coach", "Prüfungs-Rundencoach"], ["Denemeyi soru soru süre tutarak işaretle; zamanı nerede kaybettiğini ve sana uygun turlama stratejisini gör", "Mark your exam with per-question timing; see where time was lost and a round strategy that fits you", "Probeprüfung mit Zeit pro Frage markieren; sehen, wo Zeit verloren ging"], "track", "deneme turlama süre zaman yönetimi optik form kronometre tyt ayt ydt atla"],
-    ["simulasyon", "quiz", "nav.sim", ["Zayıf konulardan süreli mini deneme", "Timed mini exam from weak topics"], "track", "simülasyon deneme sınav"],
     ["harita", "map", "nav.map", ["Kazanımların durumu ve günlük görev", "Mastery of every outcome"], "track", "öğrenme haritası kazanım"],
     ["kok", "roots", "nav.roots", ["Zorlandığın konunun temeldeki eksiği", "Find the root gap behind a weak topic"], "track", "kök eksik analiz"],
     ["puan", "target", "nav.score", ["Tahmini puan ve bölüm hedefi", "Estimated score and target"], "track", "puan hedef sıralama bölüm"],
@@ -134,14 +132,14 @@
   function render(view, params = []) {
     let category = App.toolCategories.groups.some(g=>g.id===params[0]) ? params[0] : "all";
     let openGroup = null;
-    App.setTitle(T("Tüm araçlar", "All tools"));
+    App.setTitle(T("Tüm Araçlar", "All Tools"));
     const p = pins(), rc = recents();
     // Sade kenar menüsünden sonra en çok kullanılan yerlere tek dokunuşla ulaşılır.
     const featured = ["konular", "bilim-lab", "soru-asistani", "cikmis-sorular", "gelisimim", "program"].filter((r) => byRoute(r) && App.workspaceNavigation.visible(r));
     view.innerHTML = '<div class="page hub">' +
-      '<div class="page-head"><div><h1>' + esc(T("Tüm araçlar", "All tools")) + "</h1><p>" +
+      '<div class="page-head"><div><h1>' + esc(T("Tüm Araçlar", "All Tools")) + "</h1><p>" +
         esc(App.i18n.pick("Bir araç ara veya kategori seç.", "Search for a tool or choose a category.", "Suche ein Werkzeug oder wähle eine Kategorie.")) + "</p></div></div>" +
-      '<div class="hub-search"><span aria-hidden="true">' + App.icon("search") + '</span><input type="search" id="hubQ" autocomplete="off" placeholder="' + esc(T("Araç ara: harita, deney, paragraf…", "Search: map, lab, reading…")) + '" aria-label="' + esc(T("Araç ara", "Search tools")) + '" aria-describedby="hubCount"><span class="hint" id="hubCount" aria-live="polite"></span></div>' +
+      '<div class="hub-search"><span aria-hidden="true">' + App.icon("search") + '</span><input type="search" id="hubQ" autocomplete="off" placeholder="' + esc(T("Araç ara: harita, deney, formül…", "Search: map, lab, reading…")) + '" aria-label="' + esc(T("Araç ara", "Search tools")) + '" aria-describedby="hubCount"><span class="hint" id="hubCount" aria-live="polite"></span></div>' +
       '<div class="hub-categories" aria-label="'+esc(T('Kategoriler','Categories'))+'">'+[['all',T('Tümü','All')],...App.toolCategories.groups.filter(g=>g.id!=="classroom"||App.workspaceNavigation.mode()==="educator").map(g=>[g.id,App.toolCategories.text(g.title)])].map(([id,label])=>'<button class="btn" data-hub-category="'+id+'" aria-pressed="'+(category===id)+'">'+esc(label)+'</button>').join('')+'</div>' +
       '<button class="btn hub-mobile-reset" type="button" hidden>' + esc(App.i18n.pick("Tüm kategorileri göster", "Show all categories", "Alle Kategorien anzeigen")) + '</button>' +
       (featured.length ? '<section class="hub-sec" data-sec="featured"><h2>' + esc(App.i18n.pick("Öne çıkanlar", "Featured", "Empfohlen")) + '</h2><div class="hub-recent hub-featured">' +
@@ -243,7 +241,6 @@
       b.setAttribute("aria-label", (on ? T("Sabitlemeyi kaldır: ", "Unpin: ") : T("Sabitle: ", "Pin: ")) + title(x));
       App.ui.toast(on ? (App.i18n.lang==='de' ? App.i18n.format("{v0} added to favourites",{v0:(title(x))}) : T(title(x) + " favorilerine eklendi", title(x) + " added to favourites")) : T("Sabitleme kaldırıldı", "Unpinned"));
     }));
-    if (window.matchMedia && window.matchMedia("(min-width: 900px)").matches) q.focus();
   }
 
   App.router.register("araclar", render);

@@ -6,8 +6,7 @@ try {
   const { page } = await h.device("gelisimim");
   await page.evaluate(() => App.startup.dismiss());
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.locator("#menuBtn").click();
-  await page.locator('#navSub-gelisimim a[href="#/calisma-yontemim"]').click();
+  await page.locator('#sectionTabs a[href="#/calisma-yontemim"]').click();
   await page.getByRole("heading", { name: "Çalışma yöntemim", exact: true }).waitFor();
   await page.locator('a[href="#/calisma-yontemim/equations"]').click();
   await page.locator("[data-method-start]").click();
@@ -67,15 +66,14 @@ try {
   assert.equal(await page.locator("#daily182 ol a").first().getAttribute("href"), "#/test/9/matematik/t1/k1");
   const groupRoutes = {
     tekrar: ["tekrar", "kartlar", "yanlislar"],
-    denemeler: ["denemeler", "deneme-kocu", "simulasyon"],
-    "soru-asistani": ["soru-asistani", "kontrol", "tani-ogretmen"],
+    "soru-asistani": ["soru-asistani", "kontrol"],
   };
   for (const routes of Object.values(groupRoutes)) {
     for (const name of routes) {
       await navigate(page, name);
-      const links = await page.locator(".nav-sub:not([hidden]) a").evaluateAll(items => items.map(item => item.getAttribute("href")));
+      const links = await page.locator("#sectionTabs a").evaluateAll(items => items.map(item => item.getAttribute("href")));
       assert.deepEqual(links, routes.map(route => "#/" + route));
-      assert.equal(await page.locator('.nav-sub [aria-current="page"]').getAttribute("href"), "#/" + name);
+      assert.equal(await page.locator('#sectionTabs [aria-current="page"]').getAttribute("href"), "#/" + name);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     }
   }

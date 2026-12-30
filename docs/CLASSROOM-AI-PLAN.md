@@ -18,8 +18,6 @@ desktop/station-backend.js           # yalnız loopback Ollama/llama-server adap
 js/ai/scientific-audit.js             # saf kural motoru ve bir düzeltme geçidi
 js/data/science-references.js         # sınırları belli denetim kaynakları
 js/modules/shared-station.js          # bağlantı, açık paylaşım, öğretmen paneli
-js/modules/diagnostic-model.js        # tekrarlanabilir çok turlu karar ağacı
-js/modules/diagnostic-teacher.js      # öğrenci akışı ve ayrı yerel araştırma kayıtları
 js/modules/audit-workbench.js         # öğretmen onaylı küme içe aktarma/karşılaştırma
 css/classroom-workspace.css           # ortak sade ekranlar
 tools/classroom-*-check.mjs            # birim / HTTP / UI testleri

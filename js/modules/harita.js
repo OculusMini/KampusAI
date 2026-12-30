@@ -332,7 +332,7 @@
   function render(view, params) {
     if (params[0] === "tr" && params[1] === "kaynaklar") return A.catalog(view);
     if (!ready()) {
-      App.setTitle(T("Etkileşimli Harita", "Interactive Map"));
+      App.setTitle(T("Coğrafya Atlası", "Geography Atlas"));
       view.innerHTML = '<div class="page mp-page"><div class="card quiz-loading"><div class="stage"><span class="spinner"></span>' + App.icon("globe") + "<span>" + esc(T("Harita yükleniyor…", "Loading map…")) + "</span></div></div></div>";
       App.hydrateIcons(view);
       const h = location.hash;
@@ -343,14 +343,14 @@
     const map = params[0] === "dunya" ? "dunya" : "tr";
     const layers = LAYERS[map];
     const layer = layers.some((l) => l.id === params[1]) ? params[1] : layers[0].id;
-    App.setTitle(T("Etkileşimli Harita", "Interactive Map"));
+    App.setTitle(T("Coğrafya Atlası", "Geography Atlas"));
     const st = { map, layer, mode: "explore", sub: 0, vb: null, quiz: null };
     const ldef = layers.find((l) => l.id === layer);
     const extra = map === "tr" && A.layers[layer];
     const best = bestAll();
 
     view.innerHTML = '<div class="page mp-page" data-map="' + map + '">' +
-      '<div class="page-head"><div><h1>' + esc(T("Etkileşimli Harita", "Interactive Map")) + "</h1><p>" +
+      '<div class="page-head"><div><h1>' + esc(T("Coğrafya Atlası", "Geography Atlas")) + "</h1><p>" +
         esc(T("Türkiye ve dünya haritasında keşfet, sonra kendini sına. Dokunduğun yerin bilgisi aşağıda çıkar.", "Explore Turkey and the world, then test yourself. Tap anything to see its info.")) + "</p></div></div>" +
       '<div class="mp-top"><div class="mp-seg" role="tablist">' +
         '<a class="mp-seg__b' + (map === "tr" ? " is-on" : "") + '" href="#/atlas/tr">' + esc(T("Türkiye", "Turkey")) + "</a>" +

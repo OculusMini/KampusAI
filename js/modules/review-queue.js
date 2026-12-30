@@ -236,7 +236,7 @@
   let renderId = 0;
   async function render(view) {
     const route = ++renderId;
-    App.setTitle(T("Bugün Tekrar Etmen Gerekenler", "What to review today"));
+    App.setTitle(T("Bugünkü ortak tekrar sırası", "Today’s review queue"));
     let filter = App.prefs.get("rqFilter", "all");
     let items = await list();
     let alive = true, repaint = null;
@@ -264,7 +264,7 @@
       const cardsDue = items.filter((x) => x.type === "card").reduce((s, x) => s + x.n, 0);
       view.innerHTML =
         '<div class="page page--narrow rq">' +
-          '<div class="page-head"><div><h1>' + esc(T("Bugün Tekrar Etmen Gerekenler", "What to review today")) + "</h1>" +
+          '<div class="page-head"><div><h1>' + esc(T("Bugünkü ortak tekrar sırası", "Today’s review queue")) + "</h1>" +
             "<p>" + esc(T("Kartların, yanlışların, testlerin ve düzelttiğin yapay zekâ cevapları tek listede; en acil olan en üstte.",
               "Your flashcards, mistakes, quizzes and corrected AI answers in one list, most urgent first.")) + "</p></div>" +
             '<div class="page-head__actions"><a class="btn" href="#/kartlar">' + App.icon("layers") + esc(T("Kart destemi yönet", "Manage my deck")) + "</a>" + (cardsDue ? '<a class="btn" href="#/kartlar/calis">' + App.icon("play") + esc((App.i18n.lang==='de' ? App.i18n.format("Study all cards ({v0})",{v0:(cardsDue)}) : T("Tüm kartları çalış (" + cardsDue + ")", "Study all cards (" + cardsDue + ")"))) + "</a>" : "") + "</div>" + "</div>" +

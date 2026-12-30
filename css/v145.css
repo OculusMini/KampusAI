@@ -56,7 +56,11 @@
 .ev-li:hover, .ev-li:focus-visible { background: var(--surface-2); }
 
 /* Clear feature discovery and an outcome map that works without 3D. */
-.nav-filter { display: block; padding: 6px 8px 12px; }
+.nav-filter { position: sticky; top: 0; z-index: 3; display: block; padding: 6px 8px 10px; background: var(--bg-sidebar, var(--bg)); }
+.nav-deep { margin: 0 8px 8px; }
+.nav-deep[hidden] { display: none; }
+/* Telefonda tek arama üst çubuktadır */
+@media (max-width: 860px) { .nav-filter { display: none; } }
 .nav-filter .input { width: 100%; min-width: 0; font-size: 14px; }
 .nav.is-filtering .nav-group__body { display: flex !important; }
 .nav.is-filtering .nav__item[data-more]:not([hidden]) { display: flex !important; }

@@ -45,7 +45,7 @@
 
   /* ---------------- Sayfa ---------------- */
   function render(view, params) {
-    App.setTitle(T("Tarih Zaman Çizelgesi", "History Timeline"));
+    App.setTitle(T("Zaman Çizelgesi", "Timeline"));
     const st = { zoom: +App.prefs.get("tlZoom", 1) || 1, types: new Set(Object.keys(TUR())), q: "", sel: null, mode: params[0] === "liste" ? "list" : params[0] === "sinav" ? "quiz" : "line" };
     const list = () => EV().map((e, i) => ({ i, y: e[0], t: D(e[1]), era: e[2], ty: e[3], d: D(e[4]), loc: e[5], detail: trDetail(e[6]), tr: [e[1], e[4]].concat(e[6] ? Object.values(e[6]).filter((x) => typeof x === "string") : []).join(" ") })).sort((a, b) => a.y - b.y);
     const all = list();
@@ -54,7 +54,7 @@
     const normEv = (e) => e._n || (e._n = (App.nav && App.nav.norm ? App.nav.norm : (s) => s.toLowerCase())(e.tr + " " + e.t + " " + e.d + " " + (e.detail ? Object.values(e.detail).filter(x=>typeof x === "string").join(" ") : "") + " " + yearTxt(e.y) + " " + eraOf(e.era)[1]));
 
     view.innerHTML = '<div class="page zc">' +
-      '<div class="page-head"><div><h1>' + esc(T("Tarih Zaman Çizelgesi", "History Timeline")) + "</h1><p>" +
+      '<div class="page-head"><div><h1>' + esc(T("Zaman Çizelgesi", "Timeline")) + "</h1><p>" +
         esc(T("İlk Çağ'dan günümüze Türk ve dünya tarihinin dönüm noktaları. Çizelgeyi kaydır, bir olaya dokun; konumunu ve önemini gör, sonra kendini sına.", "Turning points of Turkish and world history. Scroll, tap an event, then test yourself.")) + "</p></div></div>" +
       '<div class="zc-top"><div class="mp-seg" role="tablist">' +
         [["line", "#/zaman", T("Çizelge", "Timeline")], ["list", "#/zaman/liste", T("Liste", "List")], ["quiz", "#/zaman/sinav", T("Hangisi önce?", "Which came first?")]]
@@ -157,7 +157,7 @@
         "<h2>" + esc(e.t) + "</h2><p>" + esc(e.d) + "</p>" +
         '<div class="zc-card__act"><button type="button" class="btn btn--sm" data-nav="-1"' + (k <= 0 ? " disabled" : "") + ">" + App.icon("chevronL") + esc(T("Önceki", "Previous")) + '</button><button type="button" class="btn btn--sm" data-nav="1"' + (k < 0 || k >= vis.length - 1 ? " disabled" : "") + ">" + esc(T("Sonraki", "Next")) + App.icon("chevron") + "</button>" +
           '<button type="button" class="btn btn--sm btn--ai" data-ask>' + App.icon("sparkle") + esc(T("Asistana sor", "Ask the assistant")) + "</button></div></div>" +
-        (e.loc ? '<div class="zc-map" id="tlMap" aria-label="' + esc(T("Konum", "Location")) + '"></div>' : "") + "</article>";
+        (e.loc ? '<div class="zc-map" id="tlMap" hidden aria-label="' + esc(T("Konum", "Location")) + '"></div>' : "") + "</article>";
       const detail=e.detail, section=(heading,text)=>'<section class="zc-dossier-section"><h3>'+esc(heading)+'</h3><p>'+esc(text)+'</p></section>';
       const chronological=all.slice().sort((a,b)=>a.y-b.y), position=chronological.findIndex(x=>x.i===e.i);
       const neighbours=chronological.slice(Math.max(0,position-1),position+2).filter(x=>x.i!==e.i);
@@ -194,6 +194,7 @@
         W.countries.map((c) => '<path d="' + c.d + '" class="mp-p' + (c.id === "TUR" ? " is-home" : "") + '"/>').join("") +
         '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (span / 40).toFixed(2) + '" class="zc-pin"/><circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (span / 18).toFixed(2) + '" class="zc-pin2"/></svg>';
       host.querySelector("svg").style.setProperty("--z", 680 / span);
+      host.hidden = false;
     }
 
     /* --- Sınav: hangisi önce? --- */

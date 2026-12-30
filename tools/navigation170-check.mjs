@@ -8,9 +8,9 @@ try {
  await page.setViewportSize({width:1440,height:900});
  assert.deepEqual(await page.locator('#desktopNav a').evaluateAll(els=>els.map(a=>a.hash)),['#/konular','#/bilim-lab','#/','#/bugun','#/program']);
  assert.ok(await page.locator('#desktopNav a').nth(2).evaluate(el=>el.classList.contains('desktop-nav__link--ai')));
- assert.deepEqual(await page.locator('#sidebar nav.nav > a.nav__item').evaluateAll(els=>els.map(a=>a.dataset.route)),['','bugun','araclar']);
- assert.deepEqual(await page.locator('[data-group=study] .nav-group__body a').evaluateAll(els=>els.slice(0,3).map(a=>a.dataset.route)),['konular','cikmis-sorular','bilim-lab']);
- assert.equal(await page.locator('[data-group=tools] .nav-group__body a').first().getAttribute('data-route'),'ogretmen-basvuru');
+ assert.deepEqual(await page.locator('#sidebar .nav-category').evaluateAll(els=>els.map(g=>g.dataset.group)),['ai','study','practice','explore','track','classroom','tools']);
+ assert.deepEqual(await page.locator('[data-group=study] .nav-group__body a').evaluateAll(els=>els.slice(0,3).map(a=>a.dataset.route)),['konular','cikmis-sorular','yazili']);
+ assert.equal(await page.locator('[data-group=tools] .nav-group__body a').first().getAttribute('data-route'),'araclar');
  assert.equal(await page.locator('#sidebar a[href="#/odevler"]').count(),0);
  assert.equal(await page.locator('#sidebar a[data-route=odak]').count(),0);
  await page.evaluate(()=>App.db.put('meta',{id:'homework:retired-proof',title:'Keep my old data',due:'2026-12-01'}));
@@ -29,8 +29,8 @@ try {
  await page.setViewportSize({width:1440,height:900});
  await page.evaluate(()=>document.querySelector('#app').classList.add('is-collapsed'));
  await page.waitForFunction(()=>document.querySelector('#sidebar').getBoundingClientRect().width<=78);
- const icons=await page.locator('#sidebar .nav-category a.nav__item').evaluateAll(els=>els.filter(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.display!=='none'&&s.visibility!=='hidden';}).map(e=>{const i=e.querySelector('.ico'),r=e.getBoundingClientRect(),b=i?.getBoundingClientRect();return {label:e.getAttribute('aria-label'),ok:!!b&&b.width>=18&&b.height>=18&&b.left>=r.left&&b.right<=r.right+1,centre:b?Math.abs((b.left+b.right-r.left-r.right)/2):999};}));
- assert.ok(icons.length>8);for(const i of icons){assert.ok(i.ok,JSON.stringify(i));assert.ok(i.centre<2,JSON.stringify(i));assert.ok(i.label);}
+ const icons=await page.locator('#sidebar .nav-category .nav-group__head').evaluateAll(els=>els.filter(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.display!=='none'&&s.visibility!=='hidden';}).map(e=>{const i=e.querySelector('.ico'),r=e.getBoundingClientRect(),b=i?.getBoundingClientRect();return {label:e.title,ok:!!b&&b.width>=18&&b.height>=18&&b.left>=r.left&&b.right<=r.right+1,centre:b?Math.abs((b.left+b.right-r.left-r.right)/2):999};}));
+ assert.equal(icons.length,6);for(const i of icons){assert.ok(i.ok,JSON.stringify(i));assert.ok(i.centre<2,JSON.stringify(i));assert.ok(i.label);}
  await page.screenshot({path:path.join(h.qa,'170-icon-rail.png'),animations:'disabled'});
  await page.evaluate(()=>document.querySelector('#app').classList.remove('is-collapsed'));
  await page.screenshot({path:path.join(h.qa,'170-composer.png'),animations:'disabled'});

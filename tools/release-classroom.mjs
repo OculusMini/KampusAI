@@ -60,8 +60,8 @@ async function prepareLocalTestStack(){
 function stopLocalApp(pid){
   localPowerShell(['-Command',"$p=Get-CimInstance Win32_Process -Filter 'ProcessId="+pid+"' -ErrorAction SilentlyContinue; if($p -and $p.Name -match '^powershell(\\.exe)?$' -and $p.CommandLine -match 'sunucu\\.ps1' -and $p.CommandLine -match 'NoBrowser'){Stop-Process -Id "+pid+" -Force}"]);
 }
-function requirePackageChecks(report) {
-  for (const name of ['windowsPackagedStartup', 'apkSignatureV2V3', 'linuxDebInstallAndStartup', 'linuxAppImageStartup']) {
+function requirePackageChecks(report, linux = true) {
+  for (const name of ['windowsPackagedStartup', 'apkSignatureV2V3', ...(linux ? ['linuxDebInstallAndStartup', 'linuxAppImageStartup'] : [])]) {
     if (!String(report.checks[name] || '').startsWith('passed')) throw new Error('Missing packaged verification: ' + name);
   }
 }
@@ -168,15 +168,16 @@ if(flag('publish')){
   if(flag('build')){
     node(['tools/yayinla.mjs','--surum',version,'--atla','testler,site','--evet']);
     const distro = opt('wsl');
-    if (distro) buildLinuxWsl(root,release,version,distro);
+    if (flag('no-linux')) console.log('Linux packages skipped: Windows and Android only.');
+    else if (distro) buildLinuxWsl(root,release,version,distro);
     else run(process.env.PYTHON || 'python',['tools/build-linux-remote.py',version]);
     const reportPath=path.join(release,'checks.json'),report=JSON.parse(fs.readFileSync(reportPath,'utf8'));
-    requirePackageChecks(report);
+    requirePackageChecks(report,!flag('no-linux'));
     Object.assign(report.checks,{sourceTests:'passed',syntaxAndCompatibility:'passed',uiTests:'passed: startup, 3-language experience, classroom, all routes, chat session, progressive quiz, teacher application, teacher review and research'});
     fs.writeFileSync(reportPath,JSON.stringify(report,null,2)+'\n');
     fs.writeFileSync(path.join(release,'SHA256SUMS.txt'),report.files.map(f=>f.sha256+'  '+f.name).join('\n')+'\n');
   }else node(['tools/build-web.mjs',path.join(release,'web-preview'),'--version',version]);
   if(sourceHash()!==testedSource)throw new Error('Source changed while packaging. Rebuild before publishing.');
-  fs.writeFileSync(receipt,JSON.stringify({version,status:'passed',sourceSHA256:testedSource,checkedAt:new Date().toISOString(),note:flag('build')?'Tests and all four platform package checks passed; production unchanged.':'Tests and source gate only. Packaged Linux verification is separately required for production.'},null,2)+'\n');
+  fs.writeFileSync(receipt,JSON.stringify({version,status:'passed',sourceSHA256:testedSource,checkedAt:new Date().toISOString(),note:flag('build')?'Tests and '+(flag('no-linux')?'Windows and Android':'all four platform')+' package checks passed; production unchanged.':'Tests and source gate only. Packaged Linux verification is separately required for production.'},null,2)+'\n');
   console.log('Prepared release gate: '+receipt+'; production unchanged.');
 }

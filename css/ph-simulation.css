@@ -13,6 +13,11 @@
 .ph-sim-buttons { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
 .ph-sim-buttons .btn { min-height: 46px; white-space: normal; }
 .ph-sim-hint { border-inline-start: 3px solid var(--accent); padding: 10px 14px; margin-top: 16px; }
+.ph-guide-steps { margin: 10px 0 0; padding-inline-start: 20px; display: grid; gap: 12px; }
+.ph-guide-steps li > b, .ph-guide-steps li > span { display: block; }
+.ph-guide-choices { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.ph-guide-choices .btn { white-space: normal; min-height: 40px; }
+.ph-guide-choices [aria-pressed="true"] { border-color: var(--accent-text); background: var(--accent-soft); font-weight: 700; }
 .ph-sim-history { overflow-x: auto; }
 .ph-sim-history table { width: 100%; }
 .science-lab-experiments { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }

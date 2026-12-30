@@ -7,7 +7,7 @@ try{
   await page.evaluate(()=>{App.teacherAuth.hasSession=()=>true;App.teacherAuth.verify=async()=>true;App.teacherAuth.setToken('synthetic-approved-teacher-session');App.workspaceNavigation.setMode('educator');});
   for(const width of [390,1440]){
     await page.setViewportSize({width,height:900});
-    for(const route of ['ai-baglanti','bilimsel-denetim','tani-ogretmen']){
+    for(const route of ['ai-baglanti','bilimsel-denetim']){
       await navigate(page,route);
       if(!await page.locator('#view h1').count())throw new Error(route+': '+await page.locator('#view').innerText()+' errors: '+JSON.stringify(h.errors));
       assert(await page.locator('#view h1').innerText());
@@ -17,19 +17,8 @@ try{
   await navigate(page,'bilimsel-denetim');
   await page.locator('#auditInput').fill('m=-2 kg; 12 - 4 = 9 N');await page.locator('#auditCheck').click();assert((await page.locator('#auditResult').innerText()).includes('negative-quantity'));
   await page.locator('a[href="#/bilimsel-denetim/kaynak/mole-ratio"]').click();await page.locator('#view').getByText('n = m / M.',{exact:false}).waitFor();assert((await page.locator('#view').innerText()).includes('n = m / M'));
-  await navigate(page,'tani-ogretmen');await page.locator('#diagCreate button').click();await page.locator('#diagAnswer').waitFor();
-  const state=await page.evaluate(async()=>{const rows=await App.db.getAll('research');return rows.find(x=>x.kind==='diagnostic');});assert(state.demo);
-  await page.locator('#diagAnswer input').fill('99999');await page.locator('#diagAnswer button').click();await page.locator('#diagPrompt').getByText('Sağa etki',{exact:false}).waitFor();
-  assert(!await page.locator('#view').innerText().then(t=>t.includes(state.explanation)),'Full explanation must not appear before probing');
-  await page.locator('#diagAnswer input').fill(String(state.params.right));await page.locator('#diagAnswer button').click();await page.locator('#diagAnswer select').waitFor();
-  await page.locator('#diagAnswer select').selectOption('-');await page.locator('#diagAnswer button').click();await page.locator('#diagAnswer input').waitFor();
-  await page.locator('#diagAnswer input').fill('999');await page.locator('#diagAnswer button').click();await page.getByRole('heading',{name:'Bu adım üzerinde çalışalım'}).waitFor();
-  assert((await page.locator('#view').innerText()).includes('Sayısal işlem'));
-  await page.setViewportSize({width:390,height:844});await page.evaluate(()=>new Promise(r=>setTimeout(r,600)));await page.screenshot({path:path.join(h.qa,'diagnostic-mobile.png')});
-  await page.locator('#diagNext').click();await page.getByText('Çözümü göster',{exact:true}).click();assert((await page.locator('#view').innerText()).includes(state.explanation));
-  await page.evaluate(()=>App.diagnosticTeacher.start({q:'Bir hücre sorusu',explain:'Örnek çözüm'}));await page.locator('#diagReflect').waitFor();assert.equal(await page.locator('#diagSolution').isVisible(),false);await page.locator('#diagReflect').click();await page.locator('#diagSolution').waitFor({state:'visible'});
   // 1.99.3: öğretmen istasyonu ve ortak istasyon ekranları kaldırıldı; eski adresler var olan sayfalara gider.
-  assert.deepEqual(await page.evaluate(()=>['ortak-istasyon','ogretmen-istasyon'].map(r=>App.router.resolve(r))),['ai-baglanti','siniflarim']);
+  assert.deepEqual(await page.evaluate(()=>['ortak-istasyon','ogretmen-istasyon','tani-ogretmen'].map(r=>App.router.resolve(r))),['ai-baglanti','siniflarim','soru-asistani']);
   assert.equal(await page.evaluate(()=>typeof App.station),'undefined');
   const validity=await page.evaluate(()=>['http://192.168.1.10:8770/ollama','http://192.168.evil.com:8770','http://8.8.8.8:8770','https://station.example.test'].map(App.pairing.safeUrl));assert.deepEqual(validity,[true,false,false,true]);
   // Telefon–bilgisayar bağlantısı: kur, tanı, kes; kesince önceki ayarlar geri gelir.

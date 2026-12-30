@@ -12,6 +12,7 @@ try {
   assert.equal(await links.count(),5);
   const firstRoute=await page.evaluate(()=>App.router.current().path);
   await links.nth(3).hover();
+  assert.equal(await page.locator('#desktopNav .is-current').count(),1,'Hover leaves a single highlighted tab');
   assert.equal(await page.evaluate(()=>App.router.current().path),firstRoute,'Hover previews indicator without changing the page');
   for(const [i,route] of ['konular','bilim-lab','','bugun','program'].entries()) {
     await links.nth(i).click();
@@ -23,7 +24,7 @@ try {
   await page.keyboard.press('End');assert.ok(await links.nth(4).evaluate(el=>el===document.activeElement));
   await page.keyboard.press('Home');await page.keyboard.press('Enter');await page.waitForFunction(()=>App.router.current().name==='konular');
   await navigate(page,'dokumanlar');await page.mouse.move(0,0);await links.nth(0).blur();await page.waitForFunction(()=>document.querySelector('#desktopNav .desktop-nav__indicator').hidden);
-  await page.click('#desktopAppearance');await page.waitForSelector('[data-ui-choice="olive"]');await page.click('[data-ui-choice="olive"]');
+  await page.click('#quickBtn');await page.click('#quickAppearance');await page.waitForSelector('[data-ui-choice="olive"]');await page.click('[data-ui-choice="olive"]');
   await page.locator('.modal-backdrop [data-close]').last().click();
   await page.reload();await page.waitForSelector('#desktopNav');assert.equal(await page.evaluate(()=>App.appearance.options().palette),'olive');
   let layouts=0;

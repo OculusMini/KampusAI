@@ -1,6 +1,6 @@
 {
   "name": "ders-asistani-mobile",
-  "version": "1.99.6",
+  "version": "1.99.8",
   "private": true,
   "description": "KampüsAI Android uygulaması (Capacitor)",
   "scripts": {

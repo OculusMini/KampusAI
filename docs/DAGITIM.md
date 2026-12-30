@@ -18,6 +18,8 @@ Son sürümler GitHub Releases sayfasından indirilir; site ve itch.io yayını 
 1. `CHANGELOG.md` bölümünü yaz, sonra `Yayinla-KampusAI.cmd --build-only` ile dört paketi hazırla ve doğrula.
 2. `node tools/github-yayin.mjs x.y.z`: paketleri `releases/x.y.z/github/` klasörüne yayın adlarıyla koyar, sürüm notlarını ve `surum.json` dosyasını yazar. Doğrulama eksikse durur.
 3. GitHub'da `vx.y.z` etiketiyle sürümü oluştur, klasördeki paketleri yükle ve yayımla.
+
+   Yalnız Windows ve Android yayını: 1. adımda `--build-only --no-linux`, 2. adımda `--linux-surumu <son Linux sürümü>` ekle.
 4. `surum.json` dosyasını **en son** gönder: açık uygulamalar yeni sürüm kartını bundan sonra görür.
 
 ## Windows imzası

@@ -50,9 +50,11 @@ try {
   await page.waitForFunction(
     () => window.App && App.startup && !App.startup.active,
   );
-  // İlk açılış karşılaması (görünüm + gönüllü katkı adımı) kapandıktan sonra tanıtım turu başlar.
-  await page.click("[data-onboarding-apply]");
-  await page.click('.modal .form-actions [data-close]');
+  // İlk açılışta hiçbir pencere ya da tur kendiliğinden açılmaz; tur istenirse başlar.
+  await page.waitForSelector("[data-goal-card]");
+  await page.waitForTimeout(1500);
+  assert.equal(await page.locator(".tour, .modal").count(), 0);
+  await page.evaluate(() => App.tour.start());
   await page.waitForSelector(".tour");
   await page.click('[data-tour="next"]');
   await page.waitForSelector("#tourSection");

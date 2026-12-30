@@ -246,7 +246,7 @@
 
   /* ---------------- Ana sayfa ---------------- */
   async function renderHome(view) {
-    App.setTitle(T("Tekrar ve Kartlar · Destem", "Review & Flashcards · My deck"));
+    App.setTitle(T("Kart Destem", "My Flashcard Deck"));
     await autoAdd();
     const st = await stats();
     const groups = {};

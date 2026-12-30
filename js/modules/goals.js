@@ -6,7 +6,7 @@
        targets: { TYT: { total, per: { turkce: 30, ... } }, AYT: { ... } } }
 
    • Ana ekranda "YKS'ye N gün" göstergesi
-   • Deneme Takibi'nde hedef kartı: hedef / şu anki (son 3 deneme ortalaması),
+   • Denemeler'de hedef kartı: hedef / şu anki (son 3 deneme ortalaması),
      kalan fark ve haftada gereken artış; ders ders hedef çubukları
    ========================================================= */
 (function () {
@@ -68,7 +68,7 @@
       (g.estimated ? ' <small>' + esc(t("goal.estimated")) + "</small>" : "") + "</span></a>";
   }
 
-  /** Deneme Takibi'ndeki hedef kartı. computed: [{ exam, c }] (tarih sırasıyla) */
+  /** Denemeler'deki hedef kartı. computed: [{ exam, c }] (tarih sırasıyla) */
   function cardHtml(type, computed) {
     const g = get();
     const n = daysLeft(g);
@@ -185,7 +185,7 @@
     paint();
   }
 
-  /** Yapay zekaya verilen özet satırı */
+  /** Yapay zekâya verilen özet satırı */
   function summaryTR() {
     const g = get();
     const n = daysLeft(g);

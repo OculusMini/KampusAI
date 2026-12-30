@@ -27,7 +27,7 @@ try{
   await p.evaluate(lang=>App.i18n.setLang(lang),lang);await p.waitForTimeout(150);
   for(const width of [390,1440]){
    await p.setViewportSize({width,height:900});
-   for(const route of ['','rehber','duello','araclar','ortak-istasyon','tani-ogretmen']){
+   for(const route of ['','rehber','duello','araclar','ortak-istasyon']){
     await navigate(p,route);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,lang+' '+width+' '+route);layouts.push({lang,width,route});
    }
    await navigate(p,'rehber');

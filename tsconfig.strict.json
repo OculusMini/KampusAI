@@ -33,7 +33,6 @@
     "js/data/languages.js",
     "js/data/meslek-harita.js",
     "js/modules/auto-plan-model.js",
-    "js/modules/diagnostic-model.js",
     "js/modules/discovery-core.js",
     "js/modules/ekosistem.js",
     "js/modules/fx.js",

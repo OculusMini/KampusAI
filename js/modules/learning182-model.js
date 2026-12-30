@@ -15,8 +15,8 @@
   for(let i=0;i<ordered.length;i++){const row=ordered[i];if(!row.error||row.correct)continue;const next=ordered.slice(i+1).find(x=>x.key===row.key&&x.question!==row.question&&x.error&&x.answered);if(!next)continue;const stat=recurrence[row.error] ||= {n:0,repeated:0};stat.n++;if(!next.correct&&next.error===row.error)stat.repeated++;}
   return {recurrence,quizzes:rows.filter(valid).length,total:rate(attempts),independent:rate(independent),assisted:rate(assisted),delayed:rate(delayed),phases};
  }
- function plan({minutes=40,recommendation,mistakes=[],quizzes=[],now=Date.now(),lessonLabel,examTopics=[],studyMethod}){
-  minutes=[20,40,60].includes(+minutes)?+minutes:40;const tasks=[];
+ function plan({minutes=20,recommendation,mistakes=[],quizzes=[],now=Date.now(),lessonLabel,examTopics=[],studyMethod}){
+  minutes=[20,40,60].includes(+minutes)?+minutes:20;const tasks=[];
   const add=(id,title,href,reason)=>{if(!tasks.some(t=>t.href===href))tasks.push({id,title,href,reason});};
   const due=mistakes.filter(m=>!m.demo&&!m.mastered&&Number.isFinite(Date.parse(m.nextAt))&&Date.parse(m.nextAt)<=now);
   if(due.length)add('review','review','tekrar','due:'+due.length);

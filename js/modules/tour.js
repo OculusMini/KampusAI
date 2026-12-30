@@ -5,15 +5,13 @@
    özelliği gösterir: ilgili sayfaya geçer, öğeyi ışıkla vurgular, yanında
    kısa bir açıklama kartı çıkar. İleri/Geri/Geç, klavyede ← → ve Esc.
 
-   Yalnızca ilk kurulumda kendiliğinden açılır (App.firstRun: daha önce hiç
-   ayar yazılmamış ve veritabanı boş). Güncelleme yapan eski kullanıcılara
-   gösterilmez. Ayarlar'dan istenirse yeniden izlenebilir.
+   Kendiliğinden açılmaz; Kullanım Rehberi'nden başlatılır. Varsayılan tanıtım SHORT
+   listesindeki birkaç adımdır, bir bölüm seçilirse yalnız o bölümün adımları gezilir.
    ========================================================= */
 (function () {
   const { esc } = App.utils;
   const t = App.t;
   const C = () => App.data.curriculum;
-  const DATA_STORES = ["exams", "chats", "schedules", "notes", "progress", "mistakes", "quizzes", "sessions", "explains"];
 
   /** Konu anlatımı içeriği olan ilk kazanım (9. sınıf matematik) */
   function sampleOutcome() {
@@ -30,7 +28,6 @@
   }
 
   const phone = () => matchMedia("(max-width: 860px)").matches;
-  let menuGroup = null;
   /** Telefonda yazma kutusunun seçenek satırı kapalıdır: adım gelince açılır, geçince kapanır */
   function composerOptions() {
     if (phone()) document.querySelector("#composer .composer__options-toggle")?.click();
@@ -40,27 +37,16 @@
     if (phone()) document.querySelector('[data-settings-jump="setToolsSection"]')?.click();
   }
 
-  /** Yan menüyü ve örnek bir alt sekme listesini gösterir (telefonda menü çekmecesini de açar) */
-  function showMenu() {
-    App.navigationLayout?.openSub("oyunlar", true);
-    menuGroup = document.querySelector("#sidebar .nav-group.is-closed:has(#navSub-oyunlar)");
-    menuGroup?.classList.remove("is-closed");
-    if (phone()) document.getElementById("app").classList.add("is-menu-open");
-    document.getElementById("navSub-oyunlar")?.scrollIntoView({ block: "center" });
-  }
-  function hideMenu() {
-    menuGroup?.classList.add("is-closed");
-    menuGroup = null;
-    document.getElementById("app").classList.remove("is-menu-open");
-    App.navigationLayout?.sync(App.router.current());
-  }
+  /** Telefonda menü çekmecesini açar */
+  const showMenu = () => { if (phone()) document.getElementById("app").classList.add("is-menu-open"); };
+  const hideMenu = () => document.getElementById("app").classList.remove("is-menu-open");
 
   /* ---------------- Adımlar ---------------- */
   const STEPS = [
     { id: "welcome", center: true, route: "#/", name: true },
-    { id: "menu", route: "#/", target: "#navSub-oyunlar, #sidebar nav", enter: showMenu, leave: hideMenu,
-      title: ["Menü ve alt sekmeler", "Menu and sub tabs", "Menü und Unterpunkte"],
-      text: ["Araçlar yan menüde gruplanır. Yanında ok olan sekmeye basınca alt sekmeleri hemen altında açılır; örneğin Oyunlar ve Düello içinde Oyunlar ile Arkadaş Düellosu bulunur. Aradığını üstteki kutuya yazarak da bulabilirsin.", "Tools are grouped in the side menu. Press a tab with an arrow and its sub tabs open right below it; Games & Duel, for example, holds Games and Friend Duel. You can also type what you need in the search box above.", "Die Werkzeuge sind im Seitenmenü gruppiert. Tippst du auf einen Punkt mit Pfeil, öffnen sich direkt darunter seine Unterpunkte; „Spiele & Duell“ enthält zum Beispiel Spiele und Freundesduell. Über das Suchfeld findest du alles auch per Namen."] },
+    { id: "menu", route: "#/", target: "#sidebar nav", enter: showMenu, leave: hideMenu,
+      title: ["Menü", "Menu", "Menü"],
+      text: ["Yan menüde altı başlık var. Birine basınca o işe yarayan sayfalar altında açılır. Bir bölümün diğer sayfaları, açtığın sayfanın üstündeki sekmelerdedir. Aradığını üstteki kutuya yazarak da bulabilirsin.", "The side menu has six headings. Press one and its pages open below it. A section's other pages are tabs at the top of the page you open. You can also type what you need in the search box above.", "Das Seitenmenü hat sechs Überschriften. Tippst du auf eine, öffnen sich darunter ihre Seiten. Weitere Seiten eines Bereichs findest du als Tabs oben auf der Seite. Über das Suchfeld findest du alles auch per Namen."] },
     { id: "assistant", route: "#/", target: "#composer",
       title: ["Yapay zekâ asistanın", "Your AI assistant", "Dein KI-Assistent"],
       text: ["Takıldığın soruyu, anlamadığın konuyu ya da \"bugün ne çalışayım?\" sorusunu buraya yaz. Cevaplar adım adım ve formüllerle gelir.", "Type a question you are stuck on, a topic you do not understand, or \"what should I study today?\". Answers come step by step, with formulas.", "Schreib hier eine Aufgabe, bei der du hängst, ein Thema, das du nicht verstehst, oder „Was soll ich heute lernen?“. Die Antworten kommen Schritt für Schritt und mit Formeln."] },
@@ -136,9 +122,6 @@
     { id: "solutionCheck", route: "#/kontrol", target: ".page",
       title: ["Kendi çözümünü kontrol et", "Check your own solution", "Eigene Lösung prüfen"],
       text: ["Çözümünü yaz, çiz veya fotoğrafını ekle. Yapay zekâ çözümü vermek yerine hangi adımda hata yaptığını gösterir; geri bildirimi kaynakla karşılaştır.", "Type, draw or photograph your solution. Instead of solving it, the AI shows the step where you went wrong; compare its feedback with a source.", "Schreib, zeichne oder fotografiere deine Lösung. Die KI zeigt dir den fehlerhaften Schritt, statt die Aufgabe zu lösen; vergleiche die Rückmeldung mit einer Quelle."] },
-    { id: "diagnosticTeacher", route: "#/tani-ogretmen", target: ".classroom-page",
-      title: ["Hatanın hangi adımda olduğunu bul", "Find the step behind an error", "Den fehlerhaften Schritt finden"],
-      text: ["Net kuvvet, mol veya birim sorusunda takıldığında kısa ara sorularla ilerle. Tam çözümden önce kavram, işlem ve birim adımları ayrılır. Sonuç bir tahmindir, kesin tanı değildir.", "Stuck on a force, mole or unit question? Short follow-up questions separate the concept, the arithmetic and the units before the full solution. The result is a hypothesis, not a diagnosis.", "Hängst du bei Kraft, Mol oder Einheiten, trennen kurze Zwischenfragen Begriff, Rechnung und Einheit, bevor die ganze Lösung kommt. Das Ergebnis ist eine Vermutung, keine Diagnose."] },
     { id: "labs", route: "#/bilim-lab", target: ".page",
       title: ["Deney yaparak keşfet", "Explore through experiments", "Mit Experimenten entdecken"],
       text: ["Sanal deneylerden birini aç: tahminini yaz, değişkeni değiştir, sonucu gözle ve notlarını indir. İstersen Serbest kullanımı seç.", "Open a virtual experiment: predict, change a variable, observe and download your notes, or choose Free exploration.", "Öffne ein virtuelles Experiment: vorhersagen, eine Größe ändern, beobachten und Notizen herunterladen, oder frei ausprobieren."] },
@@ -153,7 +136,7 @@
       text: ["Hücre, atom veya güneş sistemi gibi modelleri döndür, etiketleri incele. El takibi cihaz desteğine bağlıdır.", "Rotate models such as cells, atoms and the solar system. Hand tracking depends on device support.", "Drehe Modelle wie Zelle, Atom oder Sonnensystem und sieh dir die Beschriftungen an. Die Handsteuerung hängt vom Gerät ab."] },
     { id: "globe", route: "#/kure", target: ".page",
       title: ["Dünyayı katmanlarla incele", "Explore the globe in layers", "Die Erde in Ebenen"],
-      text: ["Küreyi döndür; iklim, levha ve saat dilimi gibi katmanları aç. Küre, atlas ve zaman çizelgesi yan menüde Dünya ve Tarih altındadır.", "Rotate the globe and open layers such as climate, plates and time zones. The globe, atlas and timeline sit under World & History in the side menu.", "Drehe den Globus und öffne Ebenen wie Klima, Platten und Zeitzonen. Globus, Atlas und Zeitleiste findest du im Seitenmenü unter „Welt & Geschichte“."] },
+      text: ["Küreyi döndür; iklim, levha ve saat dilimi gibi katmanları aç. Küre, atlas ve zaman çizelgesi menüde Haritalar ve 3B başlığındaki Dünya ve Tarih sayfasındadır.", "Rotate the globe and open layers such as climate, plates and time zones. The globe, atlas and timeline are on the World & History page, under Maps & 3D in the menu.", "Drehe den Globus und öffne Ebenen wie Klima, Platten und Zeitzonen. Globus, Atlas und Zeitleiste findest du im Menü unter „Karten & 3D“ auf der Seite „Welt & Geschichte“."] },
     { id: "atlas", route: "#/atlas", target: ".page",
       title: ["Haritayla öğren", "Learn with maps", "Mit Karten lernen"],
       text: ["Türkiye ve dünya haritasında keşif yap. Sonra kısa sınamayla konumları ve bilgileri hatırlayıp hatırlamadığını kontrol et.", "Explore the maps of Türkiye and the world, then test your recall of places and facts.", "Erkunde die Karten der Türkei und der Welt und prüfe dann mit einem kurzen Quiz, was du behalten hast."] },
@@ -193,12 +176,6 @@
     { id: "goals", route: "#/denemeler", target: ".goal-card",
       title: ["Hedef netler", "Target nets", "Netto-Ziele"],
       text: ["Hedef netini yaz; son denemelerinle karşılaştırılır ve haftada kaç net artırman gerektiği hesaplanır.", "Set a target net; it is compared with your recent exams and you see how many nets a week you need to gain.", "Leg ein Netto-Ziel fest; es wird mit deinen letzten Prüfungen verglichen, und du siehst, wie viele Netto-Punkte pro Woche fehlen."] },
-    { id: "coach", route: "#/deneme-kocu", target: ".dk-start, .page",
-      title: ["Deneme Turlama Koçu", "Round coach", "Rundencoach"],
-      text: ["Denemeyi kâğıtta çöz, cevaplarını burada işaretle. Bitince zamanı nerede kaybettiğini, kişisel turlama sınırlarını ve ikinci turun sana ne kazandırdığını görürsün.", "Solve the exam on paper and mark your answers here. At the end you see where time was lost, your personal limits per question and what the second round gained you.", "Löse die Prüfung auf Papier und markiere hier deine Antworten. Am Ende siehst du, wo Zeit verloren ging, deine persönlichen Zeitgrenzen und was die zweite Runde gebracht hat."] },
-    { id: "miniExam", route: "#/simulasyon", target: ".sim-setup, .page",
-      title: ["Süreli mini deneme", "Timed mini exam", "Kurze Prüfung mit Zeitlimit"],
-      text: ["Zayıf ve unutmaya başladığın konulardan yapay zekâ kısa bir deneme hazırlar. ÖSYM soruları kullanılmaz.", "The AI prepares a short exam from topics that are weak or fading. ÖSYM questions are not used.", "Die KI erstellt eine kurze Prüfung aus schwachen und verblassenden Themen. ÖSYM-Aufgaben werden nicht verwendet."] },
     { id: "target", route: "#/puan", target: ".page",
       title: ["Puanım ve Bölümler", "Score & Programmes", "Punkte & Studiengänge"],
       text: ["Netlerinden tahmini puanını gör, listeden bölümünü seç ve hangi derste kaç net gerektiğine bak. Taban puanların kaynağı ve yılı ekranda yazar.", "See an estimated score from your nets, choose a programme from the list and check how many nets each subject still needs. The source and year of the minimum scores are shown.", "Sieh deine geschätzte Punktzahl, wähle einen Studiengang aus der Liste und prüfe, wie viele Netto-Punkte je Fach fehlen. Quelle und Jahr der Mindestpunkte stehen dabei."] },
@@ -234,7 +211,7 @@
       text: ["Öğretmen modu başvuru ve onayla açılır. Sınıf, ödev, QR ile ödev aktarımı ve cevap denetleme araçları yalnız onaylı öğretmen hesabında görünür.", "Teacher mode opens after an application and approval. Classes, assignments, QR transfer and answer auditing appear only in an approved teacher account.", "Der Lehrermodus wird nach Antrag und Freigabe geöffnet. Klassen, Aufgaben, QR-Übertragung und Antwortprüfung erscheinen nur in einem freigegebenen Lehrkonto."] },
     { id: "discover", route: "#/araclar", target: "#hubQ",
       title: ["Aradığın özelliği hemen bul", "Find any feature", "Jede Funktion schnell finden"],
-      text: ["Bir kategori seç veya ada ve amaca göre ara. Yıldıza basınca araç yan menüde Favorilerim altına eklenir. Her ekranın üstündeki \"Bu ekranı nasıl kullanırım?\" kısa bir açıklama açar.", "Choose a category or search by name or purpose. The star adds a tool to your favourites in the side menu. \"How do I use this screen?\" at the top of each page opens a short explanation.", "Wähle eine Kategorie oder suche nach Name und Zweck. Der Stern legt ein Werkzeug zu den Favoriten im Seitenmenü. Oben auf jeder Seite findest du eine kurze Anleitung."] },
+      text: ["Bir kategori seç veya ada ve amaca göre ara. Yıldıza basınca araç Favorilerim sayfasına eklenir. Her ekranın üstündeki \"Bu ekranı nasıl kullanırım?\" kısa bir açıklama açar.", "Choose a category or search by name or purpose. The star adds a tool to your favourites. \"How do I use this screen?\" at the top of each page opens a short explanation.", "Wähle eine Kategorie oder suche nach Name und Zweck. Der Stern legt ein Werkzeug zu den Favoriten. Oben auf jeder Seite findest du eine kurze Anleitung."] },
     { id: "sync", route: "#/", target: "#setSync, #setAi", enter: openSettings, leave: closeModals,
       title: ["Cihazlar arası eşitleme", "Sync across devices", "Zwischen Geräten synchronisieren"],
       text: ["Ayarlar'dan eşitlemeyi aç; telefonun, tabletin ve bilgisayarın aynı verilerle çalışsın. Eşitleme isteğe bağlıdır, hatırlatıcılar ve bu tanıtım da buradadır.", "Turn on sync in Settings so your phone, tablet and computer share the same data. Sync is optional; reminders and this tour are here too.", "Schalte in den Einstellungen die Synchronisierung ein, damit Handy, Tablet und Computer dieselben Daten nutzen. Sie ist freiwillig; Erinnerungen und diese Tour findest du ebenfalls hier."] },
@@ -252,12 +229,22 @@
     ["topics", ["Konuyu öğren", "Learn a topic", "Ein Thema lernen"], ["Konu anlatımı, test, Bana Öğret, çıkmış sorular ve yazılılar.", "Lessons, quizzes, Teach Me, past papers and written exams.", "Themen, Tests, „Erklär es mir“, frühere und schriftliche Prüfungen."]],
     ["cards", ["Tekrar et, hatanı bul", "Review and find mistakes", "Wiederholen und Fehler finden"], ["Kartlar, tekrar sırası, yanlış defteri ve çözüm kontrolü.", "Cards, review queue, mistake book and solution checks.", "Karten, Wiederholungen, Fehlerheft und Lösungsprüfung."]],
     ["labs", ["Keşfet ve deney yap", "Explore and experiment", "Entdecken und experimentieren"], ["Laboratuvar, modeller, haritalar, ses, video, oyun ve düello.", "Labs, models, maps, audio, video, games and duels.", "Labor, Modelle, Karten, Audio, Video, Spiele und Duell."]],
-    ["exams", ["Gelişimini izle", "Track progress", "Fortschritt verfolgen"], ["Denemeler, Turlama Koçu, hedef bölüm, odak ve çalışma yöntemi.", "Exams, round coach, target programme, focus and study method.", "Prüfungen, Rundencoach, Zielstudiengang, Fokus und Lernmethode."]],
+    ["exams", ["Gelişimini izle", "Track progress", "Fortschritt verfolgen"], ["Denemeler, hedef bölüm, odak ve çalışma yöntemi.", "Exams, target programme, focus and study method.", "Prüfungen, Zielstudiengang, Fokus und Lernmethode."]],
     ["classes", ["Sınıf ve öğretmen", "Class and teacher", "Klasse und Lehrkraft"], ["Sınıfa katılma, ödevler ve öğretmen modu.", "Joining a class, assignments and teacher mode.", "Klasse beitreten, Aufgaben und Lehrermodus."]],
     ["discover", ["Kısayollar ve güvenli kullanım", "Shortcuts and safe use", "Schnellzugriff und sichere Nutzung"], ["Arama, eşitleme, erişilebilirlik ve yedekleme.", "Search, sync, accessibility and backups.", "Suche, Synchronisierung, Barrierefreiheit und Sicherung."]]
   ].map(([id, title, desc]) => ({ step: STEPS.findIndex((s) => s.id === id), title, desc }));
   const T = (pair) => (App.i18n && App.i18n.pick ? App.i18n.pick(pair[0],pair[1],pair[2]) : (pair[App.i18n.lang === "en" ? 1 : 0]));
 
+  const SHORT = ["welcome", "assistant", "today", "lesson", "reviewQueue", "exams", "discover", "done"].map((id) => STEPS.findIndex((s) => s.id === id));
+  /** Bir bölümün adımları ve kapanış adımı */
+  function sectionOrder(step) {
+    const at = SECTIONS.findIndex((s, i) => step >= s.step && (!SECTIONS[i + 1] || step < SECTIONS[i + 1].step));
+    const end = SECTIONS[at + 1] ? SECTIONS[at + 1].step : STEPS.length - 1, list = [];
+    for (let i = SECTIONS[at].step; i < end; i++) list.push(i);
+    return list.concat(STEPS.length - 1);
+  }
+  let order = SHORT;
+  const stepBy = (d) => { const at = order.indexOf(idx) + d; return at < 0 ? -1 : at >= order.length ? STEPS.length : order[at]; };
   let el = null, idx = 0, raf = 0, active = false, token = 0, curTarget = null, lastRect = "";
 
   const visible = (n) => !!(n && n.getClientRects().length && getComputedStyle(n).visibility !== "hidden");
@@ -321,14 +308,14 @@
       '<div class="tour__card" role="document">' +
         '<div class="tour__top"><span class="tour__count"></span><button class="tour__skip" type="button" data-tour="skip"></button></div>' +
         '<div class="tour__progress"><span></span></div>' +
-        '<div class="tour__jump"><label for="tourSection">' + T(["İstediğin bölüme geç", "Jump to a section", "Zu einem Abschnitt springen"]) + '</label><select class="select" id="tourSection">' + SECTIONS.map((s) => '<option value="' + s.step + '">' + esc(T(s.title)) + '</option>').join("") + '</select></div>' +
+        '<div class="tour__jump"><label for="tourSection">' + T(["İstediğin bölüme geç", "Jump to a section", "Zu einem Abschnitt springen"]) + '</label><select class="select" id="tourSection"><option value="">' + esc(T(["Kısa tanıtım", "Quick tour", "Kurze Tour"])) + '</option>' + SECTIONS.map((s) => '<option value="' + s.step + '">' + esc(T(s.title)) + '</option>').join("") + '</select></div>' +
         '<div class="tour__body"></div>' +
         '<div class="tour__nav"><button class="btn btn--ghost btn--sm" type="button" data-tour="back"></button>' +
           '<button class="btn btn--primary btn--sm" type="button" data-tour="next"></button></div>' +
       "</div>";
     document.body.appendChild(el);
     el.setAttribute("aria-label", T(["KampüsAI tanıtım turu", "KampüsAI guided tour"]));
-    el.querySelector('#tourSection').addEventListener('change', (e) => go(Number(e.target.value)));
+    el.querySelector('#tourSection').addEventListener('change', (e) => { const v = e.target.value; order = v ? sectionOrder(Number(v)) : SHORT; go(order[0]); });
     el.addEventListener("click", onClick);
     document.addEventListener("keydown", onKey, true);
   }
@@ -344,17 +331,17 @@
     }
     const typing = e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && e.target.closest(".tour");
     if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); finish(true); }
-    else if (e.key === "ArrowRight" && !typing) { e.preventDefault(); go(idx + 1); }
-    else if (e.key === "ArrowLeft" && !typing) { e.preventDefault(); go(idx - 1); }
-    else if (e.key === "Enter" && typing && e.target.tagName !== "SELECT") { e.preventDefault(); go(idx + 1); }
+    else if (e.key === "ArrowRight" && !typing) { e.preventDefault(); go(stepBy(1)); }
+    else if (e.key === "ArrowLeft" && !typing) { e.preventDefault(); go(stepBy(-1)); }
+    else if (e.key === "Enter" && typing && e.target.tagName !== "SELECT") { e.preventDefault(); go(stepBy(1)); }
   }
 
   async function onClick(e) {
     const b = e.target.closest("[data-tour]");
     if (!b) return;
     const a = b.dataset.tour;
-    if (a === "next") go(idx + 1);
-    else if (a === "back") go(idx - 1);
+    if (a === "next") go(stepBy(1));
+    else if (a === "back") go(stepBy(-1));
     else if (a === "skip") finish(true);
     else if (a === "remind") {
       b.disabled = true;
@@ -420,18 +407,18 @@
 
   function paintCard(s, loading) {
     const card = el.querySelector(".tour__card");
-    const n = STEPS.length;
-    el.querySelector(".tour__count").textContent = t("tour.count", { n: idx + 1, total: n });
-    const section = SECTIONS.slice().reverse().find((g) => idx >= g.step);
-    el.querySelector('#tourSection').value = String(section ? section.step : 0);
-    el.querySelector(".tour__progress span").style.width = ((idx + 1) / n * 100).toFixed(1) + "%";
+    const n = order.length, at = Math.max(0, order.indexOf(idx));
+    el.querySelector(".tour__count").textContent = t("tour.count", { n: at + 1, total: n });
+    const section = SECTIONS.slice().reverse().find((g) => order[0] >= g.step);
+    el.querySelector('#tourSection').value = order === SHORT ? "" : String(section ? section.step : 0);
+    el.querySelector(".tour__progress span").style.width = ((at + 1) / n * 100).toFixed(1) + "%";
     const skip = el.querySelector('[data-tour="skip"]');
     skip.textContent = t("tour.skip");
-    skip.hidden = idx === n - 1;
+    skip.hidden = at === n - 1;
     const back = el.querySelector('[data-tour="back"]');
     back.textContent = t("tour.back");
-    back.hidden = idx === 0;
-    el.querySelector('[data-tour="next"]').textContent = idx === 0 ? t("tour.start") : idx === n - 1 ? t("tour.finish") : t("tour.next");
+    back.hidden = at === 0;
+    el.querySelector('[data-tour="next"]').textContent = at === 0 && s.center ? t("tour.start") : at === n - 1 ? t("tour.finish") : t("tour.next");
     if (loading && !s.center) { card.classList.add("is-moving"); return; }
     card.classList.remove("is-moving");
     const body = el.querySelector(".tour__body");
@@ -470,7 +457,7 @@
     const available = Math.max(160, maxB - minT);
     el.style.setProperty("--tour-max-height", available + "px");
     // Sayfa verisi gelince içerik yeniden çizilebilir: hedefin yenisi bulunur
-    if (curTarget && !curTarget.isConnected) { const fresh = find(s.target); if (fresh) { curTarget = fresh; reveal(fresh); } }
+    if (s.target && curTarget && !curTarget.isConnected) { const fresh = find(s.target); if (fresh) { curTarget = fresh; reveal(fresh); } }
     const target = curTarget && curTarget.isConnected && visible(curTarget) ? curTarget : null;
     if (!target || s.center) {
       if (!spot.hidden || force) { spot.hidden = true; el.classList.add("is-center"); card.style.cssText = ""; }
@@ -535,7 +522,9 @@
     document.documentElement.classList.add("touring");
     idx = 0;
     raf = requestAnimationFrame(loop);
-    go(Math.max(0, Math.min(STEPS.length - 1, Number(fromStep) || 0)));
+    const step = Math.max(0, Math.min(STEPS.length - 1, Number(fromStep) || 0));
+    order = fromStep == null ? SHORT : sectionOrder(step);
+    go(fromStep == null ? 0 : step);
   }
 
   function finish(skipped) {
@@ -556,27 +545,7 @@
     if (location.hash !== "#/") location.hash = "#/";
     else App.router.refresh();
     if (skipped) App.ui.toast(t("tour.skipped"));
-    // Tanıtım bitti: yapay zeka önceliğini sor (Windows/Android, bir kez)
-    setTimeout(() => { if (App.modules.aiSettings) App.modules.aiSettings.askPriority(); }, 900);
   }
 
-  /** İlk kurulum mu? Eski kullanıcıları (güncelleme yapanları) işaretleyip atlar */
-  async function shouldShow() {
-    const done = App.prefs.get("tourDone", null);
-    if (done === true || done === "existing" || done === "demo") return false;
-    if (done === false) return true;                       // tur yarıda kaldı (uygulama kapandı): kaldığı yerden
-    if (!App.firstRun) { App.prefs.set("tourDone", "existing"); return false; }
-    for (const s of DATA_STORES) {
-      try { if ((await App.db.getAll(s)).length) { App.prefs.set("tourDone", "existing"); return false; } } catch (e) { /* yok say */ }
-    }
-    return true;
-  }
-
-  async function maybeStart() {
-    if (!(await shouldShow())) return;
-    // #/demo kısayoluyla açıldıysa (sunum/jüri) tur kendiliğinden başlamaz; Ayarlar'dan açılabilir
-    setTimeout(() => { if (App.prefs.get("tourDone", null) === "demo") return; start(App.prefs.get("tourStep", 0)); }, 500);
-  }
-
-  App.tour = { start, finish, maybeStart, shouldShow, steps: STEPS, sections: SECTIONS, isActive: () => active, current: () => idx };
+  App.tour = { start, finish, steps: STEPS, sections: SECTIONS, isActive: () => active, current: () => idx };
 })();

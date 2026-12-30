@@ -6,7 +6,7 @@
        schedules  : öğrencinin kendi ders programı
        progress   : tamamlanan kazanımlar
        notes      : kazanım başına kişisel notlar
-       chats      : yapay zeka sohbet geçmişi
+       chats      : yapay zekâ sohbet geçmişi
        vectors    : hafıza vektörleri (yedeğe girmez, yeniden üretilebilir)
        mistakes   : yanlış defteri
        quizzes    : konu sonu test sonuçları
@@ -224,7 +224,7 @@
 
     /** Yedekleme: tüm veriyi tek JSON nesnesine çevirir */
     async exportAll() {
-      // API anahtarları, bağlantı kodu ve cihaza özel yapay zeka durumları yedeğe girmez
+      // API anahtarları, bağlantı kodu ve cihaza özel yapay zekâ durumları yedeğe girmez
       const prefs = {};
       Object.entries(App.prefs.all()).forEach(([k, v]) => { if (!PRIVATE_PREF.test(k)) prefs[k] = v; });
       const data = { app: "ders-asistani", schema: DB_VERSION, exportedAt: new Date().toISOString(), prefs, stores: {} };

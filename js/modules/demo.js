@@ -9,7 +9,7 @@
      • 10 günlük odak oturumu (örnek çalışma serisi), "Bana Öğret" anlatımları, "çalıştım" işaretleri
      • hedef bölüm, ders neti hedefleri ve hedef yol haritası
      • iki örnek sohbet: kaynak gösterilmiş cevap; denetim etiketi ve çapraz kontrol taşıyan çözüm
-     • Turlama Koçu kaydı (6. TYT denemesiyle aynı sonuç), okul programı ve derse hazırlık tekrarı
+     • Okul programı ve derse hazırlık tekrarı
      • yazılı sınav puanı, arkadaş düellosu, ilgi envanteri
      • hap kartı tekrarları, çözüm kontrolü geçmişi, cevap geri bildirimleri, bir "Videodan Çalış" kaydı, konu notları
    Öğrenme kanıtları, üstbiliş karnesi, hata haritası ve Çalışma yöntemim ölçüm sayfalarıdır: örnek kayıt saymaz.
@@ -312,29 +312,7 @@
     ]};
   }
 
-  /* ---------- 1.98–1.99: turlama koçu, derse hazırlık, hedefler, yazılı, düello, ilgi envanteri ---------- */
-  /** 6. TYT denemesinin turlama kaydı: doğru ve yanlış sayıları deneme sonucuyla aynıdır */
-  function coach(exam) {
-    const S = App.data.exams.types.TYT.subjects, target = { turkce: 60, sosyal: 45, matematik: 90, fen: 75 }, L5 = ["A", "B", "C", "D", "E"];
-    const q = {}, keys = {}; let total = 0;
-    S.forEach((s) => {
-      const { d, y } = exam.results[s.id], n = s.questions, kinds = [];
-      for (let i = 0; i < n; i++) kinds.push(i < d ? "d" : i < d + y ? "y" : "b");
-      for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [kinds[i], kinds[j]] = [kinds[j], kinds[i]]; }
-      const key = kinds.map(() => L5[Math.floor(rnd() * 5)]); let traps = s.id === "matematik" || s.id === "fen" ? 2 : 1, skips = 2;
-      q[s.id] = kinds.map((k, i) => {
-        const trap = k !== "d" && traps > 0; if (trap) traps--;
-        const skip = k === "d" && i > 4 && skips > 0; if (skip) skips--;
-        const t = Math.round(target[s.id] * (trap ? 2.7 + rnd() * 0.4 : k === "b" ? 0.4 : 0.6 + rnd() * 0.4)); total += t;
-        return { t, a: k === "d" ? key[i] : k === "y" ? L5[(L5.indexOf(key[i]) + 1 + Math.floor(rnd() * 4)) % 5] : null, visits: skip ? 2 : 1, firstSkip: skip };
-      });
-      keys[s.id] = key.join("");
-    });
-    const start = Date.parse(exam.createdAt), id = P + "coach", last = S[S.length - 1];
-    return { id: "coach:s:" + id, kind: "coach", demo: true, session: { id, v: 1, type: "TYT", subjects: S.map((s) => s.id), q, name: exam.name, date: exam.date, startedAt: exam.createdAt,
-      durationSec: 165 * 60, elapsed: Math.min(total, 165 * 60), cur: { sid: last.id, i: last.questions - 1 }, finishedAt: new Date(start + total * 1000).toISOString(), keys, counts: {}, examId: exam.id } };
-  }
-
+  /* ---------- 1.98–1.99: derse hazırlık, hedefler, yazılı, düello, ilgi envanteri ---------- */
   /** Okul ders programı (12. sınıf) ve bugün tekrara düşen işlenmiş konu */
   const school = () => ({ id: "school", grade: "12", days: [["matematik", "matematik", "fizik", "edebiyat"], ["kimya", "kimya", "biyoloji", "matematik"], ["fizik", "fizik", "edebiyat", "inkilap"],
     ["matematik", "biyoloji", "biyoloji", "kimya"], ["edebiyat", "fizik", "matematik", "ingilizce"], [], []],
@@ -397,15 +375,6 @@
     App.prefs.set("kariyer", { ans: App.data.kariyerMadde.map(([type], i) => i % 5 === 4 ? 1 : like[type]), done: true, at: iso(6), demo: true });
   }
 
-  function diagnostic() {
-    const model = App.diagnosticModel;
-    let state = model.create("force", {right: 12, left: 4}, {id: P + "diagnostic", demo: true});
-    state = model.respond(state, "16");
-    state = model.respond(state, "12");
-    state = model.respond(state, "+");
-    return {...state, kind: "diagnostic", measurementConsent: false, at: iso(1, 15)};
-  }
-
   async function load() {
     await App.content?.ensureAll();
     seed = 7;
@@ -417,8 +386,7 @@
     batches.checks = checks();
     batches.meta.push(...feedbacks(chat), video());
     const current=currentData(sd);batches.quizzes.push(current.quiz);batches.notes=current.notes;batches.meta.push(...current.meta);
-    batches.research = [diagnostic()];
-    batches.meta.push(coach(batches.exams.find((e) => e.id === P + "tyt5")), ...classReview(), goals(), roadmap(), written(), duel());
+    batches.meta.push(...classReview(), goals(), roadmap(), written(), duel());
     const own = await App.db.get("schedules", "user").catch(() => null);
     if (!own || !(own.blocks || []).length || own.demo) batches.schedules = [schedule()];
     batches.schedules = (batches.schedules || []).concat(school());
@@ -446,7 +414,7 @@
     await interests().catch((e) => console.warn("demo", e));
     await App.goals?.load();
     App.prefs.set("demoMode", true);
-    App.ui.toast(T("Örnek öğrenci hazır. Bugün ekranını, denemeleri, Turlama Koçu'nu ve örnek sohbetleri inceleyebilirsin.", "The sample student is ready. Explore Today, the exams, the round coach and the sample chats.", "Das Beispielprofil ist bereit. Sieh dir Heute, die Prüfungen, den Rundencoach und die Beispielchats an."));
+    App.ui.toast(T("Örnek öğrenci hazır. Bugün ekranını, denemeleri ve örnek sohbetleri inceleyebilirsin.", "The sample student is ready. Explore Today, the exams and the sample chats.", "Das Beispielprofil ist bereit. Sieh dir Heute, die Prüfungen und die Beispielchats an."));
     // Demo statistics must not award permanent real-user badges.
   }
 

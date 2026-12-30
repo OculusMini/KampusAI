@@ -15,7 +15,7 @@
   }
   function save(entry) {
     try { localStorage.setItem(key(entry.role, entry.id), JSON.stringify(entry)); }
-    catch { throw new Error(App.i18n.pick("Cihazda sınıf erişimi kaydedilemedi. Depolama alanını kontrol edin.", "Could not save class access on this device.", "Der Klassenzugang konnte nicht gespeichert werden.")); }
+    catch { throw new Error(App.i18n.pick("Cihazda sınıf erişimi kaydedilemedi. Depolama alanını kontrol et.", "Could not save class access on this device.", "Der Klassenzugang konnte nicht gespeichert werden.")); }
     return entry;
   }
   function list(role) {
@@ -77,6 +77,13 @@
     } catch { /* not a class invitation */ }
     return false;
   }
+  /** Öğrencinin yapıştırdığı metinden davet bağlantısını bulur; adres ne olursa olsun yalnız kendi sınıf sunucumuza sorulur. */
+  function openInvite(value) {
+    const found = /sinifa-katil\/([a-f0-9]{32}\/[a-f0-9]{64}(?:\/[a-f0-9-]{36})?)(?![a-f0-9/-])/i.exec(String(value || ""));
+    if (!found) return false;
+    App.router.go("sinifa-katil/" + found[1].toLowerCase());
+    return true;
+  }
   const announced = new Set();
   let checking = false;
   async function checkReports() {
@@ -117,5 +124,5 @@
     document.addEventListener("visibilitychange", checkReports);
     window.addEventListener("online", checkReports);
   }
-  App.classConnections = { get, save, list, prepare, remember, request, link, roomPattern, tokenPattern, start };
+  App.classConnections = { get, save, list, prepare, remember, request, link, roomPattern, tokenPattern, openInvite, start };
 })();

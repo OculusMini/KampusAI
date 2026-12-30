@@ -1,7 +1,7 @@
 /* =========================================================
    nav.js — menü grupları, hızlı ayarlar, arama (Ctrl+K) ve kategorili özellik kataloğu
 
-   • Sol menü gruplara ayrılır (AI · Dersler · Pratik · Deney · Haritalar · Gelişim · Sınıf · Yardım); gruplar açılıp
+   • Sol menü altı başlıktır (Yapay zekâ · Ders çalış · Pratik yap · Haritalar ve 3B · Planla ve izle · Yardım); başlıklar açılıp
      kapanır, açık olduğu sayfanın grubu her zaman açılır. Kapalı grupta
      bekleyen bir rozet varsa başlığında nokta görünür.
    • Üst çubuk sadeleşti: tema, dil, yedek ve ayarlar tek bir açılır panelde.
@@ -16,7 +16,7 @@
   const isMobile = () => window.matchMedia("(max-width: 860px)").matches;
 
   /* ---------------- Menü grupları ---------------- */
-  const DEFAULT_OPEN = { pins: true, ai: false, science: false, classroom: false, explore: false, study: true, practice: false, track: false, tools: false, chats: true };
+  const DEFAULT_OPEN = { pins: true, ai: false, science: false, classroom: false, explore: false, study: false, practice: false, track: false, tools: false, chats: true };
   const openState = () => isMobile()
     ? Object.assign({ chats: true }, App.prefs.get("navOpenMobile", {}))
     : Object.assign({}, DEFAULT_OPEN, App.prefs.get("navOpen", {}));
@@ -32,13 +32,13 @@
       App.prefs.set(key, state);
     }
   }
-  const holds = (g, r) => !!g.querySelector('.nav__item[data-route="' + r + '"]');
+  const holds = (g, r) => [...g.querySelectorAll(".nav__item[data-route]")].some((a) => a.dataset.route === r || (a.dataset.routeAlso || "").split(",").includes(r));
   const showOnly = (open) => document.querySelectorAll(".nav-group").forEach((g) => setGroup(g, g === open, false));
   function syncGroups() {
     const st = openState(), r = App.workspaceNavigation?.menuRoute(route()) || route();
     const groups = [...document.querySelectorAll(".nav-group")];
     // Aynı anda tek grup açık: önce açık sayfanın grubu, yoksa en son açılan grup.
-    showOnly(groups.find((g) => holds(g, r)) || groups.find((g) => st[g.dataset.group]));
+    showOnly(groups.find((g) => holds(g, r)));
     document.querySelectorAll("[data-side-toggle]").forEach((b) => {
       const sec = b.closest(".side-section");
       sec.dataset.side = b.dataset.sideToggle;
@@ -47,7 +47,11 @@
   }
   function bindGroups() {
     document.querySelectorAll(".nav-group__head").forEach((h) => h.addEventListener("click", () => {
-      const g = h.closest(".nav-group"), open = g.classList.contains("is-closed");
+      const g = h.closest(".nav-group");
+      // Daraltılmış menüde yalnız başlık simgeleri görünür; basınca menü genişler ve o başlık açılır.
+      const rail = !isMobile() && $("#app").classList.contains("is-collapsed");
+      if (rail) $("#sidebarToggle").click();
+      const open = rail || g.classList.contains("is-closed");
       document.querySelectorAll(".nav-group").forEach((other) => setGroup(other, other === g && open, true));
     }));
     document.querySelectorAll("[data-side-toggle]").forEach((b) => b.addEventListener("click", () => {
@@ -56,7 +60,7 @@
     window.addEventListener("hashchange", () => {
       const r = App.workspaceNavigation?.menuRoute(route()) || route();
       const active = [...document.querySelectorAll(".nav-group")].find((g) => holds(g, r));
-      if (active) showOnly(active);
+      showOnly(active);
       closeQuick();
       // Telefonda menüden bir sayfa seçilince menü kapanır
       if (isMobile()) { const app = $("#app"); if (app.classList.contains("is-menu-open")) { app.classList.remove("is-menu-open"); $("#scrim").hidden = true; $("#menuBtn").setAttribute("aria-expanded", "false"); } }
@@ -80,6 +84,8 @@
   }
   function openQuick() {
     paintQuick();
+    // Panel açıkken düğmenin ipucu balonu panelin üstünde kalmasın
+    $("#quickBtn").removeAttribute("title");
     $("#quickPanel").hidden = false; $("#quickBtn").setAttribute("aria-expanded", "true");
     const first = $("#quickPanel [aria-checked='true']"); if (first && !window.matchMedia("(pointer: coarse)").matches) first.focus();
   }
@@ -87,6 +93,7 @@
     const panel = $("#quickPanel");
     if (!panel || panel.hidden) return;
     panel.hidden = true;
+    $("#quickBtn").title = t("quick.title");
     $("#quickBtn").setAttribute("aria-expanded", "false");
     const status = panel.querySelector("#systemConsole");
     if (status) status.open = false;
@@ -111,6 +118,7 @@
     });
     $("#backupBtn").addEventListener("click", () => setTimeout(() => { paintQuick(); }, 300));
     $("#quickSettings").addEventListener("click", () => { closeQuick(); App.modules.settings.open(); });
+    $("#quickAppearance").addEventListener("click", () => { closeQuick(); App.appearance.open("colours"); });
     $("#quickA11y").addEventListener("click", () => { closeQuick(); App.a11y.open(); });
     App.theme.onChange(paintQuick);
     if (App.i18n && App.i18n.onChange) App.i18n.onChange(paintQuick);
@@ -128,7 +136,8 @@
       const tool = App.hub?.TOOLS.find((x) => x[0] === a.dataset.subRoute);
       return norm(a.textContent + " " + (tool && !App.navigationLayout.subs.has(tool[0]) ? App.hub.searchWords(tool) : ""));
     };
-    let filtered = false;
+    const deep = $("#navDeep");
+    deep.addEventListener("click", () => { const q = input.value; input.value = ""; filter(); openPalette(q, input); });
     function filter() {
       const words = norm(input.value).split(" ").filter(Boolean);
       nav.classList.toggle("is-filtering", !!words.length);
@@ -141,25 +150,28 @@
         a.hidden = !App.workspaceNavigation.permitted(a.dataset.route || "") || (words.length > 0 && !words.every((w) => text.includes(w)));
         if (!a.hidden) count++;
       });
-      // Alt sekmeler: adı eşleşenler görünür; yalnız ana sekme eşleştiyse listesinin tamamı görünür.
-      App.navigationLayout?.subs.forEach(({ parent, list }) => {
-        const links = [...list.querySelectorAll("a")], hits = links.filter((a) => matches(subText(a), words));
-        links.forEach((a) => { a.hidden = words.length > 0 && hits.length > 0 && !hits.includes(a); });
-        if (!words.length) return;
-        list.hidden = parent.hidden;
-        parent.setAttribute("aria-expanded", String(!list.hidden));
+      // Arama sonucu düz listedir: eşleşen alt sayfalar, bölümlerinin hemen altında aynı hizada görünür.
+      App.navigationLayout?.subs.forEach(({ parent, list }, id) => {
+        let hits = 0;
+        list.querySelectorAll("a").forEach((a) => {
+          a.hidden = !words.length || (a.dataset.subRoute === id && !parent.hidden) || !matches(subText(a), words);
+          if (!a.hidden) hits++;
+        });
+        list.hidden = !hits;
+        count += hits;
       });
-      if (!words.length && filtered) App.navigationLayout?.sync(App.router.current(), true);
-      filtered = words.length > 0;
       nav.querySelectorAll(".nav-group").forEach((g) => {
         g.classList.toggle("nav-filter-empty", !!words.length && !g.querySelector("a.nav__item:not([hidden])"));
       });
+      // Menüde olmayan konu ve sohbetler tek dokunuşla genel aramada bulunur.
+      deep.hidden = !words.length;
       empty.hidden = !words.length || count > 0;
       empty.textContent = (App.i18n && App.i18n.pick ? App.i18n.pick("Eşleşen özellik yok. Başka bir kelime dene.","No matching feature. Try another word.") : (App.i18n.lang === "en" ? "No matching feature. Try another word." : "Eşleşen özellik yok. Başka bir kelime dene."));
     }
     function language() {
       const en = App.i18n.lang === "en";
       $("#navFilterLabel").textContent = (App.i18n && App.i18n.pick ? App.i18n.pick("Menüde ara","Search menu") : (en ? "Search menu" : "Menüde ara"));
+      deep.textContent = App.i18n.pick("Konularda ve sohbetlerde ara", "Search topics and chats", "In Themen und Chats suchen");
       input.placeholder = (App.i18n && App.i18n.pick ? App.i18n.pick("Özellik ara…","Find a feature…") : (en ? "Find a feature…" : "Özellik ara…"));
       nav.querySelectorAll("[data-nav-label]").forEach((el) => { el.textContent = (App.i18n && App.i18n.pick ? App.i18n.pick(...labels[el.dataset.navLabel]) : (labels[el.dataset.navLabel][en ? 1 : 0])); });
       titles(); filter();
@@ -167,7 +179,7 @@
     input.addEventListener("input", filter);
     input.addEventListener("keydown", (e) => {
       if (e.key === "Escape") { input.value = ""; filter(); }
-      if (e.key === "Enter" && input.value.trim()) { const first = [...nav.querySelectorAll("a.nav__item:not([hidden]):not([aria-controls])")].find((a) => !a.closest(".nav-sub[hidden]")); if (first) first.click(); }
+      if (e.key === "Enter" && input.value.trim()) { const first = nav.querySelector(".nav-sub:not([hidden]) a:not([hidden])") || nav.querySelector("a.nav__item[data-route]:not([hidden])"); if (first) first.click(); else deep.click(); }
     });
     window.addEventListener("hashchange", () => { input.value = ""; filter(); });
     App.i18n.onChange(language); language();
@@ -204,7 +216,7 @@
       ...Object.entries(App.i18n.langs).filter(([code])=>code!==App.i18n.lang).map(([code,l])=>A(App.i18n.pick('Dili değiştir','Switch language')+' · '+l.name,'chat',()=>App.i18n.setLang(code),'dil language english türkçe deutsch almanca')),
       A(t("act.backup"), "download", () => App.modules.settings.exportBackup(), "yedek backup indir"),
       A(t("act.a11y"), "a11y", () => App.a11y.open(), "erişilebilirlik yazı boyutu disleksi"),
-      A(t("act.settings"), "settings", () => App.modules.settings.open(), "ayar yapay zeka gemini eşitleme")
+      A(t("act.settings"), "settings", () => App.modules.settings.open(), "ayar yapay zekâ gemini eşitleme")
     ];
   }
   let OUTCOMES = null;

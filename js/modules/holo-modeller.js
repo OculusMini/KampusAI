@@ -84,8 +84,8 @@
         ["uranus", ["Uranüs", "Uranus"], ["Yan yatmış ekseniyle buz devi.", "Ice giant on its side."]],
         ["neptun", ["Neptün", "Neptune"], ["Güneş'e en uzak gezegen; güçlü rüzgârlar.", "Farthest; strong winds."]]
       ] },
-    { id: "nacl", icon: "🧂", subject: "kimya", name: ["NaCl kristali", "NaCl crystal"], keys: ["iyonik bağ", "iyonik", "kristal", "tuz"],
-      desc: ["Sodyum klorürün kübik örgüsü: her iyon zıt yüklü 6 iyonla çevrilidir.", "Cubic lattice; each ion has 6 neighbours."],
+    { id: "nacl", icon: "🧂", subject: "kimya", name: ["NaCl kristali", "NaCl crystal"], keys: ["iyonik bağ", "iyonik", "iyon", "kristal", "tuz"],
+      desc: ["Sodyum klorürün kübik iyon örgüsü: her iyon zıt yüklü 6 iyonla çevrilidir; renkler temsilidir.", "Cubic lattice; each ion has 6 neighbours."],
       parts: [
         ["na", ["Na⁺ iyonları", "Na⁺ ions"], ["Elektron vererek pozitif yüklenmiş sodyum; Cl⁻'den küçüktür.", "Sodium that lost an electron; smaller."]],
         ["cl", ["Cl⁻ iyonları", "Cl⁻ ions"], ["Elektron alarak negatif yüklenmiş klor.", "Chlorine that gained an electron."]]
@@ -272,7 +272,6 @@
   const extras = [
     {id:'alveol',icon:'🫁',subject:'biyoloji',name:['Alveol ve gaz alışverişi','Alveolus and gas exchange'],keys:['solunum','alveol'],desc:['Hava kesesi ve çevresindeki kılcal damar; ölçekli anatomi değildir.','Air sac and surrounding capillary; not anatomical scale.'],parts:[['kese',['Alveol','Alveolus'],['İnce yüzeyde oksijen ve karbondioksit difüzyonla taşınır.','Oxygen and carbon dioxide diffuse across the thin surface.']],['damar',['Kılcal damar','Capillary'],['Damar ağı gaz alışveriş yüzeyini çevreler.','Capillaries surround the exchange surface.']]]},
     {id:'nefron',icon:'🫘',subject:'biyoloji',name:['Nefron','Nephron'],keys:['boşaltım','böbrek','nefron'],desc:['Süzülme ve geri emilim bölgelerinin şematik modeli.','Schematic filtration and reabsorption regions.'],parts:[['glomerul',['Glomerül','Glomerulus'],['Kılcal damar yumağında kan plazmasının bir bölümü süzülür.','A fraction of plasma is filtered from the capillary tuft.']],['tup',['Böbrek tüpü','Renal tubule'],['Geri emilim ve salgılama süzüntünün bileşimini değiştirir.','Reabsorption and secretion alter filtrate composition.']]]},
-    {id:'iyon-kristal',icon:'🧂',subject:'kimya',name:['NaCl iyon kristali','NaCl ionic crystal'],keys:['iyon','kristal','iyonik'],desc:['Zıt yüklü iyonların kübik örgüde yerleşimi; renkler temsilidir.','Cubic arrangement of opposite ions; colours are symbolic.'],parts:[['na',['Na⁺','Na⁺'],['Sodyum katyonu; iç örgüde altı klorür komşusu vardır.','Sodium cation; six chloride neighbours in the bulk lattice.']],['cl',['Cl⁻','Cl⁻'],['Klorür anyonu; çizim tek bir NaCl molekülü değildir.','Chloride anion; the lattice is not a single NaCl molecule.']]]},
     {id:'kondansator',icon:'⚡',subject:'fizik',name:['Paralel levhalı kondansatör','Parallel-plate capacitor'],keys:['kondansatör','elektrik alan','sığa'],desc:['İki levha, dielektrik ve kenarlardan uzaktaki yaklaşık düzgün alan.','Two plates, dielectric and approximately uniform interior field.'],parts:[['arti',['Pozitif levha','Positive plate'],['Alan yönü pozitif levhadan negatif levhaya doğrudur.','Field direction is from positive to negative plate.']],['eksi',['Negatif levha','Negative plate'],['Eşit büyüklükte zıt yük; ideal modelde C=εA/d.','Equal opposite charge; ideal capacitance C=εA/d.']],['alan',['Alan çizgileri','Field lines'],['İç bölgede düzgün alan yaklaşımı; kenar etkileri gösterilmez.','Uniform interior approximation; fringing omitted.']]]},
     {id:'kloroplast',icon:'🌿',subject:'biyoloji',name:['Kloroplast ve fotosentez','Chloroplast and photosynthesis'],keys:['fotosentez','kloroplast','ışık'],desc:['Işık yakalayan tilakoit zarları ve stromayı gösteren şematik model.','Schematic stroma and light-harvesting thylakoid membranes.'],parts:[['zar',['Kloroplast zarfı','Chloroplast envelope'],['Çift zar organeli sitoplazmadan ayırır.','A double membrane separates the organelle from the cytoplasm.']],['grana',['Grana ve tilakoit','Grana and thylakoids'],['Işık tepkimeleri tilakoit zarında gerçekleşir.','Light reactions occur in the thylakoid membrane.']],['stroma',['Stroma','Stroma'],['Karbon bağlama tepkimeleri stromada yürür.','Carbon-fixation reactions occur in the stroma.']]]},
     {id:'goz-optik',icon:'👁️',subject:'biyoloji',name:['Göz ve mercek','Eye and lens'],keys:['göz','mercek','retina','görme'],desc:['Işığın kornea ve mercekten geçerek retinaya odaklanmasını gösteren kesit.','Cross-section of light focused by the cornea and lens onto the retina.'],parts:[['kornea',['Kornea','Cornea'],['Işığın göze girişinde kırılmaya katkı verir.','Contributes to refraction as light enters the eye.']],['mercek',['Göz merceği','Eye lens'],['Şekil değiştirerek yakın ve uzağa odaklanmaya yardım eder.','Changes shape to help focus near and far objects.']],['retina',['Retina','Retina'],['Işık algılayıcı hücreler görüntüyü sinyale dönüştürür.','Photoreceptors convert the image into neural signals.']]]},
@@ -291,9 +290,6 @@
       }else if(md.id==='nefron'){
         const gl=P('glomerul',[-1,1,0],1);gl.position.set(-1.5,1,0);for(let i=0;i<5;i++){const m=new THREE.Mesh(new THREE.TorusGeometry(.5,.07,8,32),S.M(0xe86688));m.rotation.set(i*.7,i*.4,0);gl.add(m);}
         const tube=P('tup',[1,-1,0],1.5);S.tube([[-1,1,0],[0,.7,0],[.5,-1.8,0],[1,-2,0],[1.5,-1.8,0],[1.8,1,0],[2.8,.8,0]],.16,0xe4c18c,tube);
-      }else if(md.id==='iyon-kristal'){
-        const a=P('na',[-1,0,0],1),b=P('cl',[1,0,0],1);
-        for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++){const even=(x+y+z+3)%2===0;const m=sph(S,even?.28:.42,even?0x9a82ed:0x6cc996,even?a:b);m.position.set(x*1.25,y*1.25,z*1.25);}
       }else if(md.id==='kloroplast'){
         const shell=P('zar',[-1,0,0],1),grana=P('grana',[0,1,0],1.3),stroma=P('stroma',[1,-1,0],1);
         const body=new THREE.Mesh(new THREE.SphereGeometry(2.2,40,24),S.M(0x66b887));body.scale.set(1.35,.72,.68);shell.add(body);
@@ -541,7 +537,7 @@
     App.setTitle(T("3B Modeller", "3D Models"));
     const solved = (App.prefs.get("molSolved", []) || []).length;
     view.innerHTML = '<div class="page hm">' +
-      '<div class="page-head"><div><h1>' + esc(T("3B Modeller ve Hologram", "3D Models and Hologram")) + "</h1><p>" +
+      '<div class="page-head"><div><h1>' + esc(T("3B Modeller", "3D Models")) + "</h1><p>" +
         esc(T("Hücreden güneş sistemine 3B modeller: döndür, parçalarına ayır, bir parçaya dokununca adı ve görevi çıksın. Hologramda ve elinle de kontrol edebilirsin.", "3D models from cells to the solar system: rotate, explode into parts, tap a part. Works as a hologram and with hand control.")) + "</p></div></div>" +
       '<a class="card hm-mol" href="#/modeller/molekul"><span class="hm-mol__ico">🧪</span><span><b>' + esc(T("Elle molekül kurma", "Build molecules by hand")) + "</b><small>" +
         esc((App.i18n.lang==='de' ? App.i18n.format("Grab atoms and bond them; the right molecule snaps into its VSEPR shape. {v0}/{v1} built.",{v0:(solved),v1:(MOL.length)}) : T("Atomları tut, birbirine yaklaştır; doğru molekül VSEPR şekline oturur. " + solved + "/" + MOL.length + " molekül kuruldu.", "Grab atoms and bond them; the right molecule snaps into its VSEPR shape. " + solved + "/" + MOL.length + " built."))) + "</small></span>" + App.icon("chevron") + "</a>" +
@@ -649,7 +645,8 @@
 
   function render(view, params) {
     stopRun();
-    const id = params && params[0];
+    // Birleştirilen eski kristal modelinin adresi tek NaCl kartını açar
+    const id = params && (params[0] === "iyon-kristal" ? "nacl" : params[0]);
     if (id === "molekul") return molPage(view);
     const md = id && MODELS.find((m) => m.id === id);
     if (md) return modelPage(view, md);

@@ -37,12 +37,25 @@
       "</" + tag + ">";
   }
 
+  let pickedDay = null;
+  const shownDay = () => pickedDay ?? weekdayIndex();
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest?.("[data-week-day]");
+    if (!b) return;
+    pickedDay = Number(b.dataset.weekDay);
+    b.parentElement.querySelectorAll("[data-week-day]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    b.parentElement.nextElementSibling.querySelectorAll("[data-day]").forEach((x) => x.classList.toggle("is-shown", x.dataset.day === b.dataset.weekDay));
+  });
   function weekHtml(blocks, editable) {
     const today = weekdayIndex();
-    return '<div class="week">' + days().map((name, i) => {
+    // Telefonda tek gün görünür; üstteki gün düğmeleri haftada gezdirir. Geniş ekranda yedi gün yan yana durur.
+    const short = App.i18n.pick("Pzt Sal Çar Per Cum Cmt Paz", "Mon Tue Wed Thu Fri Sat Sun", "Mo Di Mi Do Fr Sa So").split(" ");
+    return '<div class="week-days" role="group" aria-label="' + esc(App.i18n.pick("Gün seç", "Choose a day", "Tag wählen")) + '">' + days().map((name, i) =>
+      '<button type="button" class="btn btn--sm" data-week-day="' + i + '" aria-pressed="' + (i === shownDay()) + '" aria-label="' + esc(name) + '">' + esc(short[i]) + "</button>").join("") + "</div>" +
+      '<div class="week">' + days().map((name, i) => {
       const list = blocks.filter((b) => Number(b.day) === i).sort((a, b) => toMinutes(a.start) - toMinutes(b.start));
       const mins = studyMinutes(list);
-      return '<section class="day' + (i === today ? " is-today" : "") + '" aria-label="' + esc(name) + '">' +
+      return '<section class="day' + (i === today ? " is-today" : "") + (i === shownDay() ? " is-shown" : "") + '" data-day="' + i + '" aria-label="' + esc(name) + '">' +
         '<div class="day__head"><span class="day__name">' + esc(name) + (i === today ? '<span class="day__today">' + esc(t("sch.today").toLocaleUpperCase(App.i18n.locale)) + "</span>" : "") + "</span>" +
         '<span class="day__total">' + (mins ? durationText(mins) : "") + "</span></div>" +
         (list.length ? list.map((b) => blockHtml(b, editable)).join("") : '<div class="day__empty">' + esc(t("sch.noPlan")) + "</div>") +
@@ -61,7 +74,7 @@
     const exams = blocks.filter((b) => b.kind === "deneme").length;
     const todayMins = studyMinutes(blocks.filter((b) => Number(b.day) === weekdayIndex()));
     const stat = (label, value) => '<div class="stat"><div class="stat__label">' + esc(label) + '</div><div class="stat__value" style="font-size:26px">' + value + "</div></div>";
-    return '<div class="grid grid--4" style="margin-bottom:18px">' +
+    return '<div class="grid grid--4 week-stats" style="margin-bottom:18px">' +
       stat(t("sch.weekly"), study ? durationText(study) : "—") +
       stat(t("sch.todayStat"), todayMins ? durationText(todayMins) : "—") +
       stat(t("sch.subjects"), subjects.size || "—") +
@@ -249,7 +262,7 @@
     });
   }
 
-  /* ---------------- Yapay zekayla haftalık plan ---------------- */
+  /* ---------------- Yapay zekâyla haftalık plan ---------------- */
   const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;
   const validDay = day => Number.isInteger(day) && day >= 0 && day <= 6;
   const validTime = (start, end) => HHMM.test(start) && HHMM.test(end) && end <= "23:30" && start < end;

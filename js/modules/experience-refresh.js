@@ -25,7 +25,7 @@
     tools:[['Amacına uygun aracı seç ve kısa açıklamasını oku.','Choose a tool for your goal and read its short description.'],['Girdilerini kontrol ederek işlemi başlat.','Check the inputs and start the activity.'],['Sonucu incele; gerekiyorsa kaydet veya dışa aktar.','Review the result, then save or export if needed.']]
   };
   function renderGuide(view,params){
-    App.setTitle(T('Kullanım rehberi','User guide'));
+    App.setTitle(T('Kullanım Rehberi','User Guide'));
     const tools=[...new Map(App.hub.TOOLS.filter(t=>t[0]!=='rehber').map(t=>[t[0],t])).values()];
     const title=x=>Array.isArray(x[2])?T(x[2]):App.t(x[2]);
     const desc=x=>T(x[3]);

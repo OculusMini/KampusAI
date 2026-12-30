@@ -1,3 +1,25 @@
+# 1.99.8
+
+30 Aralık 2026'da GitHub'da Windows ve Android için yayınlandı.
+
+- Yan menü yenilendi: kenardan ayrı, yuvarlak köşeli bir panelde altı renkli başlık var (Yapay zekâ, Ders çalış, Pratik yap, Haritalar ve 3B, Planla ve izle, Yardım ve ayarlar). Başlığa basınca o işe yarayan sayfalar altında tek sıra açılır; bir bölümün diğer sayfaları açılan sayfanın üstündeki sekmelerdedir.
+- Üst menüdeki Yapay Zekâ her sayfada belirgin durur.
+- Konu anlatımlarında Ön koşullar kutusu en başa alındı ve küçültüldü.
+- Deneme Simülasyonu, Deneme Turlama Koçu ve Takıldığım Adımı Bul kaldırıldı. Eski kayıtlar silinmez ve yedeklere girmeye devam eder; eski adresler Denemeler ile Soru ve Çözüm Asistanı'na gider.
+
+# 1.99.7
+
+30 Aralık 2026'da GitHub'da Windows ve Android için yayınlandı.
+
+- İlk açılışta art arda pencere ve zorunlu tur yok. Ana ekranda tek bir başlangıç düğmesi ve atlanabilen hedef seçimi var; tanıtım kısaldı ve yalnız istenince açılır.
+- Bugün sayfası ne çalışılacağını, süresini ve ilk adımı gösterir; 20/40/60 dakika seçimi üst kartla birlikte değişir. Sınıflarım sayfasında davet bağlantısı doğrudan yapıştırılır.
+- Her sayfanın adı menüde, üst çubukta ve başlıkta aynıdır. Yalnız açık olan sekme vurgulanır; tekrar eden arama ve ayar düğmeleri kaldırıldı.
+- Test hazırlarken soru sayısı her yerde aynıdır, önizlemede formüller düzgün görünür, vazgeçmek hata sayılmaz. Test sonunda tek belirgin sonraki adım önerilir.
+- Yapay zekâ ekranı bağlantı belli olana kadar "Bağlanıyor…" yazar ve soruyla birlikte ne gönderileceğini söyler.
+- pH deneyinde 100 mL aside 900 mL su eklenebilir; tahmin, uygulama, gözlem ve açıklama adımlarıyla ilerler. Telefonda deneyler artık en üstte, rehber altında durur.
+- Ders Programı bilgisayarda yedi günü sığdırır, telefonda gün gün gezilir. İki NaCl modeli birleşti, zaman çizelgesindeki boş konum kutusu kalktı.
+- Metinler "sen" diline çevrildi.
+
 # 1.99.6
 
 29 Aralık 2026'da GitHub'da yayınlandı.

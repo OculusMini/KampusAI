@@ -46,6 +46,7 @@ const rec = { key: "9/matematik/t1/k1" };
 const plan = L.plan({ recommendation: rec, studyMethod: "problem-first" });
 assert.equal(plan[0].id, "practice");
 assert.equal(plan[1].id, "lesson");
-assert.equal(plan.reduce((total, task) => total + task.minutes, 0), 40);
+assert.equal(plan.reduce((total, task) => total + task.minutes, 0), 20);
+for (const minutes of [20, 40, 60]) assert.equal(L.plan({ minutes, recommendation: rec }).reduce((total, task) => total + task.minutes, 0), minutes);
 assert.equal(L.plan({ recommendation: rec, studyMethod: "example-first" })[0].id, "lesson");
 console.log("Yöntem karşılaştırması: eşleşmiş sorular, sıra değişimi, yedi günlük sınır, demo ayrımı ve günlük plan geçti.");

@@ -63,7 +63,7 @@
 .pod-subj { font-size: .8rem; font-weight: 600; color: var(--accent-text); }
 .pod-sp { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 74px; }
 .pod-sp small { color: var(--muted); font-size: .72rem; }
-.pod-av { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; font-weight: 800; color: #fff; transition: box-shadow .2s, transform .2s; }
+.pod-av { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; font-weight: 700; color: #fff; transition: box-shadow .2s, transform .2s; }
 .pod-sp--a .pod-av { background: linear-gradient(135deg, #f08a5d, #e0457b); }
 .pod-sp--b .pod-av { background: linear-gradient(135deg, #4f7cf0, #2bb3a3); }
 .pod-sp.is-talk .pod-av { transform: scale(1.08); box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 25%, transparent); animation: podTalk .9s ease-in-out infinite; }

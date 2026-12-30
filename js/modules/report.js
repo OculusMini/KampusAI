@@ -80,7 +80,7 @@
   const delta = (a, b, unit, d) => {
     if (a == null || b == null) return "";
     const x = a - b;
-    if (Math.abs(x) < 0.05) return '<span class="rep-d">=</span>';
+    if (Math.abs(x) < 0.05) return a ? '<span class="rep-d">' + esc(T("geçen haftayla aynı", "same as last week", "wie letzte Woche")) + "</span>" : "";
     return '<span class="rep-d ' + (x > 0 ? "is-up" : "is-down") + '">' + (x > 0 ? "▲ +" : "▼ ") + fmt(x, d) + (unit || "") + "</span>";
   };
 
@@ -110,7 +110,7 @@
 
     view.innerHTML =
       '<div class="page report-page">' +
-        '<div class="page-head"><div><h1>' + esc(T("Haftalık Gelişim Raporu", "Weekly Progress Report")) + "</h1><p>" + esc(rangeTxt) + "</p></div>" +
+        '<div class="page-head"><div><h1>' + esc(T("Haftalık Özet", "Weekly Summary")) + "</h1><p>" + esc(rangeTxt) + "</p></div>" +
           '<div class="page-head__actions no-print">' +
             '<a class="btn" href="#/karne">' + App.icon("chart") + esc(T("Üstbiliş karnesi (A4)", "Metacognition report (A4)")) + "</a>" +
             '<button class="btn" type="button" id="repPrint">' + App.icon("download") + esc(T("Yazdır / PDF", "Print / PDF")) + "</button>" +

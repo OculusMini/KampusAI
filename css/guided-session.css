@@ -19,3 +19,8 @@
   .guided-bar__acts { width: 100%; }
   .guided-bar__acts .btn--primary { flex: 1 1 auto; }
 }
+.guided-steps { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding-inline-start: 20px; }
+.guided-steps li { padding-inline-end: 6px; line-height: 1.5; }
+.guided-grade { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+:root[data-ui-style="book"]:not([data-a11y-contrast]) #guided20.guided-card .guided-grade .btn { border-color: var(--on-accent) !important; background: transparent !important; color: var(--on-accent) !important; }
+:root[data-ui-style="book"]:not([data-a11y-contrast]) #guided20.guided-card .guided-grade .btn[aria-pressed="true"] { background: var(--on-accent) !important; color: var(--accent) !important; }
