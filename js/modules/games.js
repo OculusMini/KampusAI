@@ -296,7 +296,7 @@
 
   /* ======================= Oyunlar sayfası ======================= */
   const CATS = () => [["genel", T("Her ders", "Every subject"), "sparkle"], ["matematik", null], ["fizik", null], ["kimya", null], ["tarih", null], ["ingilizce", null]];
-  function catName(id) { if (id === "genel") return T("Her ders", "Every subject"); const g = C().grades.find((x) => x.subjects.some((s) => s.id === id)); const s = g && g.subjects.find((x) => x.id === id); return s ? L(s.name) : id; }
+  function catName(id) { if (id === "genel") return T("Her ders", "Every subject"); const g = C().grades.find((x) => x.subjects.some((s) => s.id === id)); const s = g && g.subjects.find((x) => x.id === id); return s ? L(s.name) : id === "fen" ? T("Fen Bilimleri", "Science") : id; }
   function catIcon(id) { if (id === "genel") return "sparkle"; const g = C().grades.find((x) => x.subjects.some((s) => s.id === id)); const s = g && g.subjects.find((x) => x.id === id); return (s && s.icon) || "game"; }
 
   const GOALS=[['recall','Hatırla ve eşleştir','Recall & match'],['calculate','Hesapla ve tahmin et','Calculate & estimate'],['model','Modelleri ve ilişkileri yorumla','Interpret models & relationships'],['evidence','Sırala ve kanıtı değerlendir','Sequence & evaluate evidence']];

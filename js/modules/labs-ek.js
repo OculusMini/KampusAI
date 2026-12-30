@@ -154,7 +154,7 @@
       dot(ctx, F.X(r), F.Y(k), 5, c.warn);
       let roots = "—";
       if (D >= 0) { const x1 = (-p.b - Math.sqrt(D)) / (2 * a), x2 = (-p.b + Math.sqrt(D)) / (2 * a); [x1, x2].forEach((x) => dot(ctx, F.X(x), F.Y(0), 4.5, c.bad)); roots = D === 0 ? fmt(x1, 3) : fmt(Math.min(x1, x2), 3) + " ; " + fmt(Math.max(x1, x2), 3); }
-      return { html: row("f(x)", fmt(a, 1) + "x² " + (p.b < 0 ? "− " : "+ ") + fmt(Math.abs(p.b), 1) + "x " + (p.c < 0 ? "− " : "+ ") + fmt(Math.abs(p.c), 1)) +
+      return { html: row("f(x)", (a === 1 ? "" : a === -1 ? "−" : fmt(a, 1)) + "x² " + (p.b < 0 ? "− " : "+ ") + (Math.abs(p.b) === 1 ? "" : fmt(Math.abs(p.b), 1)) + "x " + (p.c < 0 ? "− " : "+ ") + fmt(Math.abs(p.c), 1)) +
         row(key(c.warn) + T("Tepe noktası T(r, k)", "Vertex"), "(" + fmt(r, 2) + " ; " + fmt(k, 2) + ")") + row("Δ = b² − 4ac", fmt(D, 2)) +
         row(key(c.bad) + T("Kökler", "Roots"), D < 0 ? T("gerçek kök yok", "no real roots") : roots) + row(T("Kökler toplamı / çarpımı", "Sum / product"), fmt(-p.b / a, 2) + " / " + fmt(p.c / a, 2)),
         note: T("Tepe noktası r = −b/2a, k = f(r). Δ > 0 ise iki farklı kök, Δ = 0 ise çakışık kök (parabol eksene teğet), Δ < 0 ise gerçek kök yoktur. a > 0 iken kollar yukarı, a < 0 iken aşağıdır.",
@@ -322,7 +322,7 @@
       // hacim oranı çubuğu
       const bx = W * 0.6, bw = W * 0.32, by = H * 0.3;
       ctx.fillStyle = c.grid; ctx.fillRect(bx, by, bw, 18); ctx.fillStyle = c.accent; ctx.fillRect(bx, by, bw * Math.min(1, V / ref), 18);
-      label(ctx, T("hacim / ", "volume / ") + (p.tip === "kure" ? T("çevreleyen silindir", "circumscribed cylinder") : p.tip === "koni" || p.tip === "silindir" ? T("silindir", "cylinder") : T("prizma", "prism")) + " = " + fmt(V / ref, 3), bx, by - 10, c.text, "left", 12);
+      label(ctx, T("hacim / ", "volume / ") + (p.tip === "kure" ? T("çevreleyen silindir", "circumscribed cylinder") : p.tip === "koni" || p.tip === "silindir" ? T("silindir", "cylinder") : T("prizma", "prism")) + " = " + fmt(V / ref, 3), W - 10, by - 10, c.text, "right", 12);
       return { html: row(T("Hacim", "Volume"), fmt(V, 2)) + row(T("Yüzey alanı", "Surface area"), fmt(A, 2)) +
         row(T("Formül", "Formula"), { prizma: "V = (2r)²·h", silindir: "V = πr²h", piramit: "V = ⅓·taban·h", koni: "V = ⅓πr²h", kure: "V = ⁴⁄₃πr³ · A = 4πr²" }[p.tip]) +
         (p.tip === "koni" ? row(T("Ana doğru l", "Slant l"), fmt(l, 2)) : ""),
@@ -498,33 +498,32 @@
     desc: () => T("Anne ve babanın genotipini seç; Punnett karesini, olası genotip ve fenotip oranlarını gör. Eş baskınlık ve kan grupları da var.", "Choose parent genotypes; see the Punnett square and ratios."),
     params: () => [
       { id: "tip", type: "select", label: T("Özellik", "Trait"), options: [["bezelye", T("Bezelye tohum rengi (Sarı Y baskın)", "Pea colour (Y dominant)")], ["kan", T("ABO kan grubu (eş baskın)", "ABO blood group")], ["renk", T("Renk körlüğü (X'e bağlı)", "Colour blindness (X-linked)")]], value: "bezelye" },
-      { id: "a", type: "select", label: T("Anne genotipi", "Mother genotype"), options: [["0", "1"], ["1", "2"], ["2", "3"]], value: "1" },
-      { id: "b", type: "select", label: T("Baba genotipi", "Father genotype"), options: [["0", "1"], ["1", "2"], ["2", "3"]], value: "1" }
+      { id: "a", type: "select", label: T("Anne genotipi", "Mother genotype"), options: [["0", "YY"], ["1", "Yy"], ["2", "yy"]], optionText: (p, v) => ({ bezelye: ["YY", "Yy", "yy"], kan: ["A0", "B0", "AB"], renk: ["XᴿXᴿ (sağlam)", "XᴿXʳ (taşıyıcı)", "XʳXʳ (renk körü)"].map((x, i) => T(x, ["XᴿXᴿ (healthy)", "XᴿXʳ (carrier)", "XʳXʳ (colour-blind)"][i])) })[p.tip][+v], value: "1" },
+      { id: "b", type: "select", label: T("Baba genotipi", "Father genotype"), options: [["0", "YY"], ["1", "Yy"], ["2", "yy"]], optionText: (p, v) => ({ bezelye: ["YY", "Yy", "yy"], kan: ["A0", "B0", "AB"], renk: [T("XᴿY (sağlam)", "XᴿY (healthy)"), T("XʳY (renk körü)", "XʳY (colour-blind)")] })[p.tip][+v] || T("XᴿY (sağlam)", "XᴿY (healthy)"), value: "1" }
     ],
     ratio: 0.62,
     tasks: () => [T("İki melez (Yy × Yy) çaprazlamasında 3 : 1 oranını bul.", "Find 3 : 1 in Yy × Yy."), T("A ve B kan gruplu anne-babadan 0 kan gruplu çocuk olabilir mi?", "Can A and B parents have an O child?"), T("Taşıyıcı anne ile sağlam babanın oğullarında renk körlüğü olasılığı nedir?", "Colour-blind sons of a carrier mother?")],
     draw(ctx, W, H, p, t, c) {
       const SETS = {
-        bezelye: { ord: ["Y", "y"], g: [["Y", "Y"], ["Y", "y"], ["y", "y"]], names: ["YY", "Yy", "yy"], ph: (x) => (x.includes("Y") ? T("sarı", "yellow") : T("yeşil", "green")) },
-        kan: { ord: ["A", "B", "0"], g: [["A", "0"], ["B", "0"], ["A", "B"]], names: ["A0", "B0", "AB"], ph: (x) => (x.includes("A") && x.includes("B") ? "AB" : x.includes("A") ? "A" : x.includes("B") ? "B" : "0") },
-        renk: { ord: ["Xᴿ", "Xʳ", "Y"], g: [["Xᴿ", "Xᴿ"], ["Xᴿ", "Xʳ"], ["Xʳ", "Xʳ"]], gb: [["Xᴿ", "Y"], ["Xʳ", "Y"], ["Xᴿ", "Y"]], names: ["XᴿXᴿ", "XᴿXʳ", "XʳXʳ"], namesB: ["XᴿY", "XʳY", "XᴿY"],
+        bezelye: { ord: ["Y", "y"], g: [["Y", "Y"], ["Y", "y"], ["y", "y"]], ph: (x) => (x.includes("Y") ? T("sarı", "yellow") : T("yeşil", "green")) },
+        kan: { ord: ["A", "B", "0"], g: [["A", "0"], ["B", "0"], ["A", "B"]], ph: (x) => (x.includes("A") && x.includes("B") ? "AB" : x.includes("A") ? "A" : x.includes("B") ? "B" : "0") },
+        renk: { ord: ["Xᴿ", "Xʳ", "Y"], g: [["Xᴿ", "Xᴿ"], ["Xᴿ", "Xʳ"], ["Xʳ", "Xʳ"]], gb: [["Xᴿ", "Y"], ["Xʳ", "Y"], ["Xᴿ", "Y"]],
           ph: (x) => (x.includes("Y") ? (x.includes("Xʳ") ? T("renk körü erkek", "colour-blind son") : T("sağlam erkek", "healthy son")) : x.filter((z) => z === "Xʳ").length === 2 ? T("renk körü kız", "colour-blind daughter") : x.includes("Xʳ") ? T("taşıyıcı kız", "carrier daughter") : T("sağlam kız", "healthy daughter")) }
       };
       const S = SETS[p.tip], ma = S.g[+p.a], pa = (S.gb || S.g)[+p.b];
       const cells = [];
       ma.forEach((x) => pa.forEach((y) => cells.push([x, y].sort((u, v) => S.ord.indexOf(u) - S.ord.indexOf(v)))));
-      const ox = 30, oy = 30, cs = Math.min((W * 0.5 - 40) / 3, (H - 50) / 3);
+      const ox = 30, oy = 30, cs = Math.min(64, (H - 50) / 3), cw = Math.min(110, (W - 50) / 3);
       ctx.strokeStyle = c.border; ctx.lineWidth = 1.5; ctx.font = "15px system-ui";
-      pa.forEach((y, j) => label(ctx, y, ox + cs * (j + 1.5), oy + cs * 0.5, c.accent, "center", 15));
-      ma.forEach((x, i) => label(ctx, x, ox + cs * 0.5, oy + cs * (i + 1.5), c.bad, "center", 15));
+      pa.forEach((y, j) => label(ctx, y, ox + cw * (j + 1.5), oy + cs * 0.5, c.accent, "center", 15));
+      ma.forEach((x, i) => label(ctx, x, ox + cw * 0.5, oy + cs * (i + 1.5), c.bad, "center", 15));
       cells.forEach((g, k) => {
-        const i = Math.floor(k / 2), j = k % 2, x = ox + cs * (j + 1), y = oy + cs * (i + 1);
-        ctx.strokeRect(x, y, cs, cs); label(ctx, g.join(""), x + cs / 2, y + cs * 0.4, c.text, "center", 15); label(ctx, S.ph(g), x + cs / 2, y + cs * 0.72, c.muted, "center", 10);
+        const i = Math.floor(k / 2), j = k % 2, x = ox + cw * (j + 1), y = oy + cs * (i + 1);
+        ctx.strokeRect(x, y, cw, cs); label(ctx, g.join(""), x + cw / 2, y + cs * 0.4, c.text, "center", 15); label(ctx, S.ph(g), x + cw / 2, y + cs * 0.72, c.muted, "center", 10);
       });
       const cnt = {}; cells.forEach((g) => { const f = S.ph(g); cnt[f] = (cnt[f] || 0) + 1; });
       const gcnt = {}; cells.forEach((g) => { const k = g.join(""); gcnt[k] = (gcnt[k] || 0) + 1; });
-      return { html: row(T("Seçenekler (1 / 2 / 3)", "Options (1 / 2 / 3)"), T("anne: ", "mother: ") + S.names.join(" / ") + " · " + T("baba: ", "father: ") + (S.namesB || S.names).join(" / ")) +
-        row(key(c.bad) + T("Anne", "Mother"), ma.join("")) + row(key(c.accent) + T("Baba", "Father"), pa.join("")) +
+      return { html: row(key(c.bad) + T("Anne", "Mother"), ma.join("")) + row(key(c.accent) + T("Baba", "Father"), pa.join("")) +
         row(T("Genotip oranı", "Genotype ratio"), Object.entries(gcnt).map(([k, v]) => k + " " + v + "/4").join(" · ")) + row(T("Fenotip oranı", "Phenotype ratio"), Object.entries(cnt).map(([k, v]) => k + " " + v + "/4").join(" · ")),
         note: T("Her ebeveyn bir gen çiftinden yalnızca birini gamete verir (ayrılma ilkesi); Punnett karesi olası birleşmeleri eşit olasılıkla gösterir. A ve B alelleri birbirine karşı eş baskın, 0'a karşı baskındır. Renk körlüğü X kromozomunda çekinik taşındığı için erkeklerde daha sık görülür.",
           "Segregation; codominance in ABO; X-linked recessive traits are commoner in males.") };

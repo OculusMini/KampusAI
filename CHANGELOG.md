@@ -1,3 +1,13 @@
+# 1.99.9
+
+30 Aralık 2026'da GitHub'da Windows ve Android için yayınlandı.
+
+- Deney Laboratuvarı artık Ders çalış başlığında. Sanal Deneyler, Deney Kataloğu ve Hesaplamalı Modeller sayfanın üstünde üç sekme olarak durur. Bir deney açılınca önce deneyin kendisi, altında rehberi görünür.
+- Telefon görünümü baştan düzenlendi: üst ve alt çubuk saatin ve gezinme çizgisinin altında kalmaz, alt çubuk bilgisayardaki beş sayfayı aynı sırayla gösterir. Küçük, büyük ve yan çevrilmiş ekranlarda yazılar sığar. "Yapay zekâya sor" küçük bir simgeye dönüştü.
+- Telefonda deney düğmeleri çizimin üstünü kapatmaz.
+- Ana ekranda yapay zekâ modelinin adı yalnız dokununca görünür.
+- Bütün sayfalar, deneyler ve oyunlar tek tek gözden geçirildi: gün adları, yüzde ve ondalık sayı yazımı, formüllerdeki Türkçe alt simgeler, grafik eksenleri, taşan ve bölünen yazılar düzeltildi. Kalıtım deneyinde genotipler artık adıyla seçilir.
+
 # 1.99.8
 
 30 Aralık 2026'da GitHub'da Windows ve Android için yayınlandı.

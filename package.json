@@ -1,7 +1,7 @@
 {
   "name": "kampusai-web",
   "private": true,
-  "version": "1.99.8",
+  "version": "1.99.9",
   "scripts": {
     "build": "node tools/build-web.mjs dist/web",
     "test:build-config": "node tools/build-config-check.mjs",
@@ -120,6 +120,7 @@
     "test:refinement-ui": "node tools/refinement183-ui-check.mjs",
     "test:yks-learning-ui": "node tools/yks-learning-ui-check.mjs",
     "test:online-classroom-ui": "node tools/online-classroom-ui-check.mjs",
+    "test:phone-layout-ui": "node tools/phone-layout-ui-check.mjs",
     "test:group:navigation": "node tools/navigation170-check.mjs && node tools/desktop-workspace-ui-check.mjs && node tools/release190-ui-check.mjs && node tools/mobile-glass-ui-check.mjs",
     "test:group:teacher": "node tools/teacher-mode-check.mjs && node tools/teacher-application-ui-check.mjs",
     "test:group:layout": "node tools/all-features-ui-check.mjs && node tools/glass-platform-check.mjs && node tools/learning-hubs-ui-check.mjs"

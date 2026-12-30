@@ -9,7 +9,7 @@ try {
  assert.deepEqual(await page.locator('#desktopNav a').evaluateAll(els=>els.map(a=>a.hash)),['#/konular','#/bilim-lab','#/','#/bugun','#/program']);
  assert.ok(await page.locator('#desktopNav a').nth(2).evaluate(el=>el.classList.contains('desktop-nav__link--ai')));
  assert.deepEqual(await page.locator('#sidebar .nav-category').evaluateAll(els=>els.map(g=>g.dataset.group)),['ai','study','practice','explore','track','classroom','tools']);
- assert.deepEqual(await page.locator('[data-group=study] .nav-group__body a').evaluateAll(els=>els.slice(0,3).map(a=>a.dataset.route)),['konular','cikmis-sorular','yazili']);
+ assert.deepEqual(await page.locator('[data-group=study] .nav-group__body a[data-route]').evaluateAll(els=>els.slice(0,3).map(a=>a.dataset.route)),['konular','bilim-lab','cikmis-sorular']);
  assert.equal(await page.locator('[data-group=tools] .nav-group__body a').first().getAttribute('data-route'),'araclar');
  assert.equal(await page.locator('#sidebar a[href="#/odevler"]').count(),0);
  assert.equal(await page.locator('#sidebar a[data-route=odak]').count(),0);

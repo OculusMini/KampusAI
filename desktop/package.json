@@ -2,7 +2,7 @@
   "name": "ders-asistani",
   "productName": "KampusAI",
   "desktopName": "kampusai.desktop",
-  "version": "1.99.8",
+  "version": "1.99.9",
   "kampusaiAutoUpdate": false,
   "description": "KampüsAI: ders programı, konu anlatımı, deneme takibi ve yapay zeka asistanı",
   "author": {

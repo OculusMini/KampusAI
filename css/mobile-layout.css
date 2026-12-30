@@ -128,7 +128,6 @@
     text-align: center;
   }
 
-  #tabbar .tabbar__item > span:last-child { white-space: normal; overflow-wrap: anywhere; }
   #tabbar .tabbar__item.is-active {
     border-color: var(--phone-edge);
     color: var(--accent-text);
@@ -559,11 +558,6 @@
     .ais-status #aisStatusText { flex: 1 1 calc(100% - 30px); }
     .ais-status > .btn { width: 100%; justify-content: center; }
   }
-  @media (max-width: 360px) {
-    #tabbar { gap: 2px; padding-inline: 4px; }
-    #tabbar .tabbar__item { padding-inline: 0; font-size: 10.2px; letter-spacing: -.01em; }
-    #tabbar .tabbar__item > span:last-child { overflow-wrap: normal; }
-  }
   .qs__row { min-width: 0; gap: 8px; flex-wrap: wrap; padding-block: 8px; }
   .qs__row > span { flex: 1 1 100%; }
   .lang-switch { max-width: 100%; flex-wrap: wrap; }
@@ -595,7 +589,7 @@
   }
   #view :is(input,select,textarea) { font-size: 16px; }
   #view :is(.lab-tile__title,.lab-tile__desc,.hub-tile__title,.hub-tile__desc) { overflow-wrap: anywhere; }
-  .modal--settings { width: min(100vw - 16px, 720px); max-height: calc(100dvh - 16px); }
+  .modal--settings { max-height: calc(var(--app-h, 100dvh) - max(24px, var(--ui-safe-top, 0px) + 8px)); }
   .modal--settings .modal__body { padding: 12px; }
   .modal--settings .settings-jumps { position: sticky; top: -1px; z-index: 2; }
 }
@@ -644,4 +638,92 @@
   #view .net-table :is(th, td):nth-child(2) { width: 11%; }
   #view .net-table :is(th, td):is(:nth-child(3), :nth-child(4)) { width: 18%; }
   #view .net-table .num .input { width: 100%; min-width: 0; padding-inline: 4px; text-align: center; }
+}
+
+/* ---- Telefon: her ekran boyunda aynı düzen ---- */
+@media (max-width: 860px) {
+  /* Sistem çizgisinin arkasında alt çubuğun rengi sürer. */
+  #app { background-image: linear-gradient(to top, var(--phone-surface) var(--ui-safe-bottom, 0px), transparent 0); }
+  .topbar { height: 56px; min-height: 56px; }
+  /* Kaydırma çubuğu içeriği sola itmez. */
+  #view { scrollbar-width: none; }
+  #view::-webkit-scrollbar { width: 0; height: 0; }
+
+  /* Alt çubuk: simgeler ve tek satırlık adlar hep aynı hizada */
+  #tabbar { min-height: 60px; gap: 2px; padding: 4px max(4px, calc((100vw - 560px) / 2)); }
+  #tabbar .tabbar__item { justify-content: flex-start; gap: 2px; min-height: 52px; padding: 5px 0 3px; font-size: clamp(10.5px, 3.05vw, 12.5px); }
+  #tabbar .tabbar__item > span:first-child, #tabbar .tabbar__item > .ico:first-child { display: grid; place-items: center; flex: none; height: 28px; }
+  #tabbar .tabbar__item > span:last-child { max-width: 100%; white-space: nowrap; line-height: 1.3; }
+  #tabbar .tabbar__item.is-active .ico { transform: none; }
+  #tabbar .tabbar__fab { gap: 2px; }
+  #tabbar .tabbar__fab-btn { width: 40px; height: 28px; }
+
+  /* "Yapay zekâya sor" başlığın sağında tek simge: her sayfada bir satır yer açar. */
+  #view .context-chat-entry { position: absolute; top: 0; inset-inline-end: 0; margin: 0 !important; width: auto !important; }
+  #view .context-chat-entry__button { width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; justify-content: center; border-radius: 50% !important; color: var(--accent-text); }
+  #view .context-chat-entry__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #view :is(.page-head, .science-lab-head, .page):has(> .context-chat-entry, > .page-head__actions > .context-chat-entry) { position: relative; }
+  #view .page-head__actions:has(> .context-chat-entry:only-child) { display: contents !important; }
+  #view :is(.page-head, .science-lab-head):has(.context-chat-entry) h1, #view h1:has(+ .context-chat-entry), #view .page:has(> .context-chat-entry) > .crumbs:first-child { padding-inline-end: 54px; min-height: 44px; display: flex; align-items: center; flex-wrap: wrap; }
+}
+
+@media (max-width: 860px) {
+  #view .science-lab-experiments .page { padding-inline: 0; padding-top: 0; }
+  #view .science-lab-experiments .page-head h2 { display: none; }
+  #view .science-model-tabs { flex-wrap: nowrap; margin-inline: calc(var(--phone-gutter) * -.5); padding: 4px calc(var(--phone-gutter) * .5); overflow-x: auto; scrollbar-width: none; }
+  #view .science-model-tabs::-webkit-scrollbar { display: none; }
+  #view .science-model-tabs .btn { flex: 0 0 auto; white-space: nowrap; }
+  #view .workspace-step:not(:has(> p)) > b { grid-row: 1 / span 2; }
+  :root #view .page-guide > details > summary { gap: 8px; width: fit-content; }
+}
+
+@media (max-width: 600px) {
+  /* Araç kartları: numara, ad ve ok tek satırda; kartın tamamı bağlantı */
+  #view .workspace-steps .workspace-step--tool { grid-template-columns: 36px minmax(0, 1fr) 20px; grid-template-rows: auto auto; gap: 2px 12px; min-height: 0; padding: 13px 14px; align-items: center; }
+  #view .workspace-steps .workspace-step--tool > p { font-size: .84rem; line-height: 1.45; }
+  #view .workspace-steps .workspace-step--tool > .workspace-step__cta { grid-column: 3; grid-row: 1 / span 2; justify-content: center; width: auto; min-height: 0; margin: 0; padding: 0; border: 0 !important; background: none !important; color: var(--accent-text) !important; font-size: 0; }
+  #view .workspace-steps .workspace-step--tool > .workspace-step__cta > * { font-size: 1.05rem; }
+  /* Deney: düğmeler ve ipucu çizimin üstünü kapatmaz, altına ve üstüne dizilir */
+  #view .discovery { padding-top: 14px; }
+  #view .discovery > .hint + .notice { margin-top: 12px; }
+  .lab__stage { display: flex; flex-direction: column; gap: 6px; }
+  .lab__stage > .lab__mode { position: static; order: -1; align-self: flex-end; }
+  .lab__3d:not(.is-ar) .lab__3dhint { position: static; padding: 6px 10px; border-radius: 0; background: var(--surface-solid); color: var(--muted); text-align: center; }
+  .lab__read > div > span { flex: none; max-width: 55%; }
+  #view .week-stats .stat__value { font-size: clamp(18px, 5.4vw, 24px) !important; white-space: nowrap; }
+  #view .page-head__actions > .btn { flex-basis: 11rem; }
+  #view .field .select { white-space: nowrap; text-overflow: ellipsis; }
+  #view .page > .context-chat-entry { inset-inline-end: var(--phone-gutter); }
+  #view .page-head:has(.context-chat-entry) .crumbs { padding-inline-end: 54px; }
+  #view .page-head__actions > .btn--primary:nth-child(3):not(:nth-last-child(n+3)) { grid-column: 1 / -1; }
+  #view .home { padding-top: 14px; }
+  #view .home__brand { width: 52px; height: 52px; margin-bottom: 10px; }
+}
+
+/* Yan çevrilmiş telefon: çubuklar incelir, içerik yer kazanır. */
+@media (max-width: 860px) and (max-height: 480px) {
+  .topbar { height: 48px; min-height: 48px; }
+  #tabbar { min-height: 46px; padding-block: 1px; }
+  #tabbar .tabbar__item { flex-direction: row; justify-content: center; align-items: center; gap: 6px; min-height: 44px; padding-block: 0; font-size: 12px; }
+  #tabbar { grid-template-columns: 1fr 1fr 1.35fr 1fr 1fr; }
+  #tabbar .tabbar__fab-btn { width: 32px; }
+}
+
+/* Geniş ama alçak ekran (yan çevrilmiş büyük telefon): yan panel sıkışır, altı başlık birden görünür. */
+@media (min-width: 861px) and (max-height: 480px) {
+  #app #sidebar { margin: 6px 4px 6px 6px; padding: 8px 8px 6px; }
+  #app #sidebar .sidebar__head { min-height: 36px; margin: 0; padding-block: 0; }
+  #app #sidebar .nav-filter { display: none; }
+  #app #sidebar .sidebar-profile { min-height: 40px; margin: 0 0 4px; padding-block: 2px; }
+  #app #sidebar .nav { gap: 1px; }
+  #app #sidebar .nav-category .nav-group__head { min-height: 40px; padding-block: 2px; }
+  #app #sidebar .nav-category .nav-category__icon { width: 30px; height: 30px; }
+  .topbar { height: 52px !important; }
+}
+
+@media (max-width: 380px) {
+  #view .guided-grade { gap: 6px; }
+  #view .guided-grade > span { flex-basis: 100%; }
+  #view .guided-grade .btn { flex: 1 1 0; padding-inline: 0; }
+  #view .page-head__actions > * { flex-basis: 8rem; }
 }

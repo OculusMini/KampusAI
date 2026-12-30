@@ -87,7 +87,8 @@
   // İlk kontrol bitmeden varsayılan modelin adı gösterilmez; gerçek bağlantı belli olunca yazılır.
   const connecting = () => status.state === "unknown" || !status.engine;
   const waitingText = () => status.state === "unknown" ? App.i18n.pick("Bağlanıyor…", "Connecting…", "Verbindet…") : App.i18n.pick("Model seç", "Choose model", "Modell wählen");
-  const modelText = () => connecting() ? waitingText() : shortModel(curCfg().chatModel);
+  // Ana ekranda model adı yazmaz; adı düğmeye ya da durum satırına dokununca görünür.
+  const modelText = () => connecting() ? waitingText() : App.i18n.pick("Model", "Model", "Modell");
   const connectionText = () => connecting() ? "" : engineName() + " · " + shortModel(curCfg().chatModel);
   /** Yazmadan önce görünen satır: soruyla birlikte ne gönderilir, cevap nasıl verilir */
   const contextText = () => (useData ? App.i18n.pick("Soruna ek olarak ilgili notların, programın ve denemelerin kullanılır", "Uses your question plus related notes, schedule and exams", "Nutzt deine Frage und passende Notizen, Plan und Prüfungen")
@@ -110,7 +111,7 @@
 
   function capabilityHtml() {
     return '<details class="ai-capability" data-ai-capability title="' + esc(statusText()) + '"><summary><span class="dot dot--' + dotClass() + '" data-ai-dot></span><strong data-ai-cap-status>' + esc(capabilityStatus()) +
-      '</strong><small data-ai-cap-model>' + esc(capabilityModel()) + '</small>' + App.icon("chevronD") + '</summary>' +
+      '</strong>' + App.icon("chevronD") + '</summary><p class="ai-capability__model" data-ai-cap-model>' + esc(capabilityModel()) + '</p>' +
       '<div class="ai-capability__grid"><section><h3>' + esc(t("ai.cap.offlineTitle")) + '</h3><ul><li>' + esc(t("ai.cap.calculators")) + '</li><li>' + esc(t("ai.cap.curriculum")) + '</li><li>' + esc(t("ai.cap.mistakes")) + '</li></ul></section>' +
       '<section><h3>' + esc(t("ai.cap.connectedTitle")) + '</h3><ul><li>' + esc(t("ai.cap.chat")) + '</li><li>' + esc(t("ai.cap.questions")) + '</li><li>' + esc(t("ai.cap.explanations")) + '</li></ul></section></div></details>';
   }
@@ -147,7 +148,7 @@
   }
 
   const shortModel = (m) => String(m || "").replace(/:latest$/, "");
-  const modelLabel = () => App.i18n.pick("Model seç", "Choose model", "Modell wählen") + ": " + modelText();
+  const modelLabel = () => App.i18n.pick("Model seç", "Choose model", "Modell wählen") + (status.state === "unknown" ? ": " + waitingText() : "");
 
   // Çapraz kontrol cevaptan sonra biter; aynı sohbetin başka kopyası kaydedilse de sonuç kaybolmasın
   const crossDone = new Map(), crossBusy = new Set();

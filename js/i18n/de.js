@@ -8,6 +8,7 @@ Object.assign(App.uiLocales.de, {"Check and correct answers": "Antworten prüfen
 
 App.uiLocales.de["Could not save. Check available storage and retry."]="Speichern fehlgeschlagen. Prüfe den freien Speicher und versuche es erneut.";
 App.locales.de["nav.tab.documents"] = "Dokum.";
+Object.assign(App.locales.de, {"nav.tab.lab":"Labor","nav.tab.labFull":"Experimentierlabor","nav.tab.schedule":"Plan"});
 
 Object.assign(App.uiLocales.de, {"AI connection centre": "KI-Verbindungszentrale", "Learning evidence report": "Lernnachweise", "Diagnose and test your connection": "Verbindung prüfen und testen", "Independent success and delayed checks": "Selbstständiger Erfolg und spätere Überprüfungen", "Diagnose connection": "Verbindung prüfen"});
 App.locales.de["teacher.entry"] = "Lehrermodus";

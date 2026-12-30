@@ -5,7 +5,7 @@
   const T = (tr, en, de) => App.i18n.pick(tr, en, de);
   const warning = () =>
     T(
-      "Bilgilendirme: İçerikler, AI yanıtları, okunan el yazısı ve değerlendirmeler hata içerebilir; kesin doğruluk veya not garantisi vermez. Kaynak ve öğretmeninle kontrol et.",
+      "Bilgilendirme: İçerikler, AI yanıtları, okunan el yazısı ve değerlendirmeler hata içerebilir; kesin doğruluk veya not garantisi vermez. Kaynaklardan ve öğretmeninden kontrol et.",
       "Information: content, AI answers, handwriting recognition and assessments may be wrong; accuracy or grades are not guaranteed. Check sources and your teacher.",
     );
   const field = (id, label, body) =>

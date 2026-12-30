@@ -82,6 +82,9 @@ select:focus-visible {outline:2px solid var(--accent-text);outline-offset:2px;}
  select:not([multiple]):not([size]),select[size="1"] {appearance:base-select;background-image:none;align-items:center;gap:10px;padding-inline-end:12px;}
  select:not([multiple]):not([size])::picker(select),select[size="1"]::picker(select) {appearance:base-select;background:var(--surface-solid);color:var(--text);border:1px solid var(--border-strong);border-radius:12px;box-shadow:var(--shadow);padding:6px;margin-block:6px;max-block-size:min(360px,60dvh);overflow:auto;}
  select::picker-icon {color:var(--muted);margin-inline-start:auto;}
+ /* Uzun seçenek adları: yerleşik görünüm metni tek satırda keser, okunu yerinde tutar */
+ @media (max-width: 860px) { .discovery select:not([multiple]):not([size]), #view select.select:not([multiple]):not([size]) {appearance:auto;} }
+ .discovery select:not([multiple]):not([size]) {display:flex;overflow:hidden;}
  select option {padding:10px 12px;min-height:40px;border-radius:8px;white-space:normal;overflow-wrap:anywhere;}
  select option:checked {background:var(--accent-soft);color:var(--accent-text);font-weight:600;}
  select option:where(:hover,:focus-visible) {background:var(--surface-hover);outline:1px solid var(--border-strong);outline-offset:-1px;}

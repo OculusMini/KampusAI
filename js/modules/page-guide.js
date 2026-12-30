@@ -56,7 +56,7 @@
     if (!page || !r.name || r.name === 'rehber' || page.querySelector('.page-guide')) return;
     const tool = App.hub && App.hub.TOOLS.find((x) => x[0] === r.name), info = GUIDE[r.name];
     if (!tool && !info) return;
-    const title = tool ? Array.isArray(tool[2]) ? T.apply(null, tool[2]) : App.t(tool[2]) : document.title.split(' — ')[0];
+    const title = tool ? Array.isArray(tool[2]) ? T.apply(null, tool[2]) : App.t(tool[2]) : document.title.split(' — ')[0].replace(' · ' + App.t('appName'), '');
     const text = info ? T(info[0], info[1]) : tool ? T.apply(null, tool[3]) : '';
     const box = document.createElement('div'); box.className = 'page-guide';
     const related = info ? info.slice(2) : ['rehber'];

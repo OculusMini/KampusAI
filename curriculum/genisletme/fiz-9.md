@@ -12,7 +12,7 @@ Alt dallar kesin duvarlarla ayrılmaz; tek bir araçta birçok dal birlikte çal
 @@ 9/fizik/u1/k3
 ## Bilgi Birikerek Büyür
 %% zaman | Fiziğin dönüm noktaları | 1021 dolayı: İbnü'l-Heysem, Kitabü'l-Menâzır ; 1206: Cezerî, otomatlar kitabı ; 1687: Newton, Principia ; 1865: Maxwell, elektromanyetizma ; 1905: Einstein, özel görelilik ; 1979: Abdus Salam, Nobel ; 2012: Higgs bozonunun gözlenmesi
-Newton'un "Daha uzağı gördüysem devlerin omuzlarında durduğum içindir." anlamındaki sözü birikimi anlatır. İbnü'l-Heysem, görmeyi deneyle açıklayan ve optik çalışmalarıyla Avrupa'yı etkileyen öncülerdendir. **Feza Gürsey** simetri, **Asım Orhan Barut** temel parçacık çalışmalarıyla tanınır.
+Newton'ın "Daha uzağı gördüysem devlerin omuzlarında durduğum içindir." anlamındaki sözü birikimi anlatır. İbnü'l-Heysem, görmeyi deneyle açıklayan ve optik çalışmalarıyla Avrupa'yı etkileyen öncülerdendir. **Feza Gürsey** simetri, **Asım Orhan Barut** temel parçacık çalışmalarıyla tanınır.
 ** Bilim, farklı kültürlerin katkısıyla ilerler.
 @@ 9/fizik/u1/k4
 ## Kurumlar ve Çalışma Alanları

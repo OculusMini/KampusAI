@@ -18,7 +18,7 @@ for (const f of ["js/data/tool-categories.js", "js/core/workspace-navigation.js"
 assert.equal(App.toolCategories.groups.length, 7);
 const routes = App.toolCategories.groups.flatMap((g) => g.routes);
 assert.equal(new Set(routes).size, routes.length);
-assert.equal(App.toolCategories.groupFor("ph/session").id, "explore");
+assert.equal(App.toolCategories.groupFor("ph/session").id, "study");
 assert.equal(App.toolCategories.groupFor("duello").id, "practice");
 const F = App.aiFavorites;
 assert.equal(F.tools.length, 12);

@@ -414,7 +414,7 @@
       ctx.fillStyle = c.grid; ctx.fillRect(bx - 50 + Math.sin(2 * Math.PI * p.f * t) * 4, base, 100, 6);
       ctx.strokeStyle = c.text; ctx.lineWidth = 2;
       for (let i = 0; i < 6; i++) { const y = base - i * 28, s1 = sway * (i / 5) ** 1.5, s2 = sway * ((i + 1) / 5) ** 1.5; ctx.strokeRect(bx - 22 + s1, y - 28, 44, 28); void s2; }
-      return { html: row(T("Genlik büyütmesi", "Amplification"), "×" + fmt(A(p.f), 1)) + row(T("Tepe (rezonans)", "Peak"), "×" + fmt(Amax, 1) + " @ " + fmt(p.f0, 2) + " Hz"),
+      return { html: row(T("Genlik büyütmesi", "Amplification"), "×" + fmt(A(p.f), 1)) + row(T("Tepe (rezonans)", "Peak"), "×" + fmt(Amax, 1) + " (" + fmt(p.f0, 2) + " Hz)"),
         note: T("Zorlayıcı frekans sistemin doğal frekansına eşit olunca enerji en verimli aktarılır ve genlik çok büyür: rezonans. Depremde binalar, köprüler; salıncağı doğru anda itmek; radyonun istasyon seçmesi bu olaydır.",
           "When the driving frequency equals the natural one, amplitude grows a lot: resonance.") };
     }
@@ -820,7 +820,7 @@
           const ang = s / 0.09; ctx.strokeStyle = c.text; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 8 * Math.cos(ang), y + 8 * Math.sin(ang)); ctx.stroke(); }
         return [nm, k, col, tf, acc];
       });
-      return { done: res.every((r) => t >= r[3]), html: res.map(([nm, k, col, tf, acc]) => row(key(col) + nm + (k ? " (I = " + (k === 0.4 ? "⅖" : k === 0.5 ? "½" : "1") + "·mr²)" : ""), fmt(tf, 2) + " s · a = " + fmt(acc, 2))).join(""),
+      return { done: res.every((r) => t >= r[3]), html: res.map(([nm, k, col, tf, acc]) => row(key(col) + nm + (k ? " (I = " + (k === 0.4 ? "⅖·" : k === 0.5 ? "½·" : "") + "mr²)" : ""), fmt(tf, 2) + " s · a = " + fmt(acc, 2))).join(""),
         note: T("Yuvarlanan cisimde potansiyel enerji hem ötelenme hem dönme kinetik enerjisine paylaşılır: mgh = ½mv² + ½Iω². Eylemsizlik momenti büyüdükçe dönmeye giden pay artar, cisim yavaşlar. Sonuç kütleye ve yarıçapa bağlı değildir.",
           "mgh = ½mv² + ½Iω². Larger moment of inertia means slower descent; mass and radius don't matter.") };
     }

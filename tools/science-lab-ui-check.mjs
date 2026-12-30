@@ -59,8 +59,8 @@ try {
     el.dispatchEvent(new Event('input',{bubbles:true}));
   });
   await page.locator('#scienceModelForm').evaluate(form=>form.requestSubmit());
-  await page.waitForFunction(()=>document.querySelector('#scienceModelResult')?.textContent.includes('2.0000 s'));
-  assert.match(await page.locator('#scienceModelResult').innerText(),/2.0000 s/);
+  await page.waitForFunction(()=>document.querySelector('#scienceModelResult')?.textContent.includes('2 s'));
+  assert.match(await page.locator('#scienceModelResult').innerText(),/: 2 s/);
   const [csvFile]=await Promise.all([
     page.waitForEvent('download',{timeout:10000}),
     page.locator('#scienceModelCSV').click({timeout:10000})

@@ -76,7 +76,9 @@
     const bar = st.typed ? '<div class="err-bar">' + ERR_TYPES.filter((k) => st.counts[k]).map((k) =>
       '<span style="--c:' + ERR[k].color + ";flex:" + st.counts[k] + '" title="' + esc(t("mis.err." + k) + ": " + st.counts[k]) + '"></span>').join("") + "</div>" : "";
     const rows = st.typed ? '<div class="err-rows">' + ERR_TYPES.filter((k) => st.counts[k]).sort((a, b) => st.counts[b] - st.counts[a]).map((k) => {
-      const where = st.bySubject[k].slice(0, 2).map(([s, n]) => s.split(" · ").pop() + " (" + n + ")").join(", ");
+      const perLesson = {};
+      st.bySubject[k].forEach(([s, n]) => { const lesson = s.split(" · ").pop(); perLesson[lesson] = (perLesson[lesson] || 0) + n; });   // 10. ve 11. sınıf Fizik tek "Fizik" olur
+      const where = Object.entries(perLesson).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([s, n]) => s + " (" + n + ")").join(", ");
       return '<div class="err-row"><i style="--c:' + ERR[k].color + '"></i><b>' + esc(t("mis.err." + k)) + '</b><span class="err-row__n">' + st.counts[k] + " · %" + Math.round(st.counts[k] / st.typed * 100) + "</span>" +
         (where ? '<span class="hint">' + esc(where) + "</span>" : "") + "</div>";
     }).join("") + "</div>" : '<p class="hint">' + esc(t("mis.err.none")) + "</p>";

@@ -40,7 +40,7 @@ try {
   assert.equal(await page.locator('#tabbar .is-active').getAttribute('href'), '#/bugun');
   await go("araclar");
   await page.waitForTimeout(650);
-  assert.equal(await page.locator('#tabbar .is-active').getAttribute('href'), '#/araclar');
+  assert.equal(await page.locator('#tabbar .is-active').count(), 0);
   assert.equal(await page.locator('.motion-liquid').isVisible(), false);
   assert.equal(
     await page.locator(".motion-liquid").getAttribute("aria-hidden"),

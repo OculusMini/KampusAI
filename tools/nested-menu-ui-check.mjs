@@ -10,7 +10,7 @@ try{
  const active=()=>page.locator('#sidebar a.nav__item.is-active[data-route]').evaluateAll(x=>x.map(a=>a.dataset.route));
  const open=()=>page.locator('#sidebar .nav-group:not(.is-closed)').evaluateAll(x=>x.map(g=>g.dataset.group));
  const heads=()=>page.locator('#sidebar .nav-group__head:visible').allInnerTexts();
- const GROUPS={ai:['','soru-asistani','video','bana-ogret','kavram','dinle-konus'],study:['konular','cikmis-sorular','yazili','formuller','siniflarim','odevlerim'],practice:['tekrar','denemeler','oyunlar'],explore:['bilim-lab','modeller','dunya-tarih'],track:['bugun','program','gelisimim','hedefim','panel'],tools:['araclar','hesaplar','rehber','ogretmen-basvuru','hakkinda']};
+ const GROUPS={ai:['','soru-asistani','video','bana-ogret','kavram','dinle-konus'],study:['konular','bilim-lab','cikmis-sorular','yazili','formuller','siniflarim','odevlerim'],practice:['tekrar','denemeler','oyunlar'],explore:['modeller','dunya-tarih'],track:['bugun','program','gelisimim','hedefim','panel'],tools:['araclar','hesaplar','rehber','ogretmen-basvuru','hakkinda']};
  const HEADS=['Yapay zekâ','Ders çalış','Pratik yap','Haritalar ve 3B','Planla ve izle','Yardım ve ayarlar'],groupOf=r=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(r));
  assert.deepEqual((await heads()).map(x=>x.trim()),HEADS,'exactly six headings');
  assert.equal(await page.locator('#sidebar nav.nav > a.nav__item').count(),0,'every page lives under a heading');
@@ -35,7 +35,7 @@ try{
  await page.evaluate(()=>App.theme.set('dark'));assert.ok((await page.locator('#sidebar').boundingBox()).x>=8,'the panel floats');
  // Bütün bölümler: her alt sayfa üstteki sekmeden açılır ve işaretlenir
  const menu=await page.evaluate(()=>[...App.navigationLayout.subs].map(([id,{items}])=>[id,items.map(x=>x[0])]));
- assert.deepEqual(menu.map(x=>x[0]).sort(),['dinle-konus','dunya-tarih','gelisimim','hedefim','hesaplar','oyunlar','program','soru-asistani','tekrar']);
+ assert.deepEqual(menu.map(x=>x[0]).sort(),['bilim-lab','dinle-konus','dunya-tarih','gelisimim','hedefim','hesaplar','oyunlar','program','soru-asistani','tekrar']);
  let pages=0;
  for(const [id,routes] of menu)for(const route of routes){
   // Sesli öğretmen sayfa değil, asistanın üstünde açılan penceredir.

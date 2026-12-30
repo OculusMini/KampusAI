@@ -121,7 +121,7 @@
     "Düşey yukarı atış": ["Vertical upward throw","Senkrechter Wurf nach oben"],
     "Yatay atış": ["Horizontal throw","Waagerechter Wurf"],
     "Eğik atış": ["Projectile motion","Schräger Wurf"],
-    "Newton'un ikinci yasası": ["Newton's second law","Zweites Newtonsches Gesetz"],
+    "Newton'ın ikinci yasası": ["Newton's second law","Zweites Newtonsches Gesetz"],
     "Sürtünme kuvveti": ["Friction force","Reibungskraft"],
     "Limit hız": ["Terminal velocity","Grenzgeschwindigkeit"],
     "Düzgün çembersel hareket": ["Uniform circular motion","Gleichförmige Kreisbewegung"],

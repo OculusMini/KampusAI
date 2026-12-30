@@ -41,11 +41,11 @@ try {
   await page.evaluate(id=>App.favorites.open("ai:"+id),id);
   assert.match(await page.inputValue("#composer textarea"), /Notumu koru/);
   assert.match(await page.inputValue("#composer textarea"), /Benim için/);
-  await page.evaluate(() => App.router.go("araclar/explore"));
-  await page.waitForSelector("[data-hub-category=explore]");
+  await page.evaluate(() => App.router.go("araclar/study"));
+  await page.waitForSelector("[data-hub-category=study]");
   assert.equal(
     await page
-      .locator("[data-hub-category=explore]")
+      .locator("[data-hub-category=study]")
       .getAttribute("aria-pressed"),
     "true",
   );

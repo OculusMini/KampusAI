@@ -89,6 +89,13 @@ mark.cloze-ans { padding: 1px 4px; border-radius: 5px; background: color-mix(in 
 .lab__cv { display: block; width: 100%; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--surface-solid) 70%, transparent); border: 1px solid var(--border); touch-action: pan-y; }
 .lab__play { display: flex; gap: 8px; margin-top: 8px; }
 .lab__side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+/* Geniş ekranda ayarlar çizimin yanında durur; sesli düğmeler çizimin altındadır */
+@media (min-width: 1200px) {
+  .lab { grid-template-rows: auto 1fr; }
+  .lab > .lab__side { grid-column: 2; grid-row: 1 / span 2; }
+  .lab > .lab__son { grid-column: 1; grid-row: 2; }
+}
+@media (max-width: 1199px) { .lab { grid-template-columns: minmax(0, 1fr); } }
 .lab__ctrls { display: flex; flex-direction: column; gap: 12px; }
 .lab-ctl { display: flex; flex-direction: column; gap: 4px; }
 .lab-ctl__top { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--text-2); }

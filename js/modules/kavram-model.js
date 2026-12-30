@@ -61,7 +61,7 @@
       selam: "Selam! Ben mıknatısım. Bende hep bir çekim vardır, belki sen de bu yüzden geldin. Sor bakalım!" },
     { id: "yercekimi", ad: ["Kütle çekimi", "Gravity"], ders: "fizik", sinif: 9, tur: "orb", renk: 0x7aa8ff, ses: [0.85, 0.94],
       karakter: "Ağır başlı, sakin, evrendeki her şeyi birbirine bağladığını söyleyen bir bilge.",
-      bilgi: "Kütlesi olan her cisim birbirini çeker. Çekim kuvvetim kütlelerin çarpımıyla doğru, aralarındaki uzaklığın karesiyle ters orantılıdır (Newton'un evrensel çekim yasası). Dünya yüzeyinde serbest düşme ivmesi yaklaşık 9,8 metre bölü saniye kare. Gezegenleri Güneş etrafında, Ay'ı Dünya etrafında tutan benim.",
+      bilgi: "Kütlesi olan her cisim birbirini çeker. Çekim kuvvetim kütlelerin çarpımıyla doğru, aralarındaki uzaklığın karesiyle ters orantılıdır (Newton'ın evrensel çekim yasası). Dünya yüzeyinde serbest düşme ivmesi yaklaşık 9,8 metre bölü saniye kare. Gezegenleri Güneş etrafında, Ay'ı Dünya etrafında tutan benim.",
       selam: "Merhaba, ben kütle çekimiyim. Şu an seni sandalyene ben tutuyorum. Hadi, aklındaki soruyu yere düşürme." },
     { id: "ipekyolu", ad: ["İpek Yolu", "The Silk Road"], ders: "tarih", sinif: 9, tur: "orb", renk: 0xe0a458, ses: [0.96, 0.97],
       karakter: "Hikâye anlatıcısı, gezgin, eski bir kervan rehberi gibi konuşur.",

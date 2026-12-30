@@ -140,7 +140,7 @@
   P("11", "u1/k1", "Düşey yukarı atış", r`t_{\text{çıkış}}=\frac{v_0}{g}\qquad h_{\max}=\frac{v_0^2}{2g}`, "Yukarı atılan cismin çıkış süresi ve maksimum yüksekliğinde.", "");
   P("11", "u1/k2", "Yatay atış", r`x=v_0\,t\qquad h=\frac{1}{2}g\,t^2`, "Yatay atılan cismin menzilini ve düşme süresini bulurken.", "Yatayda sabit hız, düşeyde serbest düşme");
   P("11", "u1/k2", "Eğik atış", r`R=\frac{v_0^2\sin 2\theta}{g}\qquad h_{\max}=\frac{v_0^2\sin^2\theta}{2g}\qquad t_u=\frac{2v_0\sin\theta}{g}`, "Açıyla atılan cismin menzili, yüksekliği ve uçuş süresinde (aynı seviyeye düşerse).", "Menzil 45°'de en büyüktür");
-  P("11", "u1/k3", "Newton'un ikinci yasası", r`\vec F_{\text{net}}=m\cdot\vec a`, "Cisme etki eden net kuvvetten ivmeyi bulurken.", "F: N; m: kg");
+  P("11", "u1/k3", "Newton'ın ikinci yasası", r`\vec F_{\text{net}}=m\cdot\vec a`, "Cisme etki eden net kuvvetten ivmeyi bulurken.", "F: N; m: kg");
   P("11", "u1/k4", "Sürtünme kuvveti", r`f_s=k\cdot N`, "Yüzeyde kayan cisme etki eden sürtünmeyi bulurken.", "k: sürtünme katsayısı; N: tepki kuvveti");
   P("11", "u1/k5", "Limit hız", r`F_{\text{direnç}}=k\,A\,v^2\;\Rightarrow\; v_{\text{limit}}=\sqrt{\frac{mg}{kA}}`, "Hava direnci ağırlığa eşitlendiğinde ulaşılan sabit hızda (paraşüt).", "A: kesit alanı");
   P("11", "u1/k6", "Düzgün çembersel hareket", r`v=\frac{2\pi r}{T}\qquad \omega=\frac{2\pi}{T}\qquad a_m=\frac{v^2}{r}\qquad F_m=\frac{mv^2}{r}`, "Çember üzerinde sabit süratle dönen cisimlerde.", "ω: açısal hız (rad/s)");

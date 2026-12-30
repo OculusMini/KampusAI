@@ -72,8 +72,8 @@ try {
   for (const width of [320, 390, 1024]) {
     await page.setViewportSize({width,height:850});
     await navigate(page, "bilim-lab");
-    assert.equal(await page.locator("#navSub-bilim-lab").count(), 0);
-    assert.equal(await page.locator(".lab-branch").count(), 3);
+    assert.equal(await page.locator("#navSub-bilim-lab").count(), 1);
+    assert.equal(await page.locator(".lab-branch").count(), 1);
     assert.equal(await page.locator('.science-lab a[href*="vatandas"]').count(), 0);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2), false);
     await navigate(page, "cikmis-sorular");

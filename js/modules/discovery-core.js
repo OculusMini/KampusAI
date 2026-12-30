@@ -12,7 +12,7 @@
     const hint = m ? pick(m[2], l[1] || m[2], l[3] || l[1] || m[2]) : pick("Ölç, modelle, açıkla ve kanıtını kaydet.", "Measure, model, explain and record your evidence.", "Messen, modellieren, erklären und Belege festhalten.");
     App.setTitle(title);
     view.innerHTML =
-      '<div class="page discovery"><a href="#/bilim-lab">← ' + esc(lab) + '</a><h1>' +
+      '<div class="page discovery"><h1>' +
       esc(title) +
       '</h1><p class="hint">' +
       esc(hint) +

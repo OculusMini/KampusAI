@@ -37,14 +37,14 @@
     if(params[0]==='katalog'){host.innerHTML='<div data-experiment-library></div>';return App.labs.render(host.firstElementChild,params.slice(1));}
     if(params[0]==='ph')return App.phMetre.render(host);
     if(params[0]==='ekosistem')return App.ekosistem.render(host);
-    host.innerHTML='<div class="science-lab-experiments">'+featured()+'<div data-experiment-library></div></div>';
+    host.innerHTML='<div class="science-lab-experiments"><div data-experiment-library></div></div>';
     return App.labs.render(host.querySelector('[data-experiment-library]'),params);
   }
   function overview(host, branch) {
-    host.innerHTML = '<div class="lab-branch-grid">' + branch.cards.map(([href, icon, label, desc]) =>
+    // Katalog ve modeller sayfanın üstündeki sekmelerdedir; kart yalnız başka sayfaya gidenler içindir.
+    host.innerHTML = (branch.id === 'sanal' ? featured() : '') + '<div class="lab-branch-grid">' + branch.cards.filter(([href]) => !href.startsWith('bilim-lab/')).map(([href, icon, label, desc]) =>
       '<a class="card lab-branch" href="#/' + href + '">' + App.icon(icon) + '<h2>' + esc(T(...label)) +
-      '</h2><p>' + esc(T(...desc)) + '</p></a>').join('') + '</div>' +
-      (branch.id === 'sanal' ? featured() : '');
+      '</h2><p>' + esc(T(...desc)) + '</p></a>').join('') + '</div>';
   }
   function models(host, id) {
     const M = App.scienceLabModel, ids = Object.keys(M.experiments);
@@ -88,7 +88,8 @@
         if (data.comparison) series.push({ pts: data.comparison.map(s => [s.t, s.y]), color: 'warn', dash: [7, 4] });
         App.lineChart($('#scienceModelChart'), series, { xName: def.axis, yName: def.unit });
         $('#scienceLegend').textContent = data.comparison ? T('Düz çizgi: başlangıç · Kesikli: ', 'Solid line: baseline · Dashed: ') + data.comparisonLabel : '';
-        out.textContent = T('İnceleme noktası: ', 'Probe: ') + data.probe.x.toPrecision(5) + ' ' + (id === 'polarization' ? '°' : 's') + ' → ' + data.probe.y.toPrecision(5) + ' ' + data.unit;
+        const num = value => String(Number(value.toPrecision(5))).replace('.', T(',', '.'));
+        out.textContent = T('İnceleme noktası: ', 'Probe: ') + num(data.probe.x) + (id === 'polarization' ? '°' : ' s') + ' → ' + num(data.probe.y) + ' ' + data.unit;
         $('#scienceModelStatus').textContent = T('201 kuramsal örnek hesaplandı.', '201 theoretical samples calculated.');
       } catch (e) { data = null; $('#scienceModelChart').hidden = true; out.textContent = ''; $('#scienceModelStatus').textContent = T('Geçerli aralıkta sonlu sayılar gir.', 'Enter finite numbers within the valid range.'); }
       host.querySelectorAll('.science-model-actions button').forEach(b => b.disabled = !data);
@@ -112,8 +113,8 @@
     const mode = params[0], detail = nested.get(mode);
     const branch = detail?.branch || branches.find(item => item.id === mode) || branches[0];
     view.innerHTML = '<div class="page science-lab"><header class="science-lab-head"><h1>' + esc(title()) +
-      '</h1>' + (detail ? '' : '<p>' + esc(T(...branch.label)) + '</p>') + '</header>' + (detail ? '<a class="btn btn--sm" href="#/bilim-lab/' + branch.id + '">' + App.icon('arrowLeft') +
-        esc(T('Bölüme dön', 'Back to section', 'Zurück zum Bereich')) + '</a>' + accuracyInfo(mode) : '') +
+      '</h1>' + (detail ? '' : '<p>' + esc(T(...branch.label)) + '</p>') + '</header>' + (detail ? (mode === 'deneyler' && params[1] ? '<a class="btn btn--sm science-lab-back" href="#/bilim-lab/deneyler">' + App.icon('arrowLeft') +
+        esc(T('Bölüme dön', 'Back to section', 'Zurück zum Bereich')) + '</a>' : '') + accuracyInfo(mode) : '') +
       '<div class="science-lab-content"></div></div>';
     const host = view.querySelector('.science-lab-content');
     let cleanup;
@@ -125,7 +126,7 @@
     host.querySelectorAll('h1').forEach(el => { const h = document.createElement('h2'); h.className = el.className; h.textContent = el.textContent; el.replaceWith(h); });
     const isExperiment = detail && (mode !== 'deneyler' || !!host.querySelector('#labHost') || ['ph','ekosistem'].includes(params[1]));
     let guideCleanup;
-    if (isExperiment) { const panel=document.createElement('section'); panel.className='card lab-inquiry'; if (matchMedia('(max-width: 860px)').matches) host.after(panel); else host.before(panel); /* telefonda önce deney, altında rehber */ const resolved = mode==='modeller' ? (Object.hasOwn(App.scienceLabModel.experiments, params[1] || '') ? params[1] : Object.keys(App.scienceLabModel.experiments)[0]) : params.slice(1).join('/'); guideCleanup=App.labInquiry.mount(panel,host,mode+'/'+resolved); }
+    if (isExperiment) { const panel=document.createElement('section'); panel.className='card lab-inquiry'; host.after(panel); /* önce deney, altında rehber */ const resolved = mode==='modeller' ? (Object.hasOwn(App.scienceLabModel.experiments, params[1] || '') ? params[1] : Object.keys(App.scienceLabModel.experiments)[0]) : params.slice(1).join('/'); guideCleanup=App.labInquiry.mount(panel,host,mode+'/'+resolved); }
     App.setTitle(title()); App.hydrateIcons(view);
     return () => { if (guideCleanup) guideCleanup(); if (typeof cleanup === 'function') cleanup(); };
   }

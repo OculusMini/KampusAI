@@ -203,6 +203,8 @@ App.locales.en = {
   "nav.tab.progress": "My Progress",
   "nav.tab.tools": "All Tools",
   "nav.tab.lab": "Lab",
+  "nav.tab.labFull": "Experiment Laboratory",
+  "nav.tab.schedule": "Schedule",
   "nav.tab.documents": "Docs",
   "nav.openMenu": "Open menu",
   "backup.button": "Back up",

@@ -139,14 +139,14 @@
       for (let k = 0; k < n; k++) {
         const end = iso(d, 16 + k * 2);
         out.push({ id: P + "ses" + d + "_" + k, start: new Date(Date.parse(end) - 25 * 60000).toISOString(), end, minutes: 25,
-          subject: ["matematik", "fizik", "biyoloji", "kimya"][(d + k) % 4], demo: true });
+          subject: [T("Matematik", "Mathematics"), T("Fizik", "Physics"), T("Biyoloji", "Biology"), T("Kimya", "Chemistry")][(d + k) % 4], demo: true });
       }
     }
     // Uzun soluklu: toplamı 10 saati geçsin (Odak rozeti)
     for (let d = 12; d < 56; d += 3) {
       const end = iso(d, 16);
       out.push({ id: P + "ses_old" + d, start: new Date(Date.parse(end) - 50 * 60000).toISOString(), end,
-        minutes: 50, subject: ["matematik", "fizik", "edebiyat"][d % 9 / 3], demo: true });
+        minutes: 50, subject: [T("Matematik", "Mathematics"), T("Fizik", "Physics"), T("Edebiyat", "Literature")][d % 9 / 3], demo: true });
     }
     return out;
   }
@@ -275,7 +275,7 @@
   function video() {
     const at = iso(3, 19);
     return { id: "video:" + P + "newton", kind: "video", vid: null, source: "text", model: "demo", createdAt: at, best: null, demo: true,
-      title: T("Newton'un hareket yasaları — ders notu", "Newton's laws of motion — lesson notes"), subject: "fizik",
+      title: T("Newton'ın hareket yasaları — ders notu", "Newton's laws of motion — lesson notes"), subject: "fizik",
       summary: [T("Eylemsizlik: net kuvvet sıfırsa cisim hareket durumunu korur.", "Inertia: zero net force keeps the state of motion."),
         T("Temel yasa: F_net = m · a; ivme net kuvvetle aynı yönlüdür.", "Fundamental law: F_net = m · a."),
         T("Etki–tepki: kuvvetler eşit büyüklükte, zıt yönlü ve farklı cisimlere etki eder.", "Action–reaction forces are equal, opposite and act on different bodies."),

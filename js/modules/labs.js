@@ -12,7 +12,9 @@
 (function () {
   const { esc } = App.utils;
   const T = (tr, en) => ((App.i18n && App.i18n.pick ? App.i18n.pick(tr,en) : (App.i18n.lang === "en" ? en : tr)));
-  const fmt = (x, d) => { if (!isFinite(x)) return "—"; const v = Number(x.toFixed(d == null ? 2 : d)); return String(v).replace(".", (App.i18n && App.i18n.pick ? App.i18n.pick(",",".",",") : (App.i18n.lang === "en" ? "." : ","))); };
+  const fmt = (x, d) => { if (!isFinite(x)) return "—"; const v = Number(x.toFixed(d == null ? 2 : d)); return String(v).replace("-", "−").replace(".", (App.i18n && App.i18n.pick ? App.i18n.pick(",",".",",") : (App.i18n.lang === "en" ? "." : ","))); };
+  /** Değer + birim: Türkçede yüzde işareti başta, derece işareti bitişik yazılır. */
+  const withUnit = (txt, unit) => !unit ? txt : unit === "%" ? T("%" + txt, txt + "%") : unit === "°" ? txt + "°" : txt + " " + unit;
   const DEG = Math.PI / 180;
 
   /* ---------------- Ortak çizim yardımcıları ---------------- */
@@ -50,11 +52,14 @@
     if (F.x0 <= 0 && F.x1 >= 0) { ctx.beginPath(); ctx.moveTo(F.X(0), F.py); ctx.lineTo(F.X(0), F.py + F.ph); ctx.stroke(); }
     ctx.restore();
     if (opts.labels !== false) {
+      // Sayı, ızgara aralığını gösterecek kadar basamakla yazılır (0,005'lik aralık "0, 0,01, 0,01" olmasın)
+      const digits = (s) => Math.max(0, Math.min(6, Math.ceil(-Math.log10(s) - 1e-9) + (String(Number(s.toPrecision(2))).replace(/^0?\.0*|\.|e.*$/g, "").length > 1 && s < 1 ? 1 : 0)));
+      const dx = digits(sx), dy = digits(sy);
       const yAx = F.y0 <= 0 && F.y1 >= 0 ? F.Y(0) : F.py + F.ph;
       const xAx = F.x0 <= 0 && F.x1 >= 0 ? F.X(0) : F.px;
-      for (let x = Math.ceil(F.x0 / sx) * sx; x <= F.x1 + 1e-9; x += sx) if (Math.abs(x) > sx / 2 && !(opts.xName && F.X(x) > F.px + F.pw - 34)) label(ctx, fmt(x, 2), F.X(x), Math.min(F.py + F.ph - 8, yAx + 11), c.muted, "center", 10);
-      for (let y = Math.ceil(F.y0 / sy) * sy; y <= F.y1 + 1e-9; y += sy) if (Math.abs(y) > sy / 2 && !(opts.yName && F.Y(y) < F.py + 16)) label(ctx, fmt(y, 2), Math.max(F.px + 4, xAx - 4), F.Y(y), c.muted, xAx - 4 < F.px + 20 ? "left" : "right", 10);
-      if (opts.xName) label(ctx, opts.xName, F.px + F.pw - 2, yAx - 10, c.muted, "right", 11);
+      for (let x = Math.ceil(F.x0 / sx) * sx; x <= F.x1 + 1e-9; x += sx) if (Math.abs(x) > sx / 2 && !(opts.xName && F.X(x) > F.px + F.pw - 34)) label(ctx, fmt(x, dx), F.X(x), Math.min(F.py + F.ph - 8, yAx + 11), c.muted, "center", 10);
+      for (let y = Math.ceil(F.y0 / sy) * sy; y <= F.y1 + 1e-9; y += sy) if (Math.abs(y) > sy / 2 && !(opts.yName && F.Y(y) < F.py + 16)) label(ctx, fmt(y, dy), Math.max(F.px + 4, xAx - 4), F.Y(y), c.muted, xAx - 4 < F.px + 20 ? "left" : "right", 10);
+      if (opts.xName) label(ctx, opts.xName, F.px + F.pw - 2, Math.min(yAx - 10, F.py + F.ph - 22), c.muted, "right", 11);
       if (opts.yName) label(ctx, opts.yName, xAx + 6, F.py + 8, c.muted, "left", 11);
     }
   }
@@ -577,7 +582,7 @@
 
     function slider(pid, labTxt, min, max, step, value, unit, hint) {
       p[pid] = value;
-      return '<label class="lab-ctl"><span class="lab-ctl__top"><span>' + esc(labTxt) + '</span><output data-out="' + pid + '">' + fmt(value, 2) + (unit ? (unit === "°" ? "" : " ") + esc(unit) : "") + "</output></span>" +
+      return '<label class="lab-ctl"><span class="lab-ctl__top"><span>' + esc(labTxt) + '</span><output data-out="' + pid + '">' + esc(withUnit(fmt(value, 2), unit)) + "</output></span>" +
         '<input type="range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + value + '" data-p="' + pid + '" data-unit="' + esc(unit || "") + '" aria-label="' + esc(labTxt + (unit ? " (" + unit + ")" : "")) + '">' +
         (hint ? '<span class="hint">' + esc(hint) + "</span>" : "") + "</label>";
     }
@@ -610,10 +615,16 @@
       const r = e.target.closest("[data-p]"); if (!r) return;
       const v = Number(r.value); p[r.dataset.p] = v;
       if (r.dataset.p === "x0") st.x0 = v;
-      ctrls.querySelector('[data-out="' + r.dataset.p + '"]').textContent = fmt(v, 2) + (r.dataset.unit ? (r.dataset.unit === "°" ? "" : " ") + r.dataset.unit : "");
+      ctrls.querySelector('[data-out="' + r.dataset.p + '"]').textContent = withUnit(fmt(v, 2), r.dataset.unit);
       changed();
     });
+    /** Seçenek adları başka bir seçime bağlıysa (ör. kalıtımda genotipler) yeniden yazılır */
+    function paintOptions() {
+      params.forEach((q) => { if (!q.optionText) return; const sel = ctrls.querySelector('[data-ps="' + q.id + '"]'); if (sel) [...sel.options].forEach((o) => { o.textContent = q.optionText(p, o.value); }); });
+    }
+    paintOptions();
     function changed() {
+      paintOptions();
       if (lab.init && !lab.keep) { const pl = st.s.playing; st.s = lab.init(p); st.s.playing = pl; }
       if (lab.adapt) lab.adapt(st.s, p);
       if (!lab.loop && lab.animated) st.t = 0;                  // atış vb.: değişince baştan
@@ -898,5 +909,5 @@
   /** Fonksiyon deneyinin o anki fonksiyonu (3B görünüm kullanır) */
   function funcOf(st) { const fam = LABS.fonksiyon.families()[st.fam]; return fam ? (x) => fam.f(x, st.q || {}, st.base) : () => NaN; }
   App.labs = { render, routeFor, LABS, LINKS, mount, sectionHtml, mountIn, add, link, meta, funcOf, BASE,
-    util: { T, fmt, DEG, colors, arrow, label, frame, axes, plot, dot, row, niceStep, hexRgb, esc } };
+    util: { T, fmt, withUnit, DEG, colors, arrow, label, frame, axes, plot, dot, row, niceStep, hexRgb, esc } };
 })();

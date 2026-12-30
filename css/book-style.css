@@ -43,7 +43,9 @@
 
 /* ---- Çerçeve: içerik alanında yüzen panel ve iç içe kutu yok ---- */
 :root[data-ui-style="book"]:not([data-a11y-contrast]) :is(.desktop-nav__indicator, .btn--ai .ico, .motion-rail) { display:none !important; }
-:root[data-ui-style="book"]:not([data-a11y-contrast]) .app { padding:0 !important; gap:0 !important; }
+/* Durum çubuğu, çentik ve gezinme çizgisi boşluğu her görünümde korunur (Android 15+, iPhone). */
+:root[data-ui-style="book"]:not([data-a11y-contrast]) .app { padding:var(--ui-safe-top,0px) var(--ui-safe-right,0px) var(--ui-safe-bottom,0px) var(--ui-safe-left,0px) !important; gap:0 !important; }
+:root.kb-open[data-ui-style="book"]:not([data-a11y-contrast]) .app { padding-bottom:0 !important; }
 :root[data-ui-style="book"]:not([data-a11y-contrast]) .main { border:0 !important; border-radius:0 !important; box-shadow:none !important; background-color:var(--bg) !important; }
 :root[data-ui-style="book"]:not([data-a11y-contrast]) .sidebar { border:0 !important; border-inline-end:1px solid var(--border) !important; border-radius:0 !important; box-shadow:none !important; background:var(--bg-sidebar) !important; }
 :root[data-ui-style="book"]:not([data-a11y-contrast]) .main::before,

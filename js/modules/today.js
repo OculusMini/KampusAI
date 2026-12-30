@@ -46,7 +46,7 @@
     weaknesses.slice(0, 3).forEach((row) => {
       const topic = row.topics.find((x) => x.key && App.lessons?.find(x.key));
       const base = topic?.key ? "#/konular/" + encodeURIComponent(topic.key) : "#/denemeler";
-      rows.push({ rank: 2, title: row.name, detail: t("today.queueWeakness", { net: Number(row.net).toFixed(1) }), href: base, quiz: topic?.key ? "#/test/" + encodeURIComponent(topic.key) : "", type: t("today.queueMock") });
+      rows.push({ rank: 2, title: row.name, detail: t("today.queueWeakness", { net: App.utils.fmtNum(Number(row.net), 1) }), href: base, quiz: topic?.key ? "#/test/" + encodeURIComponent(topic.key) : "", type: t("today.queueMock") });
     });
     rows.sort((a, b) => a.rank - b.rank);
     if (!rows.length) return '<section class="card tday-card tday-queue"><h2>' + esc(t("today.queueTitle")) + '</h2><p class="hint">' + esc(t("today.queueEmpty")) + '</p><a class="btn" href="#/konular">' + esc(t("study.explore")) + '</a></section>';
@@ -158,7 +158,7 @@
       '<div class="page today">' +
         '<div class="page-head"><div><h1>' + esc(t("today.title")) + "</h1><p>" + esc(greeting() + (name ? ", " + name : "") + " · " + dateText) + "</p>" +
           (App.motivation ? '<p class="home-note home-note--left">' + App.icon("quote") + "<span>" + esc(App.motivation.today().text) + "</span></p>" : "") + "</div>" +
-          '<div class="page-head__actions"><button class="btn btn--ai" type="button" id="todayAsk">' + App.icon("sparkle") + esc(t("today.ask")) + "</button></div></div>" +
+          '<div class="page-head__actions"><div class="context-chat-entry no-print"><button class="btn context-chat-entry__button" type="button" id="todayAsk" title="' + esc(t("today.ask")) + '">' + App.icon("sparkle") + '<span class="context-chat-entry__label">' + esc(t("today.ask")) + "</span></button></div></div></div>" +
         guided +
         '<div class="tday-grid">' +
           '<div class="tday-main">' + queueCard + assignmentHtml + nowCard + flow + "</div>" +

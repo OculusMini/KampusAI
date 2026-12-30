@@ -18,7 +18,7 @@
   margin: 16px 0;
   border: 1px solid var(--border, #5555);
   border-radius: 16px;
-  background: var(--panel, #8881);
+  background: var(--surface);
 }
 .discovery label {
   display: block;
@@ -39,6 +39,11 @@
   background: var(--input-bg, #8881);
   color: inherit;
   font: inherit;
+}
+.discovery select {
+  background-image: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .discovery select option {
   background: var(--bg, #222);

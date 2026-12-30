@@ -10,7 +10,7 @@ try {
     const tabs = page.locator("#tabbar a");
     assert.equal(await tabs.count(), 5);
     assert.equal(await page.locator("#tabbar").evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length), 5);
-    assert.equal(await page.locator('#tabbar a[data-route="bilim-lab"]').count(), 0);
+    assert.equal(await page.locator('#tabbar a[data-route="bilim-lab"]').count(), 1);
     const ai = tabs.nth(2);
     assert.match(await ai.innerText(), /Yapay Zekâ/);
     const marker = ai.locator(".tabbar__fab-btn");

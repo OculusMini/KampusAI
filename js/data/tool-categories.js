@@ -13,8 +13,8 @@
       id: "study",
       icon: "book",
       title: ["Ders çalış", "Study", "Lernen"],
-      description: ["Konu, soru, yazılı, formül ve sınıf ödevleri", "Topics, questions, exams, formulas and class work"],
-      routes: ["konular", "cikmis-sorular", "yazili", "formuller", "siniflarim", "odevlerim", "konusma", "podcast"],
+      description: ["Konu, deney, soru, yazılı, formül ve sınıf ödevleri", "Topics, experiments, questions, exams, formulas and class work"],
+      routes: ["konular", "bilim-lab", "cikmis-sorular", "yazili", "formuller", "siniflarim", "odevlerim", "konusma", "podcast"],
     },
     {
       id: "practice",
@@ -27,8 +27,8 @@
       id: "explore",
       icon: "globe",
       title: ["Haritalar ve 3B", "Maps & 3D", "Karten & 3D"],
-      description: ["Deney yap, 3B modelleri, dünyayı ve tarihi keşfet", "Run experiments and explore 3D models, the world and history"],
-      routes: ["bilim-lab", "modeller", "dunya-tarih", "kure", "atlas", "zaman"],
+      description: ["3B modelleri, dünyayı ve tarihi keşfet", "Explore 3D models, the world and history"],
+      routes: ["modeller", "dunya-tarih", "kure", "atlas", "zaman"],
     },
     {
       id: "track",
@@ -53,7 +53,7 @@
     },
   ];
   function groupFor(route) {
-    if (["ph","ekosistem"].includes(String(route).split("/")[0])) return groups.find(g=>g.id==="explore");
+    if (["ph","ekosistem"].includes(String(route).split("/")[0])) return groups.find(g=>g.id==="study");
     return (
       groups.find((g) => g.routes.includes(String(route).split("/")[0])) ||
       groups[groups.length - 1]

@@ -226,7 +226,7 @@
       const s = readSt();
       const info = App.goalCalc.sourceInfo(s);
       $("#sManualSrc").hidden = info.kind === "official";
-      const yearTxt = info.year ? String(info.year) : T("yıl belirtilmedi", "year not given");
+      const yearTxt = info.year ? String(info.year) : T("belirtilmedi", "not given");
       $("#sSource").innerHTML = App.icon(info.kind === "official" ? "checkCircle" : "edit") + "<span>" +
         (info.kind === "official"
           ? "<b>" + esc(T("Kaynak:", "Source:")) + "</b> " + esc(info.label) + " · <b>" + esc(T("Yıl:", "Year:")) + "</b> " + esc(yearTxt) +
@@ -301,7 +301,7 @@
             esc((App.i18n.lang==='de' ? App.i18n.format("{v0}base {v1}, your estimate {v2}.",{v0:(s.name ? s.name + " · " : ""),v1:(fmt(base, 2)),v2:(fmt(mine.place, 2))}) : T((s.name ? s.name + " · " : "") + "taban " + fmt(base, 2) + ", senin tahmini puanın " + fmt(mine.place, 2) + ".",
                   (s.name ? s.name + " · " : "") + "base " + fmt(base, 2) + ", your estimate " + fmt(mine.place, 2) + "."))) + "</p></div></div>" +
             (sg.single.length ? '<h3 class="score-h">' + esc(T("Tek bir derste", "In a single subject")) + '</h3><ul class="score-tips">' + sg.single.map(li).join("") + "</ul>" : "") +
-            (sg.mix && sg.mix.length > 1 ? '<h3 class="score-h">' + esc(T("Ya da birkaç derse yayarak", "Or spread across subjects")) + '</h3><p class="score-mix">' +
+            (sg.mix && sg.mix.length > 1 ? '<h3 class="score-h">' + esc(sg.single.length ? T("Ya da birkaç derse yayarak", "Or spread across subjects") : T("Birkaç derse yayarak", "Spread across subjects")) + '</h3><p class="score-mix">' +
               esc(sg.mix.map((it) => it.ex + " " + it.name + " +" + fmt(it.need, 2) + " net").join(" · ")) + "</p>" : "") +
             (!sg.possible ? '<p class="hint">' + esc(T("Bu puan türünde kalan netlerin hepsi bile farkı kapatmaya yetmiyor; diploma notu (OBP) ya da farklı bir bölüm seçeneğini düşünebilirsin.",
                 "Even all remaining nets in this score type can't close the gap; consider your diploma grade (OBP) or another program.")) + "</p>" : "") +

@@ -1,6 +1,6 @@
 (function () {
   const sections = [
-    {id:'hesaplar',title:['Hesaplar ve Araçlar','Calculations & Tools'],icon:'calc',description:['Bilimsel hesap, birim dönüşümü, grafik, mol ölçüm analizi ve odak sayacı tek yerde. Hepsi cihazda çalışır.','Scientific calculations, units, functions, moles and measurement analysis in one offline workspace.'],children:[['hesap','Hesap Makinesi','Calculator'],['birim-cevirici','Birim dönüştürücü','Unit converter'],['fonksiyon-cizici','Fonksiyon çizici','Function plotter'],['mol-cozelti','Mol ve çözelti','Moles & solutions'],['olcum-analizi','Ölçüm ve belirsizlik','Measurements & uncertainty'],['odak','Odak Sayacı','Focus timer']]},
+    {id:'hesaplar',title:['Hesaplar ve Araçlar','Calculations & Tools'],icon:'calc',description:['Bilimsel hesap, birim dönüşümü, grafik, mol, ölçüm analizi ve odak sayacı tek yerde. Hepsi cihazda çalışır.','Scientific calculations, units, functions, moles and measurement analysis in one offline workspace.'],children:[['hesap','Hesap Makinesi','Calculator'],['birim-cevirici','Birim dönüştürücü','Unit converter'],['fonksiyon-cizici','Fonksiyon çizici','Function plotter'],['mol-cozelti','Mol ve çözelti','Moles & solutions'],['olcum-analizi','Ölçüm ve belirsizlik','Measurements & uncertainty'],['odak','Odak Sayacı','Focus timer']]},
     { id:'dinle-konus', title:['Dinle ve Konuş','Listen & Speak'], icon:'volume', description:['Dinleyerek tekrar et, sesli soru sor veya dil pratiği yap. Her aracın amacı ve gereksinimi aşağıda.','Revise by listening, ask aloud or practise languages. Each tool has a clear purpose below.'],children:[['sesli','Sesli Öğretmen','Voice Teacher'],['podcast',"Konu Podcast'i",'Topic Podcast'],['konusma','Dil ve Konuşma Pratiği','Language & Speaking Practice'],['sozlu-prova','Sözlü Sınav Provası','Oral Exam Practice']] },
     { id: 'hedefim', title: ['Hedefim', 'My Goal', 'Mein Ziel'], icon: 'compass', description: ['İlgini keşfet, meslekleri incele, puanını değerlendir ve bölüm hedefini belirle.', 'Explore interests, careers, scores and programme goals.'],
       home: ['Kariyer Keşfi','Career Explorer','Berufserkundung'], children: [['puan','Puan ve Hedef','Score & Target','Punkte & Ziel']],
@@ -12,6 +12,7 @@
     { id:'soru-asistani',title:['Soru ve Çözüm Asistanı','Question & Solution Assistant','Fragen- und Lösungsassistent'],icon:'camera',home:['Fotoğraftan Soru Çöz','Solve from a Photo','Aufgabe per Foto lösen'],children:[['kontrol','Çözümümü Kontrol Et','Check My Solution','Meine Lösung prüfen']] },
     { id:'oyunlar',title:['Oyunlar ve Düello','Games & Duel','Spiele & Duell'],icon:'game',home:['Oyunlar','Games','Spiele'],children:[['duello','Arkadaş Düellosu','Friend Duel','Freundesduell']] },
     { id:'program',title:['Ders Programı','Study Schedule','Stundenplan'],icon:'calendar',home:['Ders Programı','Study Schedule','Stundenplan'],children:[['derse-hazirlik','Yarınki Derse Hazırlık','Prepare for Tomorrow','Vorbereitung auf morgen']] },
+    { id:'bilim-lab',title:['Deney Laboratuvarı','Experiment Laboratory','Experimentierlabor'],icon:'lightbulb',home:['Sanal Deneyler','Virtual Experiments','Virtuelle Experimente'],children:[['bilim-lab/deneyler','Deney Kataloğu','Experiment Catalogue','Experimentkatalog'],['bilim-lab/modeller','Hesaplamalı Modeller','Computational Models','Berechnungsmodelle']] },
     { id: 'dunya-tarih', title: ['Dünya ve Tarih','World & History'], icon: 'globe', description: ['Dünya küresi, coğrafya atlası ve tarih zaman çizelgesini birlikte keşfet.', 'Explore the globe, geography atlas and historical timeline.'], children: [['kure','3B Dünya Küresi','3D Globe'],['atlas','Coğrafya Atlası','Geography Atlas'],['zaman','Zaman Çizelgesi','Timeline']] }
   ];
   const teacherRoutes = ['sinif-modu','sinif'];
@@ -28,8 +29,11 @@
   }
   /** Açık sayfanın ait olduğu alt sekmenin adresi; yoksa null */
   function activeSub(route) {
-    const section = sectionFor(route.name), path = section?.also?.[route.name]?.[0] || route.name;
-    return section && submenu(section.id).some(sub => sub[0] === path) ? path : null;
+    const section = sectionFor(route.name), subs = section ? submenu(section.id) : [];
+    // Aynı sayfanın iç bölümleri de sekme olabilir (ör. bilim-lab/deneyler)
+    const inner = [route.name, ...(route.params || []).slice(0,1)].join('/');
+    const path = subs.some(sub => sub[0] === inner) ? inner : section?.also?.[route.name]?.[0] || route.name;
+    return subs.some(sub => sub[0] === path) ? path : null;
   }
   // A stored view preference is only a presentation choice. It must never grant
   // teacher access by itself (for example after importing edited preferences).

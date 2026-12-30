@@ -5,7 +5,7 @@ const h=await uiHarness();
 try {
  const {page}=await h.device('bilim-lab');
  const go=r=>navigate(page,r);
- assert.equal(await page.evaluate(()=>App.toolCategories.groupFor('bilim-lab').id),'explore');
+ assert.equal(await page.evaluate(()=>App.toolCategories.groupFor('bilim-lab').id),'study');
  for(const r of ['gokyuzu','dokunsal-grafik','kesif']) assert.equal(await page.evaluate(r=>App.workspaceNavigation.menuRoute(r),r),'bilim-lab');
  assert.equal(await page.evaluate(()=>App.hub.TOOLS.some(t=>t[0]==='kesif')),false);
  await go('dokunsal-grafik');await page.waitForSelector('.science-lab');

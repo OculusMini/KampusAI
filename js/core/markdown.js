@@ -13,11 +13,14 @@
   const DMARK = "\u0001";         // ayrı satır formül: kendi bloğu olur, paragrafa sarılmaz
   const isDisplayLine = (line) => new RegExp("^\\s*" + DMARK + "\\d+" + DMARK + "\\s*$").test(line);
 
+  // Sözcük olan alt simgeler (t_{çıkış}, d_{cisim}) düz yazılır; eğik matematik harfleri Türkçe harfleri üst üste bindirir.
+  const wordSubscripts = (tex) => tex.replace(/_\{([^{}\\$^_]*)\}/g, (all, sub) => /[çğıöşüÇĞİÖŞÜ]|[a-zA-Z]{3}/.test(sub) ? "_{\\text{" + sub + "}}" : all);
+
   function renderMath(tex, display) {
     if (window.katex) {
       try {
         // data-tex: formülün kaynağı (sesli okumada formül okunabilir metne çevrilir — a11y.js)
-        return window.katex.renderToString(tex, { displayMode: display, throwOnError: false, strict: "ignore", output: "html" })
+        return window.katex.renderToString(wordSubscripts(tex), { displayMode: display, throwOnError: false, strict: "ignore", output: "html" })
           .replace(/^<span class="/, '<span data-tex="' + esc(tex) + '" class="');
       } catch (e) { /* aşağıdaki yedeğe düş */ }
       return '<code class="math-raw">' + esc(tex) + "</code>";
@@ -106,7 +109,7 @@
         i += 2;
         const rows = [];
         while (i < lines.length && lines[i].includes("|") && lines[i].trim()) { rows.push(cells(lines[i])); i++; }
-        out.push('<div class="md-table"><table><thead><tr>' + head.map((c) => "<th>" + inline(c) + "</th>").join("") + "</tr></thead><tbody>" +
+        out.push('<div class="md-table"><table>' + (head.some((c) => c.trim()) ? "<thead><tr>" + head.map((c) => "<th>" + inline(c) + "</th>").join("") + "</tr></thead>" : "") + "<tbody>" +
           rows.map((r) => "<tr>" + head.map((_, j) => "<td>" + inline(r[j] || "") + "</td>").join("") + "</tr>").join("") + "</tbody></table></div>");
         continue;
       }

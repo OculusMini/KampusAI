@@ -189,10 +189,10 @@
         .concat(H.some((h) => h.E > 0) ? [{ pts: H.map((h) => [h.t, h.E]), color: COL.E }] : []), { xName: "t", yName: T("birey", "count"), y0: 0 });
       ch($("#ekPhase"), [{ pts: H.map((h) => [h.R, h.F]), color: "accent" }, { pts: [[s.R, s.F]], dots: true, color: COL.F }], { xName: N.R, yName: N.F, x0: 0, y0: 0 });
       $("#ekCounts").innerHTML = ["G", "R", "F", "E"].map((k) => '<span style="--c:' + COL[k] + '"><i></i>' + esc(N[k]) + " <b>" + Math.round(s[k]) + "</b></span>").join("") +
-        "<span>t = " + t.toFixed(1) + (params.season ? " · " + esc(seasonName(t)) : "") + "</span>";
+        "<span>t = " + t.toFixed(1).replace(".", T(",", ".")) + (params.season ? " · " + esc(seasonName(t)) : "") + "</span>";
       // Denge: kartalsız ve mevsimsiz modelde hesaplanan dengeye uzaklık + tür çeşitliliği
       const eq = !s.E && !params.season ? equilibrium(params) : null, H2 = diversity(s);
-      $("#ekBalance").textContent = (eq ? T("Dengeye uzaklık: ", "Distance from equilibrium: ") + Math.round(Math.hypot((s.R - eq.R) / eq.R, (s.F - eq.F) / eq.F) * 100) + "% · " : "") +
+      $("#ekBalance").textContent = (eq ? T("Dengeye uzaklık: %", "Distance from equilibrium: ") + Math.round(Math.hypot((s.R - eq.R) / eq.R, (s.F - eq.F) / eq.F) * 100) + T(" · ", "% · ") : "") +
         T("Çeşitlilik (Shannon H): ", "Diversity (Shannon H): ") + H2.toFixed(2).replace(".", (App.i18n && App.i18n.pick ? App.i18n.pick(",",".",",") : (App.i18n.lang === "en" ? "." : ",")));
     }
     const seasonName = (tt) => { const ph = ((tt % SEASON) + SEASON) % SEASON; return ph < 3 ? T("ilkbahar", "spring") : ph < 6 ? T("yaz", "summer") : ph < 9 ? T("sonbahar", "autumn") : T("kış", "winter"); };

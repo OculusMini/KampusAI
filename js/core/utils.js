@@ -51,6 +51,11 @@ App.utils = (function () {
   }
 
   /** 12.5 → "12,5" (Türkçe) / "12.5" (English) */
+  /** Haftanın gününün kısa adı (0 = Pazartesi): "Pzt", "Sal"… Adın ilk üç harfi Türkçede Pazartesi ile Pazar'ı karıştırır. */
+  function dayShort(i) {
+    return new Date(2024, 0, 1 + i).toLocaleDateString(App.i18n.locale, { weekday: "short" });
+  }
+
   function fmtNum(n, digits) {
     const v = round(n, digits == null ? 2 : digits);
     return v.toLocaleString(locale(), { maximumFractionDigits: digits == null ? 2 : digits });
@@ -115,5 +120,5 @@ App.utils = (function () {
     return scripts[src];
   }
 
-  return { esc, $, $$, uid, pad, todayISO, fmtDate, fmtDateTime, round, fmtNum, toMinutes, durationText, weekdayIndex, debounce, initials, downloadText, loadScript };
+  return { esc, $, $$, uid, pad, todayISO, fmtDate, fmtDateTime, round, fmtNum, toMinutes, durationText, weekdayIndex, dayShort, debounce, initials, downloadText, loadScript };
 })();

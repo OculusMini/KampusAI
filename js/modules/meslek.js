@@ -78,11 +78,11 @@
     try { const st = App.kariyer && App.kariyer.state(); return st && st.done ? App.kariyer.scores(st.ans).pct : null; } catch (e) { return null; }
   }
   const FIELD = () => ({ SAY: T("Sayısal", "Science"), EA: T("Eşit ağırlık", "Equal weight"), "SÖZ": T("Sözel", "Verbal"), "DİL": T("Dil", "Language"), TYT: "TYT" });
-  const pct = (x) => (x == null ? "—" : Math.round(x) + "%");
+  const pct = (x) => (x == null ? "—" : T("%" + Math.round(x), Math.round(x) + "%"));
   const bar = (v, cls) => '<span class="mh-bar' + (cls ? " " + cls : "") + '"><i style="width:' + Math.max(2, Math.min(100, Math.round(v || 0))) + '%"></i></span>';
   const status = (s) => (s == null ? "unknown" : s >= 70 ? "strong" : s >= 45 ? "mid" : "weak");
   const outLink = (x) => '<a class="mh-out mh-out--' + status(x.score) + '" href="#/konular/' + esc(x.item.key) + '"><span class="mh-out__t"><small>' + esc(x.item.grade + ". " + T("sınıf", "grade") + " · " + x.item.subjectName) + "</small>" + esc(x.item.label || x.item.title) + "</span>" +
-    (x.use ? '<span class="mh-out__use">' + App.icon("lightbulb") + esc(D(x.use)) + "</span>" : "") + '<b class="mh-out__s">' + (x.score == null ? esc(T("başlanmadı", "not started")) : x.score + "%") + "</b></a>";
+    (x.use ? '<span class="mh-out__use">' + App.icon("lightbulb") + esc(D(x.use)) + "</span>" : "") + '<b class="mh-out__s">' + (x.score == null ? esc(T("başlanmadı", "not started")) : T("%" + x.score, x.score + "%")) + "</b></a>";
 
   /* ================= Arayüz ================= */
   async function renderHome(view) {

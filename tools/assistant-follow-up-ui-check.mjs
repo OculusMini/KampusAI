@@ -52,7 +52,7 @@ try {
   for(const width of [320,374,430]){
     await page.setViewportSize({width,height:880});
     assert.ok(await chooser.isVisible());assert.ok(await model.isVisible());
-    assert.match((await model.getAttribute('aria-label')),/Model seç:/);
+    assert.match((await model.getAttribute('aria-label')),/Model seç/);
     assert.equal(await chooser.getAttribute('aria-expanded'),'false');
     assert.ok(await input.isVisible()); assert.ok(await send.isVisible());
     assert.equal(await tools.first().isVisible(),false);

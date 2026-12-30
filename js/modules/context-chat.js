@@ -140,7 +140,11 @@
     button.className = "btn context-chat-entry__button";
     button.setAttribute("aria-haspopup", "dialog");
     button.innerHTML = App.icon("sparkle");
-    button.append(pick("Yapay zekâya sor", "Ask AI", "KI fragen"));
+    const label = document.createElement("span");
+    label.className = "context-chat-entry__label";
+    label.textContent = pick("Yapay zekâya sor", "Ask AI", "KI fragen");
+    button.append(label);
+    button.title = label.textContent;
     button.addEventListener("click", () => {
       button.focus({preventScroll:true});
       open(route.path, title, pick(...prompts[kind]));

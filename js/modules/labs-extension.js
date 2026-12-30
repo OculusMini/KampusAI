@@ -4,7 +4,7 @@
  * imply official outcome coverage or physical sensor measurements.
  */
 (function () {
-  const { T, fmt, frame, axes, plot, dot, row } = App.labs.util;
+  const { T, fmt, withUnit, frame, axes, plot, dot, row } = App.labs.util;
   const add = App.labs.add;
   const definitions = [
     { id:'doppler-extra', subject:'fizik', title:['Doppler etkisi','Doppler effect'], desc:['Kaynağa yaklaşan gözlemcinin duyduğu frekans değişimini incele.','Explore the frequency heard by an observer moving toward a source.'], formula:'f′ = f(c + vₒ) / c', x:['Gözlemci hızı vₒ','Observer speed vₒ',0,100,25,'m/s'], yUnit:'Hz', fn:x=>440*(343+x)/343, note:['Kaynak durgun, gözlemci ses kaynağına doğru hareket ediyor; hava koşulları sabit kabul edilir.','The source is stationary and the observer moves toward it; air conditions are fixed.'] },
@@ -33,7 +33,7 @@
     if(Math.abs(max-min)<1e-9){min-=1;max+=1;} else {const pad=(max-min)*.1;min-=pad;max+=pad;}
     const F=frame(48,18,W-66,H-42,lo,hi,min,max); axes(ctx,F,c,{xName:T(def.x[0],def.x[1]),yName:U(def.yUnit)});
     plot(ctx,F,def.fn,c.accent,2.8); const x=Math.min(hi,Math.max(lo,p.x)),y=def.fn(x); dot(ctx,F.X(x),F.Y(y),5,c.good);
-    return {html:row(T(def.x[0],def.x[1]),fmt(x,2)+' '+U(def.x[5]))+row(T('Model sonucu','Model result'),fmt(y,3)+' '+U(def.yUnit))+row(T('Bağıntı','Relationship'),U(def.formula)),note:T(def.note[0],def.note[1])};
+    return {html:row(T(def.x[0],def.x[1]),withUnit(fmt(x,2),U(def.x[5])))+row(T('Model sonucu','Model result'),(def.yUnit==='pH'?'pH '+fmt(y,2):def.yUnit==='y'?'y = '+fmt(y,3):withUnit(fmt(y,def.id.startsWith('populasyon')?0:3),U(def.yUnit))))+row(T('Bağıntı','Relationship'),U(def.formula)),note:T(def.note[0],def.note[1])};
   }
   for(const def of definitions) add(def.id,{
     supplemental:true,grades:['9','10','11','12'],subject:def.subject,icon:'chart',tags:'ek simülasyon model grafik formül',

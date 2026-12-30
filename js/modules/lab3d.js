@@ -535,7 +535,7 @@
       if (src === "face") {
         try { await faceOn(); }
         catch (e) {
-          if (!HO.on) return;
+          if (!HO.on || !el.isConnected) return;      // sayfadan çıkıldıysa uyarı sonraki sayfada görünmesin
           HO.src = coarse() ? "tilt" : "mouse";
           App.ui.toast(e && e.name === "NotAllowedError" ? App.i18n.pick("Kamera izni verilmedi; hologram " + (HO.src === "tilt" ? "eğme" : "fare") + " ile çalışıyor.", "No camera permission; using " + HO.src + ".", "Keine Kameraberechtigung; das Hologramm folgt " + (HO.src === "tilt" ? "der Neigung." : "der Maus.")) : App.i18n.pick("Ön kamera açılamadı; hologram " + (HO.src === "tilt" ? "eğme" : "fare") + " ile çalışıyor.", "Front camera unavailable; using " + HO.src + ".", "Frontkamera nicht verfügbar; das Hologramm folgt " + (HO.src === "tilt" ? "der Neigung." : "der Maus.")));
         }
